@@ -1,7 +1,11 @@
 import React, { useState, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
-export const AnimatedImgCard = ({ aboutImage }) => {
+export default function AnimatedImgCard({
+  aboutImage,
+}: {
+  aboutImage: string;
+}) {
   const [isHovered, setIsHovered] = useState(false);
   const containerRef = useRef(null);
 
@@ -362,4 +366,4 @@ export const AnimatedImgCard = ({ aboutImage }) => {
       </motion.div>
     </>
   );
-};
+}
