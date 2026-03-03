@@ -25,6 +25,8 @@ export const CASE_STUDY_FIELDS = `{
   projectUrl,
   publishedAt,
   body,
+  challenges,
+  solutions,
   isPopular,
   seoTitle,
   seoDescription,

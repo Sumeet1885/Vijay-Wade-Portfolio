@@ -1,4 +1,4 @@
-import type { PortableTextBlock, SanityImageSource } from './blog';
+import type { PortableTextBlock, SanityImageSource } from "./blog";
 
 export interface CaseStudy {
   _id: string;
@@ -13,6 +13,8 @@ export interface CaseStudy {
   projectUrl?: string;
   publishedAt: string;
   body?: PortableTextBlock[];
+  challenges?: string[];
+  solutions?: string[];
   isPopular?: boolean;
   seoTitle?: string;
   seoDescription?: string;
