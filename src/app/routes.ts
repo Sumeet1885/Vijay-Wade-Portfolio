@@ -2,7 +2,7 @@ import { createBrowserRouter } from "react-router";
 import { Root } from "./Root";
 import { Home } from "./pages/Home";
 import { ProductsPage } from "./pages/ProductsPage";
-import { ProductDetail } from "./pages/ProductDetail";
+import { ProductDetailPage } from "./pages/ProductDetail";
 
 export const router = createBrowserRouter([
   {
@@ -43,11 +43,14 @@ export const router = createBrowserRouter([
       },
       {
         path: "ai-products",
-        Component: ProductsPage,
+        lazy: () =>
+          import("./pages/ProductsPage").then((m) => ({
+            Component: m.ProductsPage,
+          })),
       },
       {
-        path: "ai-products/:id",
-        Component: ProductDetail,
+        path: "ai-products/:slug",
+        Component: ProductDetailPage,
       },
     ],
   },
