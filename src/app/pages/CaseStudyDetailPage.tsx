@@ -7,17 +7,8 @@ import { urlFor } from "../../lib/sanityClient";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import type { PortableTextBlock } from "../../types/blog";
 
-// ─── Font injection ───────────────────────────────────────────────────────────
-const fontLink = document.createElement("link");
-fontLink.rel = "stylesheet";
-fontLink.href =
-  "https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap";
-if (!document.head.querySelector('[href*="Syne"]'))
-  document.head.appendChild(fontLink);
-
 const injectCSS = `
-  . { font-family: 'Syne', sans-serif; }
-  .    { font-family: 'DM Sans', sans-serif; }
+
 
   /* ── Entrance animations ── */
   @keyframes cs-fadeUp {
