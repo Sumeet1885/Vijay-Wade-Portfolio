@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { motion } from "motion/react";
+import { ArrowRight, Clock, Calendar, ExternalLink } from "lucide-react";
 import { Link } from "react-router";
 import { useBlogs } from "../../hooks/useBlogs";
 import { urlFor } from "../../lib/sanityClient";
@@ -10,326 +12,22 @@ interface Blog {
   title: string;
   slug: string;
   excerpt?: string;
+  publishedAt?: string;
+  blogSubject?: string;
+  readTime?: string;
+  isExternal?: boolean;
+  externalUrl?: string;
   mainImage?: unknown;
 }
 
-/* ─── Scroll-reveal wrapper ──────────────────────────────────────────────── */
-function Reveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setOn(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.04 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        transitionDelay: `${delay}ms`,
-        opacity: on ? 1 : 0,
-        transform: on
-          ? "translateY(0) scale(1)"
-          : "translateY(20px) scale(0.98)",
-        transition:
-          "opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1)",
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-/* ─── FEATURED card (wide, square-ish, image left + content right) ────────── */
-function FeaturedCard({ blog, index }: { blog: Blog; index: number }) {
-  return (
-    <Reveal delay={0} className="md:col-span-2 md:row-span-2">
-      <Link
-        to={`/blog/${blog.slug}`}
-        className="group relative flex flex-col md:flex-row h-full min-h-[420px] rounded-2xl overflow-hidden border border-white/10 bg-[#07111a] hover:border-cyan-400/40 transition-all duration-500 hover:shadow-[0_0_80px_-20px_rgba(6,182,212,0.25)]"
-      >
-        {/* image — left half on desktop */}
-        <div className="relative w-full md:w-1/2 h-52 md:h-full overflow-hidden flex-shrink-0">
-          {blog.mainImage ? (
-            <>
-              <img
-                src={urlFor(blog.mainImage)?.width(800).height(800).url()}
-                alt={blog.title}
-                loading="eager"
-                className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
-              />
-              {/* subtle right-edge fade into content panel */}
-              <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-transparent via-transparent to-[#07111a]" />
-            </>
-          ) : (
-            <div
-              className="w-full h-full"
-              style={{
-                background:
-                  "linear-gradient(135deg, #0a1a24 0%, #071018 50%, #0d1f2d 100%)",
-              }}
-            >
-              <div
-                className="absolute inset-0 opacity-10"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle, #22d3ee 1px, transparent 1px)",
-                  backgroundSize: "28px 28px",
-                }}
-              />
-            </div>
-          )}
-          {/* index badge over image */}
-          <span className="absolute top-4 left-4 text-[9px] font-bold tracking-[0.4em] text-cyan-300/70 uppercase bg-black/40 backdrop-blur-sm px-2 py-1 rounded-full border border-white/10">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </div>
-
-        {/* content — right half */}
-        <div className="flex flex-col justify-between p-7 flex-1 gap-4">
-          <div className="flex flex-col gap-3">
-            <span className="self-start text-[9px] font-bold tracking-[0.45em] uppercase px-3 py-1 rounded-full border border-cyan-400/30 text-cyan-400 bg-cyan-400/5">
-              Featured
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-white leading-tight group-hover:text-cyan-50 transition-colors duration-300">
-              {blog.title}
-            </h2>
-            {blog.excerpt && (
-              <p className="text-sm text-zinc-300 leading-relaxed line-clamp-3">
-                {blog.excerpt}
-              </p>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between pt-4 border-t border-white/[0.07]">
-            <span className="flex items-center gap-2 text-sm font-semibold text-cyan-400 group-hover:text-cyan-300 transition-colors duration-200">
-              Read article
-              <svg
-                className="translate-x-0 group-hover:translate-x-1.5 transition-transform duration-300"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.5}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M17 8l4 4-4 4M3 12h18"
-                />
-              </svg>
-            </span>
-            {/* decorative dot-trio */}
-            <span className="flex gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/40" />
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/20" />
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/10" />
-            </span>
-          </div>
-        </div>
-
-        {/* top scan line */}
-        <span className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
-      </Link>
-    </Reveal>
-  );
-}
-
-/* ─── TALL card (image top + content bottom, both fully visible) ──────────── */
-function TallCard({
-  blog,
-  index,
-  delay,
-}: {
-  blog: Blog;
-  index: number;
-  delay: number;
-}) {
-  return (
-    <Reveal delay={delay} className="md:col-span-1 md:row-span-2">
-      <Link
-        to={`/blog/${blog.slug}`}
-        className="group relative flex flex-col h-full min-h-[300px] rounded-2xl overflow-hidden border border-white/10 bg-[#07111a] hover:border-cyan-400/35 transition-all duration-500 hover:shadow-[0_0_50px_-12px_rgba(6,182,212,0.18)]"
-      >
-        {/* image — top 45% */}
-        <div className="relative h-[45%] flex-shrink-0 overflow-hidden">
-          {blog.mainImage ? (
-            <>
-              <img
-                src={urlFor(blog.mainImage)?.width(600).height(400).url()}
-                alt={blog.title}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#07111a]" />
-            </>
-          ) : (
-            <div
-              className="w-full h-full"
-              style={{
-                background: "linear-gradient(180deg, #0a1a24 0%, #07111a 100%)",
-              }}
-            >
-              <div
-                className="absolute inset-0 opacity-[0.08]"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(45deg, #22d3ee 0, #22d3ee 1px, transparent 0, transparent 40%)",
-                  backgroundSize: "16px 16px",
-                }}
-              />
-            </div>
-          )}
-          <span className="absolute top-3 left-3 text-[9px] font-bold tracking-[0.4em] text-cyan-300/60 uppercase bg-black/40 backdrop-blur-sm px-2 py-1 rounded-full border border-white/10">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </div>
-
-        {/* content — bottom 55% */}
-        <div className="flex flex-col flex-1 p-5 gap-3 justify-between">
-          <div className="flex flex-col gap-2">
-            <h2 className="text-lg font-bold text-white leading-snug group-hover:text-cyan-50 transition-colors duration-300">
-              {blog.title}
-            </h2>
-            {blog.excerpt && (
-              <p className="text-xs text-zinc-300 leading-relaxed line-clamp-3">
-                {blog.excerpt}
-              </p>
-            )}
-          </div>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-cyan-400 group-hover:text-cyan-300 pt-2 border-t border-white/[0.06] translate-x-0 group-hover:translate-x-1 transition-transform duration-300">
-            Read article
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M17 8l4 4-4 4M3 12h18"
-              />
-            </svg>
-          </div>
-        </div>
-
-        <span className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      </Link>
-    </Reveal>
-  );
-}
-
-/* ─── SMALL card (horizontal: tiny image + content side by side) ─────────── */
-function SmallCard({
-  blog,
-  index,
-  delay,
-}: {
-  blog: Blog;
-  index: number;
-  delay: number;
-}) {
-  return (
-    <Reveal delay={delay} className="md:col-span-1">
-      <Link
-        to={`/blog/${blog.slug}`}
-        className="group relative flex flex-row h-full min-h-[160px] rounded-2xl overflow-hidden border border-white/10 bg-[#07111a] hover:border-cyan-400/35 transition-all duration-500 hover:shadow-[0_0_40px_-10px_rgba(6,182,212,0.15)]"
-      >
-        {/* small image strip on left */}
-        {blog.mainImage && (
-          <div className="relative w-28 flex-shrink-0 overflow-hidden">
-            <img
-              src={urlFor(blog.mainImage)?.width(300).height(300).url()}
-              alt={blog.title}
-              loading="lazy"
-              className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-700 ease-out"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#07111a]" />
-          </div>
-        )}
-
-        {/* content */}
-        <div className="flex flex-col justify-between p-4 flex-1 gap-2">
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[9px] font-bold tracking-[0.4em] text-cyan-400/50 uppercase">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h2 className="text-sm font-bold text-white leading-snug line-clamp-2 group-hover:text-cyan-50 transition-colors duration-300">
-              {blog.title}
-            </h2>
-            {blog.excerpt && (
-              <p className="text-[11px] text-zinc-400 leading-relaxed line-clamp-2">
-                {blog.excerpt}
-              </p>
-            )}
-          </div>
-          <span className="flex items-center gap-1 text-[10px] font-semibold text-cyan-400 translate-x-0 group-hover:translate-x-1 transition-transform duration-300">
-            Read
-            <svg
-              width="10"
-              height="10"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M17 8l4 4-4 4M3 12h18"
-              />
-            </svg>
-          </span>
-        </div>
-
-        <span className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      </Link>
-    </Reveal>
-  );
-}
-
-/* ─── Render the correct card type based on bento position ───────────────── */
-function BlogCard({ blog, index }: { blog: Blog; index: number }) {
-  const pos = index % 6;
-  const delay = pos * 70;
-
-  // Pattern per 6:
-  // 0 → featured (wide 2-col, 2-row)
-  // 1 → tall     (1-col, 2-row)
-  // 2 → small    (1-col, 1-row)
-  // 3 → small    (1-col, 1-row)
-  // 4 → tall     (1-col, 2-row)
-  // 5 → featured (wide 2-col, 2-row)
-  if (pos === 0 || pos === 5) return <FeaturedCard blog={blog} index={index} />;
-  if (pos === 1 || pos === 4)
-    return <TallCard blog={blog} index={index} delay={delay} />;
-  return <SmallCard blog={blog} index={index} delay={delay} />;
-}
+const fmtDate = (iso?: string) =>
+  iso
+    ? new Date(iso).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      })
+    : null;
 
 /* ─── Infinite scroll sentinel ───────────────────────────────────────────── */
 function InfiniteSentinel({ onVisible }: { onVisible: () => void }) {
@@ -349,22 +47,105 @@ function InfiniteSentinel({ onVisible }: { onVisible: () => void }) {
   return <div ref={ref} />;
 }
 
-/* ─── Skeleton ───────────────────────────────────────────────────────────── */
-const SKEL = [
-  "md:col-span-2 md:row-span-2",
-  "md:col-span-1 md:row-span-2",
-  "md:col-span-1",
-  "md:col-span-1",
-];
-function SkeletonGrid() {
+/* ─── Blog Card ──────────────────────────────────────────────────────────── */
+interface BlogCardProps {
+  blog: Blog;
+  isExternal?: boolean;
+}
+
+function BlogCard({ blog, isExternal }: BlogCardProps) {
+  const date = fmtDate(blog.publishedAt);
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[160px] gap-4">
-      {SKEL.map((cls, i) => (
-        <div
-          key={i}
-          className={`${cls} rounded-2xl bg-white/[0.04] border border-white/[0.06] animate-pulse`}
-        />
-      ))}
+    <>
+      {/* Image — responsive height per breakpoint */}
+      <div className="relative h-50 sm:h-48 md:h-50 lg:h-65 xl:h-56 overflow-hidden">
+        {blog.mainImage ? (
+          <img
+            src={urlFor(blog.mainImage)?.width(800).height(500).url()}
+            alt={blog.title}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+          />
+        ) : (
+          <div className="w-full h-full bg-zinc-900" />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"></div>
+
+        {/* Category Badge */}
+        {blog.blogSubject && (
+          <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+            <span className="px-2.5 py-1 sm:px-3 sm:py-1 bg-blue-600 text-white text-xs sm:text-sm font-semibold rounded-full">
+              {blog.blogSubject}
+            </span>
+          </div>
+        )}
+
+        {/* External Link Badge */}
+        {isExternal && (
+          <div className="absolute top-3 right-3 sm:top-4 sm:right-4">
+            <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 bg-zinc-900/80 backdrop-blur text-white text-xs sm:text-sm font-semibold rounded-full">
+              <ExternalLink className="w-3 h-3" />
+              External
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Content — responsive padding and text */}
+      <div className="p-4 sm:p-5 lg:p-6">
+        <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-zinc-400 mb-2 sm:mb-3">
+          {date && (
+            <div className="flex items-center gap-1">
+              <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span>{date}</span>
+            </div>
+          )}
+          {blog.readTime && (
+            <div className="flex items-center gap-1">
+              <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span>{blog.readTime}</span>
+            </div>
+          )}
+        </div>
+
+        <h3 className="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-blue-400 transition-colors line-clamp-2">
+          {blog.title}
+        </h3>
+
+        {blog.excerpt && (
+          <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
+            {blog.excerpt}
+          </p>
+        )}
+
+        <div className="flex items-center text-blue-400 text-xs sm:text-sm font-semibold group-hover:gap-2 transition-all">
+          {isExternal ? "Read on External Site" : "Read Full Article"}
+          <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ─── Skeleton ───────────────────────────────────────────────────────────── */
+function SkeletonCard() {
+  return (
+    <div className="bg-zinc-950 rounded-xl overflow-hidden animate-pulse">
+      <div className="h-40 sm:h-48 md:h-44 lg:h-52 xl:h-56 bg-zinc-900" />
+      <div className="p-4 sm:p-5 lg:p-6 flex flex-col gap-3 sm:gap-4">
+        <div className="flex gap-3 sm:gap-4">
+          <div className="h-3 sm:h-4 w-20 sm:w-24 bg-zinc-800 rounded-full" />
+          <div className="h-3 sm:h-4 w-14 sm:w-16 bg-zinc-800 rounded-full" />
+        </div>
+        <div className="h-5 sm:h-6 w-3/4 bg-zinc-800 rounded-full" />
+        <div className="space-y-1.5 sm:space-y-2">
+          <div className="h-2.5 sm:h-3 w-full bg-zinc-800 rounded-full" />
+          <div className="h-2.5 sm:h-3 w-5/6 bg-zinc-800 rounded-full" />
+          <div className="h-2.5 sm:h-3 w-4/6 bg-zinc-800 rounded-full" />
+        </div>
+        <div className="h-3 sm:h-4 w-24 sm:w-28 bg-zinc-800 rounded-full" />
+      </div>
     </div>
   );
 }
@@ -399,100 +180,98 @@ export function BlogListPage() {
   }, [fetching, hasMore, loading]);
 
   return (
-    <div className="min-h-screen bg-[#050a0f] pt-24 pb-32 relative overflow-hidden">
+    <div className="min-h-screen bg-zinc-900 pt-24 pb-20">
       <SEO
         title="Blog"
         description="Portfolio blog posts"
         url={`${window.location.origin}/blog`}
       />
 
-      {/* ambient glows */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0"
-        aria-hidden
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 45% at 10% 5%, rgba(6,182,212,0.08) 0%, transparent 70%)," +
-            "radial-gradient(ellipse 50% 50% at 90% 90%, rgba(6,182,212,0.05) 0%, transparent 65%)",
-        }}
-      />
-
-      <div className="relative z-10 container mx-auto px-4 lg:px-10 max-w-6xl">
-        {/* ── header ── */}
-        <header className="mb-14">
-          <p
-            className="text-[9px] font-bold tracking-[0.5em] uppercase text-cyan-400/60 mb-4"
-            style={{ animation: "fd 0.45s ease both" }}
-          >
-            thoughts & insights
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-10 sm:mb-14 lg:mb-16"
+        >
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+            Blog & Articles
+          </h1>
+          <div className="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
+          <p className="text-base sm:text-lg lg:text-xl text-zinc-300 max-w-3xl mx-auto">
+            Insights, lessons, and perspectives from 26 years of product
+            ownership, agile transformation, and AI consulting
           </p>
-          <div
-            className="flex items-end gap-4"
-            style={{ animation: "fd 0.45s 0.1s ease both" }}
-          >
-            <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-white leading-none">
-              Blog
-            </h1>
-            {allBlogs.length > 0 && (
-              <div className="mb-3 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                <span className="text-xs text-zinc-500 tabular-nums">
-                  {allBlogs.length} posts
-                </span>
-              </div>
-            )}
-          </div>
-          <div
-            className="mt-4 h-px w-20 bg-gradient-to-r from-cyan-400 via-cyan-300/50 to-transparent"
-            style={{ animation: "ex 0.8s 0.25s ease both" }}
-          />
-        </header>
+        </motion.div>
 
-        {/* error */}
+        {/* Error */}
         {error && (
-          <p className="text-red-400 text-sm py-3 px-4 rounded-xl border border-red-900/40 bg-red-950/20 mb-8">
+          <p className="text-rose-400 text-sm border border-rose-900/40 bg-rose-950/20 rounded-lg px-4 py-3 mb-8">
             {error}
           </p>
         )}
 
-        {/* skeleton */}
-        {loading && allBlogs.length === 0 && <SkeletonGrid />}
-
-        {/* ── BENTO GRID ── */}
-        {allBlogs.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[160px] gap-4">
-            {allBlogs.map((blog, i) => (
-              <BlogCard key={blog._id} blog={blog} index={i} />
+        {/* Skeleton */}
+        {loading && allBlogs.length === 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
+            {[1, 2, 3, 4].map((i) => (
+              <SkeletonCard key={i} />
             ))}
           </div>
         )}
 
-        {/* infinite scroll trigger */}
-        {hasMore && !loading && <InfiniteSentinel onVisible={loadNext} />}
-
-        {/* loading more */}
-        {(fetching || (loading && allBlogs.length > 0)) && (
-          <div className="flex justify-center mt-12">
-            <span className="w-5 h-5 rounded-full border-2 border-cyan-400/30 border-t-cyan-400 animate-spin" />
+        {/* Blog Grid */}
+        {allBlogs.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
+            {allBlogs.map((blog, index) => (
+              <motion.article
+                key={blog._id}
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="group bg-zinc-950 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300"
+              >
+                {blog.isExternal ? (
+                  <a
+                    href={blog.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block"
+                  >
+                    <BlogCard blog={blog} isExternal />
+                  </a>
+                ) : (
+                  <Link to={`/blog/${blog.slug}`} className="block">
+                    <BlogCard blog={blog} />
+                  </Link>
+                )}
+              </motion.article>
+            ))}
           </div>
         )}
 
-        {/* end of feed */}
+        {/* Infinite scroll trigger */}
+        {hasMore && !loading && <InfiniteSentinel onVisible={loadNext} />}
+
+        {/* Loading more */}
+        {(fetching || (loading && allBlogs.length > 0)) && (
+          <div className="flex justify-center mt-12">
+            <div className="w-8 h-8 border-2 border-zinc-700 border-t-blue-600 rounded-full animate-spin" />
+          </div>
+        )}
+
+        {/* End of feed */}
         {!hasMore && allBlogs.length > 0 && (
-          <div className="flex items-center gap-5 mt-16 justify-center">
-            <div className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-white/[0.08]" />
-            <span className="text-[9px] font-semibold tracking-[0.5em] uppercase text-zinc-600">
+          <div className="flex items-center gap-4 mt-12 max-w-6xl mx-auto">
+            <div className="h-px flex-1 bg-zinc-800" />
+            <span className="text-xs font-bold tracking-widest uppercase text-zinc-600">
               you're all caught up
             </span>
-            <div className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-white/[0.08]" />
+            <div className="h-px flex-1 bg-zinc-800" />
           </div>
         )}
       </div>
-
-      <style>{`
-        @keyframes fd { from { opacity:0; transform:translateY(-14px) } to { opacity:1; transform:none } }
-        @keyframes ex { from { transform:scaleX(0); transform-origin:left } to { transform:scaleX(1) } }
-      `}</style>
     </div>
   );
 }

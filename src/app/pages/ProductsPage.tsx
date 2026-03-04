@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { SEO } from "../../components/SEO";
 import { useAiProducts } from "../../hooks/useAiPorducts";
 import { urlFor } from "../../lib/sanityClient";
+import { ArrowRight, Briefcase, Calendar, Sparkles } from "lucide-react";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */
 interface AiProduct {
@@ -62,9 +63,8 @@ function Reveal({
       style={{
         transitionDelay: `${delay}ms`,
         opacity: on ? 1 : 0,
-        transform: on ? "translateY(0)" : "translateY(22px)",
-        transition:
-          "opacity 0.65s cubic-bezier(.22,1,.36,1), transform 0.65s cubic-bezier(.22,1,.36,1)",
+        transform: on ? "translateY(0)" : "translateY(50px)",
+        transition: "opacity 0.6s ease, transform 0.6s ease",
       }}
     >
       {children}
@@ -94,7 +94,7 @@ function StatusPill({ status }: { status?: string }) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   SQUARE PRODUCT CARD — image top (1:1), rich content below
+   PRODUCT CARD
    ═══════════════════════════════════════════════════════════════════════════ */
 function ProductCard({
   item,
@@ -109,28 +109,19 @@ function ProductCard({
 
   return (
     <Reveal delay={delay} className="w-full">
-      <Link
-        to={`/ai-products/${item.slug}`}
-        className="group flex flex-col w-full h-full rounded-2xl overflow-hidden border border-white/[0.08] bg-[#080f17] hover:border-cyan-400/25 transition-all duration-500 hover:shadow-[0_8px_40px_-12px_rgba(6,182,212,0.2)] hover:-translate-y-1"
-      >
-        {/* ── Square image (1:1) ── */}
-        <div
-          className="relative w-full overflow-hidden"
-          style={{ paddingBottom: "100%" }}
-        >
-          <div className="absolute inset-0">
+      <article className="group bg-zinc-950 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-zinc-800 hover:border-blue-600/50">
+        <Link to={`/ai-products/${item.slug}`} className="block">
+          {/* Image */}
+          <div className="relative h-56 overflow-hidden">
             {item.heroImage ? (
-              <>
-                <img
-                  src={urlFor(item.heroImage)?.width(600).height(600).url()}
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-700 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080f17]/75 via-[#080f17]/10 to-transparent" />
-              </>
+              <img
+                src={urlFor(item.heroImage)?.width(600).height(600).url()}
+                alt={item.title}
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
             ) : (
-              <div className="w-full h-full bg-[#0b1620] flex items-center justify-center relative">
+              <div className="w-full h-full bg-zinc-900 flex items-center justify-center">
                 <div
                   className="absolute inset-0 opacity-[0.05]"
                   style={{
@@ -139,157 +130,89 @@ function ProductCard({
                     backgroundSize: "32px 32px",
                   }}
                 />
-                <svg
-                  width="44"
-                  height="44"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="rgba(34,211,238,0.18)"
-                  strokeWidth={0.8}
-                >
-                  <rect x="2" y="3" width="20" height="14" rx="2" />
-                  <line x1="8" y1="21" x2="16" y2="21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
               </div>
             )}
+            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent" />
 
-            {/* cyan top accent line */}
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400/80 via-cyan-400/40 to-transparent" />
+            {/* AI Badge */}
+            <div className="absolute top-4 left-4">
+              <div className="flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-sm font-bold rounded-full">
+                <Sparkles className="w-4 h-4" />
+                AI POWERED
+              </div>
+            </div>
 
-            {/* scan line on hover */}
-            <div className="absolute inset-x-0 h-[35%] bg-gradient-to-b from-transparent via-cyan-400/[0.04] to-transparent -translate-y-full group-hover:translate-y-[200%] transition-transform duration-[1300ms] ease-out pointer-events-none" />
-
-            {/* productType — top left */}
+            {/* Industry / productType Badge */}
             {item.productType && (
-              <span className="absolute top-3 left-3 z-10 text-[9px] font-bold tracking-[0.12em] uppercase text-cyan-400 bg-black/50 backdrop-blur-md px-2.5 py-1 rounded border border-cyan-400/20">
-                {item.productType}
-              </span>
+              <div className="absolute top-4 right-4">
+                <span className="px-3 py-1 bg-zinc-900/80 backdrop-blur text-zinc-200 text-sm font-semibold rounded-full">
+                  {item.productType}
+                </span>
+              </div>
             )}
+          </div>
 
-            {/* date — top right */}
-            {date && (
-              <span className="absolute top-3 right-3 z-10 text-[9px] text-zinc-400 bg-black/50 backdrop-blur-md px-2 py-1 rounded border border-white/[0.07]">
-                {date}
-              </span>
-            )}
-
-            {/* title + productName overlaid at bottom of image */}
-            <div className="absolute bottom-0 left-0 right-0 px-4 pb-4 pt-10 z-10">
-              <h2 className="text-white font-extrabold leading-tight tracking-tight text-sm sm:text-base lg:text-[clamp(0.85rem,1.4vw,1.1rem)] line-clamp-2 group-hover:text-cyan-50 transition-colors duration-300">
-                {item.title}
-              </h2>
-              {item.productName && item.productName !== item.title && (
-                <p className="text-zinc-400 text-[10px] mt-0.5 tracking-wide line-clamp-1">
-                  {item.productName}
-                </p>
+          {/* Content */}
+          <div className="p-6">
+            <div className="flex items-center gap-4 text-sm text-zinc-400 mb-3">
+              {item.productName && (
+                <div className="flex items-center gap-1">
+                  <Briefcase className="w-4 h-4" />
+                  <span>{item.productName}</span>
+                </div>
+              )}
+              {date && (
+                <div className="flex items-center gap-1">
+                  <Calendar className="w-4 h-4" />
+                  <span>{date}</span>
+                </div>
               )}
             </div>
-          </div>
-        </div>
 
-        {/* ── Content below image ── */}
-        <div className="flex flex-col flex-1 px-4 pt-3.5 pb-4 gap-3 sm:px-5 sm:pb-5">
-          {/* cyan accent rule */}
-          <div className="h-px w-8 bg-cyan-400/35" />
+            <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+              {item.title}
+            </h3>
 
-          {/* status pill */}
-          <StatusPill status={item.status} />
+            {item.productPurpose && (
+              <p className="text-base text-cyan-400 mb-3 font-semibold">
+                {item.productPurpose}
+              </p>
+            )}
 
-          {/* purpose block */}
-          {item.productPurpose && (
-            <div className="flex items-start gap-2.5 bg-white/[0.03] border border-white/[0.06] rounded-xl px-3 py-2.5">
-              <div className="mt-0.5 shrink-0 w-5 h-5 flex items-center justify-center rounded-full bg-cyan-400/10 border border-cyan-400/20">
-                <svg
-                  width="9"
-                  height="9"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#22d3ee"
-                  strokeWidth={2.2}
-                  strokeLinecap="round"
-                >
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                </svg>
-              </div>
-              <div className="flex flex-col gap-0.5 min-w-0">
-                <span className="text-[8px] font-bold tracking-[0.14em] uppercase text-cyan-400/70">
-                  Purpose
-                </span>
-                <span className="text-zinc-300 text-[11px] leading-relaxed line-clamp-2">
-                  {item.productPurpose}
-                </span>
-              </div>
-            </div>
-          )}
+            {item.shortSummary && (
+              <p className="text-zinc-300 leading-relaxed mb-4">
+                {item.shortSummary}
+              </p>
+            )}
 
-          {/* short summary */}
-          {item.shortSummary && (
-            <p className="text-[11px] text-zinc-500 leading-relaxed line-clamp-2 group-hover:text-zinc-400 transition-colors duration-300">
-              {item.shortSummary.length > 120
-                ? item.shortSummary.slice(0, 120) + "…"
-                : item.shortSummary}
-            </p>
-          )}
+            <StatusPill status={item.status} />
 
-          {/* tech stack */}
-          {item.technologiesUsed && item.technologiesUsed.length > 0 && (
-            <div className="flex flex-col gap-1.5">
-              <span className="text-[8px] font-bold tracking-[0.14em] uppercase text-zinc-700">
-                Stack
-              </span>
-              <div className="flex flex-wrap gap-1">
-                {item.technologiesUsed.slice(0, 4).map((t) => (
+            {/* Technology Tags */}
+            {item.technologiesUsed && item.technologiesUsed.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-4 mt-4">
+                {item.technologiesUsed.slice(0, 4).map((tech, idx) => (
                   <span
-                    key={t}
-                    className="text-[9px] font-medium px-1.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-zinc-500 hover:bg-cyan-400/10 hover:text-cyan-400 hover:border-cyan-400/25 transition-all duration-200"
+                    key={idx}
+                    className="px-2 py-1 bg-blue-600/10 border border-blue-600/30 text-blue-400 text-xs rounded"
                   >
-                    {t}
+                    {tech}
                   </span>
                 ))}
                 {item.technologiesUsed.length > 4 && (
-                  <span className="text-[9px] font-medium px-1.5 py-0.5 rounded-md bg-white/[0.03] border border-white/[0.05] text-zinc-700">
-                    +{item.technologiesUsed.length - 4}
+                  <span className="px-2 py-1 text-zinc-400 text-xs">
+                    +{item.technologiesUsed.length - 4} more
                   </span>
                 )}
               </div>
-            </div>
-          )}
+            )}
 
-          {/* spacer */}
-          <div className="flex-1" />
-
-          {/* CTA row */}
-          <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
-            <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-zinc-600 group-hover:text-cyan-400 transition-colors duration-300">
-              View Product
-            </span>
-            <div className="flex items-center gap-2">
-              {item.technologiesUsed && item.technologiesUsed.length > 0 && (
-                <span className="text-[9px] text-zinc-700 border border-white/[0.06] px-1.5 py-0.5 rounded hidden sm:block">
-                  {item.technologiesUsed.length} tech
-                </span>
-              )}
-              <span className="flex items-center justify-center w-6 h-6 rounded-full border border-white/[0.08] group-hover:border-cyan-400/35 transition-all duration-300">
-                <svg
-                  width="10"
-                  height="10"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-zinc-600 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all duration-300"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
+            <div className="flex items-center text-blue-400 font-semibold group-hover:gap-2 transition-all mt-2">
+              View Full Case Study
+              <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
-        </div>
-      </Link>
+        </Link>
+      </article>
     </Reveal>
   );
 }
@@ -297,33 +220,25 @@ function ProductCard({
 /* ─── Skeleton card ───────────────────────────────────────────────────────── */
 function SkeletonCard() {
   return (
-    <div className="w-full rounded-2xl overflow-hidden border border-white/[0.05] bg-[#080f17] animate-pulse">
-      {/* square image placeholder */}
-      <div
-        className="w-full bg-white/[0.04]"
-        style={{ paddingBottom: "100%" }}
-      />
-      <div className="px-4 pt-3.5 pb-4 flex flex-col gap-3 sm:px-5">
-        <div className="h-px w-8 bg-white/[0.05]" />
-        <div className="h-2.5 w-12 rounded bg-white/[0.04]" />
-        {/* purpose block */}
-        <div className="h-14 rounded-xl bg-white/[0.03] border border-white/[0.05]" />
-        {/* summary lines */}
-        <div className="flex flex-col gap-1.5">
-          <div className="h-2.5 w-full rounded bg-white/[0.04]" />
-          <div className="h-2.5 w-4/5 rounded bg-white/[0.03]" />
+    <div className="w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950 animate-pulse">
+      <div className="h-56 bg-zinc-900" />
+      <div className="p-6 flex flex-col gap-4">
+        <div className="flex gap-4">
+          <div className="h-4 w-24 bg-zinc-800 rounded-full" />
+          <div className="h-4 w-16 bg-zinc-800 rounded-full" />
         </div>
-        {/* stack */}
-        <div className="flex gap-1.5 flex-wrap">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="h-5 w-12 rounded-md bg-white/[0.04]" />
+        <div className="h-6 w-3/4 bg-zinc-800 rounded-full" />
+        <div className="h-4 w-1/2 bg-zinc-800 rounded-full" />
+        <div className="space-y-2">
+          <div className="h-3 w-full bg-zinc-800 rounded-full" />
+          <div className="h-3 w-5/6 bg-zinc-800 rounded-full" />
+        </div>
+        <div className="flex gap-2 flex-wrap">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-6 w-16 bg-zinc-800 rounded" />
           ))}
         </div>
-        <div className="h-px w-full bg-white/[0.05] mt-1" />
-        <div className="flex justify-between items-center">
-          <div className="h-2.5 w-16 rounded bg-white/[0.04]" />
-          <div className="h-6 w-6 rounded-full bg-white/[0.04]" />
-        </div>
+        <div className="h-4 w-32 bg-zinc-800 rounded-full" />
       </div>
     </div>
   );
@@ -379,87 +294,49 @@ export function ProductsPage() {
   }, [fetching, hasMore, loading]);
 
   return (
-    <div className="min-h-screen bg-[#05090f] pt-20 sm:pt-24 pb-32 relative">
+    <div className="min-h-screen bg-zinc-900 pt-24 pb-20">
       <SEO
         title="AI Products"
         description="Portfolio AI products"
         url={`${window.location.origin}/ai-products`}
       />
 
-      {/* single soft top glow */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0"
-        aria-hidden
-        style={{
-          background:
-            "radial-gradient(ellipse 55% 30% at 50% 0%, rgba(6,182,212,0.055) 0%, transparent 60%)",
-        }}
-      />
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        {/* ── HEADER ── */}
-        <header className="pb-10 sm:pb-14">
-          <div
-            className="flex items-center gap-2.5 mb-6"
-            style={{ animation: "si 0.6s cubic-bezier(.22,1,.36,1) both" }}
-          >
-            <span className="w-4 h-px bg-cyan-400/50" />
-            <span className="text-[9px] font-bold tracking-[0.5em] uppercase text-cyan-400/50">
-              AI Products
+      <div className="container mx-auto px-4 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600/20 border border-blue-600/30 rounded-full mb-6">
+            <Sparkles className="w-5 h-5 text-blue-400" />
+            <span className="text-blue-400 font-semibold">
+              AI Innovation Portfolio
             </span>
           </div>
-
-          <h1
-            className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4"
-            style={{
-              animation: "si 0.65s 0.07s cubic-bezier(.22,1,.36,1) both",
-            }}
-          >
-            Products
+          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
+            AI Products & Solutions
           </h1>
-
-          <div
-            className="flex items-end justify-between gap-4 flex-wrap"
-            style={{
-              animation: "si 0.65s 0.14s cubic-bezier(.22,1,.36,1) both",
-            }}
-          >
-            <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed max-w-xs">
-              AI-powered tools and experiments, built for production.
-            </p>
-            {allProducts.length > 0 && (
-              <span className="text-[9px] font-bold text-zinc-700 tracking-[0.45em] uppercase tabular-nums">
-                {String(allProducts.length).padStart(2, "0")} total
-              </span>
-            )}
-          </div>
-
-          <div
-            className="mt-7 h-px bg-white/[0.07]"
-            style={{
-              animation: "ex 0.8s 0.25s cubic-bezier(.22,1,.36,1) both",
-            }}
-          />
-        </header>
+          <div className="w-24 h-1 bg-blue-600 mx-auto mb-6" />
+          <p className="text-xl text-zinc-300 max-w-3xl mx-auto">
+            AI-powered tools and experiments, built for production.
+          </p>
+        </div>
 
         {error && (
-          <p className="text-red-400/70 text-sm py-3 px-4 rounded-xl border border-red-900/25 bg-red-950/10 mb-8">
+          <p className="text-rose-400 text-sm border border-rose-900/40 bg-rose-950/20 rounded-lg px-4 py-3 mb-8">
             {error}
           </p>
         )}
 
-        {/* skeleton */}
+        {/* Skeleton */}
         {loading && allProducts.length === 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
+          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            {[0, 1, 2, 3].map((i) => (
               <SkeletonCard key={i} />
             ))}
           </div>
         )}
 
-        {/* ── 1→2→3 COLUMN SQUARE GRID ── */}
+        {/* Products Grid */}
         {allProducts.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
+          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {allProducts.map((item, i) => (
               <ProductCard
                 key={item._id}
@@ -475,25 +352,20 @@ export function ProductsPage() {
 
         {(fetching || (loading && allProducts.length > 0)) && (
           <div className="flex justify-center pt-10">
-            <span className="w-4 h-4 rounded-full border border-cyan-400/25 border-t-cyan-400 animate-spin" />
+            <div className="w-8 h-8 border-2 border-zinc-700 border-t-blue-600 rounded-full animate-spin" />
           </div>
         )}
 
         {!hasMore && allProducts.length > 0 && (
           <div className="flex items-center gap-4 mt-12">
-            <div className="h-px flex-1 bg-white/[0.06]" />
-            <span className="text-[9px] font-bold tracking-[0.6em] uppercase text-zinc-800">
+            <div className="h-px flex-1 bg-zinc-800" />
+            <span className="text-xs font-bold tracking-widest uppercase text-zinc-600">
               end
             </span>
-            <div className="h-px flex-1 bg-white/[0.06]" />
+            <div className="h-px flex-1 bg-zinc-800" />
           </div>
         )}
       </div>
-
-      <style>{`
-        @keyframes si { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:none } }
-        @keyframes ex { from { transform:scaleX(0); transform-origin:left } to { transform:scaleX(1) } }
-      `}</style>
     </div>
   );
 }

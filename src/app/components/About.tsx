@@ -6,7 +6,7 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import Profile from "../../assests/Profile.webp";
 import { STATS } from "../data/general";
 
-// ─── AnimatedImage (inlined + adapted from next/image → ImageWithFallback) ───
+// ─── AnimatedImage (unchanged) ───────────────────────────────────────────────
 function AnimatedImage({
   src,
   alt,
@@ -205,7 +205,7 @@ function AnimatedImage({
 }
 
 // ─── Count-up hook ────────────────────────────────────────────────────────────
-function useCountUp(value: string, active: boolean) {
+function useCountUp(value: string, duration: number, active: boolean) {
   const num = parseFloat(value.replace(/[^0-9.]/g, ""));
   const suffix = value.replace(/[0-9.]/g, "");
   const [count, setCount] = useState(0);
@@ -213,136 +213,49 @@ function useCountUp(value: string, active: boolean) {
     if (!active || isNaN(num)) return;
     const start = Date.now();
     const tick = () => {
-      const p = Math.min((Date.now() - start) / 2000, 1);
+      const p = Math.min((Date.now() - start) / duration, 1);
       const eased = 1 - Math.pow(1 - p, 3);
       setCount(Math.floor(eased * num));
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-  }, [active, num]);
+  }, [active, num, duration]);
   return isNaN(num) ? value : count + suffix;
 }
-// ─── Reveal ───────────────────────────────────────────────────────────────────
-function Reveal({
-  children,
-  delay = 0,
-  className = "",
+
+// ─── Stat item ────────────────────────────────────────────────────────────────
+function StatItem({
+  stat,
+  index,
+  isInView,
 }: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
+  stat: (typeof STATS)[number];
+  index: number;
+  isInView: boolean;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
-      },
-      { threshold: 0.12 },
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
+  const count = useCountUp(stat.value, 2000, isInView);
   return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0px)" : "translateY(28px)",
-        transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
-      }}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
+      className="text-center"
     >
-      {children}
-    </div>
-  );
-}
-
-// ─── Stat Card ────────────────────────────────────────────────────────────────
-function StatCard({
-  value,
-  label,
-  icon: Icon,
-  delay,
-  active,
-}: Stat & { delay: number; active: boolean }) {
-  const count = useCountUp(value, 1500, active);
-  return (
-    <Reveal delay={delay}>
-      <div
-        className="relative group text-center px-4 py-6 rounded-2xl overflow-hidden cursor-default"
-        style={{
-          background: "rgba(15,15,22,0.8)",
-          border: "1px solid rgba(55,65,81,0.6)",
-          transition: "border-color 0.3s",
-        }}
-        onMouseEnter={(e) =>
-          ((e.currentTarget as HTMLDivElement).style.borderColor =
-            "rgba(6,182,212,0.6)")
-        }
-        onMouseLeave={(e) =>
-          ((e.currentTarget as HTMLDivElement).style.borderColor =
-            "rgba(55,65,81,0.6)")
-        }
-      >
-        <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-500"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(6,182,212,0.1), rgba(37,99,235,0.07))",
-          }}
-        />
-        <Icon className="w-5 h-5 text-cyan-400 mx-auto mb-3 relative z-10" />
-        <div
-          className="text-3xl sm:text-4xl font-bold relative z-10"
-          style={{
-            fontFamily: "Georgia, serif",
-            background: "linear-gradient(90deg,#60a5fa,#22d3ee)",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            color: "transparent",
-            display: "inline-block",
-          }}
-        >
-          {count}
-        </div>
-        <div className="text-xs text-zinc-500 mt-1 relative z-10 tracking-widest uppercase">
-          {label}
-        </div>
+      <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-600/20 rounded-full mb-4">
+        <stat.icon className="w-8 h-8 text-blue-400" />
       </div>
-    </Reveal>
-  );
-}
-
-// ─── Pill tag ────────────────────────────────────────────────────────────────
-function PillTag({ children }: { children: React.ReactNode }) {
-  return (
-    <div
-      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full"
-      style={{
-        background: "rgba(6,182,212,0.07)",
-        border: "1px solid rgba(6,182,212,0.18)",
-      }}
-    >
-      <span
-        className="w-1.5 h-1.5 rounded-full bg-cyan-400 block"
-        style={{ animation: "pulse 2s infinite" }}
-      />
-      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-400 font-bold">
-        {children}
-      </span>
-    </div>
+      <div className="text-3xl md:text-4xl font-bold text-white mb-2">
+        {count}
+      </div>
+      <div className="text-zinc-400">{stat.label}</div>
+    </motion.div>
   );
 }
 
 // ─── About section ────────────────────────────────────────────────────────────
 export function About() {
   const ref = useRef(null);
-  const [inView, setInView] = useState(false);
-  const isInView = useInView(ref, { once: true, amount: 0.15 });
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
 
   const paragraphs = [
     "With over 20 years of proven global experience, I specialize in driving organizational transformation through agile methodologies, product ownership excellence, and cutting-edge AI integration.",
@@ -350,97 +263,29 @@ export function About() {
     "I've worked with Fortune 500 companies and startups alike, helping them navigate complex digital transformations and establish sustainable agile practices that drive measurable results.",
   ];
 
-  const expertiseTags = [
-    "Agile Transformation",
-    "AI Integration",
-    "Product Ownership",
-    "Digital Strategy",
-    "Executive Coaching",
-  ];
-
   return (
-    <section
-      id="about"
-      ref={ref}
-      className="relative py-20 sm:py-10 bg-zinc-950 overflow-hidden"
-    >
-      {/* ── Background ── */}
-      <div className="absolute inset-0 pointer-events-none select-none">
-        <div
-          className="absolute inset-0 opacity-[0.022]"
-          // style={{
-          //   backgroundImage:
-          //     "linear-gradient(rgba(6,182,212,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.9) 1px,transparent 1px)",
-          //   backgroundSize: "64px 64px",
-          // }}
-        />
-        <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px]"
-          style={{
-            background:
-              "radial-gradient(ellipse,rgba(6,182,212,.055) 0%,transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-0 w-80 h-80 rounded-full blur-3xl opacity-15"
-          style={{
-            background:
-              "radial-gradient(circle,rgba(99,102,241,.5),transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute top-1/3 right-0 w-56 h-56 rounded-full blur-3xl opacity-10"
-          style={{
-            background:
-              "radial-gradient(circle,rgba(6,182,212,.6),transparent 70%)",
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" ref={ref} className="py-20 bg-zinc-950">
+      <div className="container mx-auto px-4 lg:px-8">
         {/* ── Section heading ── */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="flex flex-col items-center text-center gap-4 mb-16 sm:mb-20"
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
         >
-          <PillTag>About Me</PillTag>
-
-          <h2
-            className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-white leading-tight tracking-tight"
-            style={{ fontFamily: "Georgia,'Times New Roman',serif" }}
-          >
-            The Person{" "}
-            <span
-              className="bg-clip-text text-transparent"
-              style={{
-                backgroundImage: "linear-gradient(135deg,#22d3ee,#6366f1)",
-              }}
-            >
-              Behind the Work
-            </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            About Me
           </h2>
-
-          <motion.div
-            initial={{ width: 0 }}
-            animate={isInView ? { width: 80 } : {}}
-            transition={{ duration: 0.9, delay: 0.4 }}
-            className="h-px"
-            style={{ background: "linear-gradient(90deg,#06b6d4,#6366f1)" }}
-          />
-          <p className="text-zinc-500 text-sm sm:text-base max-w-xs sm:max-w-md leading-relaxed">
-            Consultant · Founder · AI Integrator · Agile Coach
-          </p>
+          <div className="w-24 h-1 bg-blue-600 mx-auto" />
         </motion.div>
 
         {/* ── Image + Bio ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 items-stretch mb-16 sm:mb-20">
-          {/* AnimatedImage */}
+        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+          {/* AnimatedImage — kept exactly as-is */}
           <motion.div
-            initial={{ opacity: 0, x: -60 }}
+            initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.85, delay: 0.15 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
             className="w-full h-full max-w-[320px] sm:max-w-sm mx-auto md:max-w-none"
           >
             <AnimatedImage
@@ -451,102 +296,35 @@ export function About() {
             />
           </motion.div>
 
-          {/* Bio */}
+          {/* Bio text */}
           <motion.div
-            initial={{ opacity: 0, x: 60 }}
+            initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.85, delay: 0.3 }}
-            className="flex flex-col gap-5 sm:gap-6"
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="space-y-6"
           >
-            <div>
-              <h3
-                className="text-2xl sm:text-3xl font-bold text-white"
-                style={{ fontFamily: "Georgia,'Times New Roman',serif" }}
-              >
-                Founder & Agile Consultant
-              </h3>
-              <div
-                className="h-px w-10 mt-3"
-                style={{
-                  background: "linear-gradient(90deg,#06b6d4,transparent)",
-                }}
-              />
-            </div>
-
-            <div className="flex flex-col gap-4">
-              {paragraphs.map((p, i) => (
-                <motion.p
-                  key={i}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.55, delay: 0.5 + i * 0.12 }}
-                  className="text-zinc-400 text-[14.5px] sm:text-base leading-relaxed"
-                >
-                  {p}
-                </motion.p>
-              ))}
-            </div>
-
-            {/* Expertise tags */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: 0.85 }}
-              className="flex flex-wrap gap-2 pt-1"
-            >
-              {expertiseTags.map((tag, i) => (
-                <span
-                  key={i}
-                  className="font-mono text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full cursor-default transition-all duration-200"
-                  style={{
-                    background: "rgba(6,182,212,0.06)",
-                    border: "1px solid rgba(6,182,212,0.15)",
-                    color: "#67e8f9",
-                  }}
-                  onMouseEnter={(e) => {
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.background = "rgba(6,182,212,0.14)";
-                    el.style.borderColor = "rgba(6,182,212,0.4)";
-                    el.style.color = "#22d3ee";
-                  }}
-                  onMouseLeave={(e) => {
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.background = "rgba(6,182,212,0.06)";
-                    el.style.borderColor = "rgba(6,182,212,0.15)";
-                    el.style.color = "#67e8f9";
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </motion.div>
+            <h3 className="text-3xl font-bold text-white">
+              Transforming Organizations Through Innovation
+            </h3>
+            {paragraphs.map((p, i) => (
+              <p key={i} className="text-zinc-300 text-lg leading-relaxed">
+                {p}
+              </p>
+            ))}
           </motion.div>
         </div>
 
-        {/* ── Stats ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.55 }}
-        >
-          <div className="flex items-center gap-4 mb-8 sm:mb-10">
-            <div className="h-px flex-1 bg-zinc-800/70" />
-            <PillTag>By the Numbers</PillTag>
-            <div className="h-px flex-1 bg-zinc-800/70" />
-          </div>
-
-          {/* ── Stats Row ── */}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4 sm:mb-20">
-            {STATS.map((stat, i) => (
-              <StatCard
-                key={stat.label}
-                {...stat}
-                delay={i * 0.12}
-                active={inView}
-              />
-            ))}
-          </div>
-        </motion.div>
+        {/* ── Stats Grid ── */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          {STATS.map((stat, index) => (
+            <StatItem
+              key={stat.label}
+              stat={stat}
+              index={index}
+              isInView={isInView}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

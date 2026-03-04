@@ -283,7 +283,9 @@ export function CaseStudies() {
         {/* Cards */}
         <div className="space-y-16">
           {caseStudies.map((item, index) => (
-            <CaseStudyCard key={item._id} item={item} index={index} />
+            <Link key={item._id} to={`/case-studies/${item.slug}`}>
+              <CaseStudyCard key={item._id} item={item} index={index} />
+            </Link>
           ))}
         </div>
 
