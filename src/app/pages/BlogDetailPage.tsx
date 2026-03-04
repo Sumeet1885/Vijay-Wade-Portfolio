@@ -1,7 +1,16 @@
 import { Link, useParams } from "react-router";
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Calendar, Clock, Share2 } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Clock,
+  Share2,
+  Tag,
+  BookOpen,
+  Layers,
+} from "lucide-react";
 import { SEO } from "../../components/SEO";
 import { PortableTextContent } from "../../components/PortableTextContent";
 import { useBlog } from "../../hooks/useBlog";
@@ -21,7 +30,7 @@ type BlogDetail = {
   category?: string[];
   tags?: string[];
   galleryImages?: SanityImageSource[];
-  Subject?: string;
+  subject?: string;
   isPopular?: boolean;
   seoTitle?: string;
   seoDescription?: string;
@@ -134,10 +143,8 @@ export function BlogDetailPage() {
     error: string | null;
   };
 
-  // ── Loading ──
   if (loading) return <LoadingSkeleton />;
 
-  // ── Error ──
   if (error)
     return (
       <div className="min-h-screen bg-zinc-900 flex items-center justify-center px-4">
@@ -156,7 +163,6 @@ export function BlogDetailPage() {
       </div>
     );
 
-  // ── Not found ──
   if (!blog)
     return (
       <div className="min-h-screen bg-zinc-900 flex items-center justify-center px-4">
@@ -190,7 +196,6 @@ export function BlogDetailPage() {
       })
     : null;
 
-  // ── Word count + read time (from Sanity body) ──
   const wordCount = blog.body
     ? blog.body
         .flatMap((b: any) => b.children ?? [])
@@ -205,9 +210,8 @@ export function BlogDetailPage() {
     ? (urlFor(blog.mainImage) as any)?.width(1200).height(640).url()
     : null;
 
-  // ── Primary category for the badge ──
   const primaryCategory =
-    blog.Subject || (blog.category && blog.category[0]) || null;
+    blog.subject || (blog.category && blog.category[0]) || null;
 
   return (
     <div className="min-h-screen bg-zinc-900 pt-24 pb-20">
@@ -245,194 +249,274 @@ export function BlogDetailPage() {
           </Link>
         </motion.div>
 
-        <article className="max-w-4xl mx-auto">
-          {/* ── Header ── */}
-          <motion.header
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-8"
-          >
-            {/* Category / Subject badges */}
-            <div className="mb-4 flex flex-wrap gap-2">
-              {primaryCategory && (
-                <span className="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-full">
-                  {primaryCategory}
-                </span>
-              )}
-              {/* Remaining categories after the primary one */}
-              {blog.category &&
-                blog.category
-                  .filter((_, i) => i > 0 || blog.Subject)
-                  .map((cat, i) => (
-                    <span
-                      key={i}
-                      className="px-4 py-2 bg-zinc-800 text-zinc-200 text-sm font-semibold rounded-full"
-                    >
-                      {cat}
-                    </span>
-                  ))}
-              {blog.isPopular && (
-                <span className="px-4 py-2 bg-amber-400/10 border border-amber-400/30 text-amber-400 text-sm font-semibold rounded-full">
-                  ✦ Popular
-                </span>
-              )}
-            </div>
-
-            {/* Title */}
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              {blog.title}
-            </h1>
-
-            {/* Meta row — date + read time (matches BlogPost exactly) */}
-            <div className="flex flex-wrap items-center gap-6 text-zinc-400 mb-6">
-              {date && (
-                <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4" />
-                  <span>{date}</span>
-                </div>
-              )}
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                <span>{readTime}</span>
-              </div>
-            </div>
-
-            {/* Excerpt */}
-            {blog.excerpt && (
-              <p className="text-xl text-zinc-300 leading-relaxed">
-                {blog.excerpt}
-              </p>
-            )}
-          </motion.header>
-
-          {/* ── Featured Image ── */}
-          {heroImageUrl && (
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-12 rounded-2xl overflow-hidden"
-            >
-              <img
-                src={heroImageUrl}
-                alt={blog.title}
-                className="w-full h-auto object-cover"
-                style={{ maxHeight: "560px" }}
-              />
-            </motion.div>
-          )}
-
-          {/* ── Body content ── */}
-          {blog.body && blog.body.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="prose prose-invert prose-lg max-w-none mb-12"
-            >
-              <div className="text-zinc-300 leading-relaxed space-y-6">
-                <PortableTextContent blocks={blog.body} />
-              </div>
-            </motion.div>
-          )}
-
-          {/* ── Gallery ── */}
-          {blog.galleryImages && blog.galleryImages.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="mb-12"
-            >
-              <h2 className="text-2xl font-bold text-white mb-6">Gallery</h2>
-              <Gallery images={blog.galleryImages} />
-            </motion.section>
-          )}
-
-          {/* ── Tags ── */}
-          {blog.tags && blog.tags.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.55 }}
-              className="mb-12 pt-6 border-t border-zinc-800"
-            >
-              <p className="text-zinc-500 text-sm mb-3 font-semibold uppercase tracking-widest">
-                Tags
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {blog.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="px-4 py-2 bg-blue-600/10 border border-blue-600/30 text-blue-400 font-semibold rounded-lg text-sm"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* ── Footer — author + share (matches BlogPost footer exactly) ── */}
-          <motion.footer
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-16 pt-8 border-t border-zinc-800"
-          >
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="text-center sm:text-left">
-                <p className="text-zinc-400 mb-2">Written by</p>
-                <p className="text-white font-semibold text-lg">Vijay Wade</p>
-                <p className="text-zinc-400 text-sm">
-                  Product Owner &amp; Agile Consultant
-                </p>
-              </div>
-
-              <button
-                onClick={() => {
-                  if (navigator.share) {
-                    navigator.share({
-                      title: blog.title,
-                      text: blog.excerpt || "",
-                      url: window.location.href,
-                    });
-                  } else {
-                    navigator.clipboard.writeText(window.location.href);
-                  }
-                }}
-                className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold"
-              >
-                <Share2 className="w-4 h-4" />
-                Share Article
-              </button>
-            </div>
-          </motion.footer>
-
-          {/* ── More Articles CTA (matches BlogPost CTA exactly) ── */}
+        {/* ── Hero Image — full width, before everything ── */}
+        {heroImageUrl && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="mt-12 p-8 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 border border-blue-600/30 rounded-2xl text-center"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mb-12 rounded-2xl overflow-hidden"
           >
-            <h3 className="text-2xl font-bold text-white mb-4">
-              Enjoyed This Article?
-            </h3>
-            <p className="text-zinc-300 mb-6">
-              Explore more insights on product ownership, agile transformation,
-              and AI integration
-            </p>
-            <Link
-              to="/blogs"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold"
-            >
-              View All Articles
-              <ArrowRight className="w-5 h-5" />
-            </Link>
+            <img
+              src={heroImageUrl}
+              alt={blog.title}
+              className="w-full h-auto object-cover"
+              style={{ maxHeight: "560px" }}
+            />
           </motion.div>
-        </article>
+        )}
+
+        {/* ── Two column layout: content left, sidebar right ── */}
+        <div className="flex flex-col lg:flex-row gap-12">
+          {/* ── LEFT — main article content ── */}
+          <article className="flex-1 min-w-0">
+            <motion.header
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="mb-8"
+            >
+              {/* Category / Subject badges */}
+              <div className="mb-4 flex flex-wrap gap-2">
+                {primaryCategory && (
+                  <span className="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-full">
+                    {primaryCategory}
+                  </span>
+                )}
+                {blog.category &&
+                  blog.category
+                    .filter((_, i) => i > 0 || blog.subject)
+                    .map((cat, i) => (
+                      <span
+                        key={i}
+                        className="px-4 py-2 bg-zinc-800 text-zinc-200 text-sm font-semibold rounded-full"
+                      >
+                        {cat}
+                      </span>
+                    ))}
+                {blog.isPopular && (
+                  <span className="px-4 py-2 bg-amber-400/10 border border-amber-400/30 text-amber-400 text-sm font-semibold rounded-full">
+                    ✦ Popular
+                  </span>
+                )}
+              </div>
+
+              {/* Title */}
+              <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                {blog.title}
+              </h1>
+
+              {/* Meta row */}
+              <div className="flex flex-wrap items-center gap-6 text-zinc-400 mb-6">
+                {date && (
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4" />
+                    <span>{date}</span>
+                  </div>
+                )}
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4" />
+                  <span>{readTime}</span>
+                </div>
+              </div>
+
+              {/* Excerpt */}
+              {blog.excerpt && (
+                <p className="text-xl text-zinc-300 leading-relaxed">
+                  {blog.excerpt}
+                </p>
+              )}
+            </motion.header>
+
+            {/* Body */}
+            {blog.body && blog.body.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="prose prose-invert prose-lg max-w-none mb-12"
+              >
+                <div className="text-zinc-300 leading-relaxed space-y-6">
+                  <PortableTextContent blocks={blog.body} />
+                </div>
+              </motion.div>
+            )}
+
+            {/* Gallery */}
+            {blog.galleryImages && blog.galleryImages.length > 0 && (
+              <motion.section
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="mb-12"
+              >
+                <h2 className="text-2xl font-bold text-white mb-6">Gallery</h2>
+                <Gallery images={blog.galleryImages} />
+              </motion.section>
+            )}
+
+            {/* Footer — author + share */}
+            <motion.footer
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="mt-16 pt-8 border-t border-zinc-800"
+            >
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div className="text-center sm:text-left">
+                  <p className="text-zinc-400 mb-2">Written by</p>
+                  <p className="text-white font-semibold text-lg">Vijay Wade</p>
+                  <p className="text-zinc-400 text-sm">
+                    Product Owner &amp; Agile Consultant
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    if (navigator.share) {
+                      navigator.share({
+                        title: blog.title,
+                        text: blog.excerpt || "",
+                        url: window.location.href,
+                      });
+                    } else {
+                      navigator.clipboard.writeText(window.location.href);
+                    }
+                  }}
+                  className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold"
+                >
+                  <Share2 className="w-4 h-4" />
+                  Share Article
+                </button>
+              </div>
+            </motion.footer>
+
+            {/* More Articles CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+              className="mt-12 p-8 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 border border-blue-600/30 rounded-2xl text-center"
+            >
+              <h3 className="text-2xl font-bold text-white mb-4">
+                Enjoyed This Article?
+              </h3>
+              <p className="text-zinc-300 mb-6">
+                Explore more insights on product ownership, agile
+                transformation, and AI integration
+              </p>
+              <Link
+                to="/blogs"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold"
+              >
+                View All Articles
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </motion.div>
+          </article>
+
+          {/* ── RIGHT SIDEBAR ── */}
+          <aside className="w-full lg:w-72 xl:w-80 flex-shrink-0">
+            <div className="lg:sticky lg:top-28 space-y-6">
+              {/* Article Info */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="bg-zinc-950 border border-zinc-800 rounded-xl p-6"
+              >
+                <p className="text-zinc-500 text-sm font-semibold uppercase tracking-widest mb-4">
+                  Article Info
+                </p>
+                <div className="space-y-3">
+                  {date && (
+                    <div className="flex items-center gap-2 text-zinc-400">
+                      <Calendar className="w-4 h-4" />
+                      <span>{date}</span>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-2 text-zinc-400">
+                    <Clock className="w-4 h-4" />
+                    <span>{readTime}</span>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Subject */}
+              {blog.subject && (
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.35 }}
+                  className="bg-zinc-950 border border-zinc-800 rounded-xl p-6"
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <BookOpen className="w-4 h-4 text-blue-400" />
+                    <p className="text-zinc-500 text-sm font-semibold uppercase tracking-widest">
+                      Subject
+                    </p>
+                  </div>
+                  <p className="text-blue-400 font-semibold text-sm leading-relaxed">
+                    {blog.subject}
+                  </p>
+                </motion.div>
+              )}
+
+              {/* Categories */}
+              {blog.category && blog.category.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.4 }}
+                  className="bg-zinc-950 border border-zinc-800 rounded-xl p-6"
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <Layers className="w-4 h-4 text-blue-400" />
+                    <p className="text-zinc-500 text-sm font-semibold uppercase tracking-widest">
+                      Categories
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {blog.category.map((cat, idx) => (
+                      <span
+                        key={idx}
+                        className="px-4 py-2 bg-zinc-800 text-zinc-200 font-semibold rounded-lg text-sm"
+                      >
+                        {cat}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Tags */}
+              {blog.tags && blog.tags.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.45 }}
+                  className="bg-zinc-950 border border-zinc-800 rounded-xl p-6"
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <Tag className="w-4 h-4 text-blue-400" />
+                    <p className="text-zinc-500 text-sm font-semibold uppercase tracking-widest">
+                      Tags
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {blog.tags.map((tag, idx) => (
+                      <span
+                        key={idx}
+                        className="px-4 py-2 bg-blue-600/10 border border-blue-600/30 text-blue-400 font-semibold rounded-lg text-sm"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   );

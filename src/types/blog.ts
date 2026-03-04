@@ -1,20 +1,20 @@
 export interface SanityImageSource {
-  _type?: 'image';
+  _type?: "image";
   asset?: {
     _ref?: string;
-    _type?: 'reference';
+    _type?: "reference";
   };
 }
 
 export interface PortableTextSpan {
   _key: string;
-  _type: 'span';
+  _type: "span";
   text: string;
 }
 
 export interface PortableTextBlock {
   _key: string;
-  _type: 'block';
+  _type: "block";
   style?: string;
   children?: PortableTextSpan[];
 }
@@ -24,6 +24,9 @@ export interface Blog {
   title: string;
   slug: string;
   excerpt?: string;
+  subject?: string;
+  tags?: string[];
+  category?: string[];
   mainImage?: SanityImageSource;
   publishedAt: string;
   body?: PortableTextBlock[];

@@ -63,6 +63,8 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
   const { ref, visible } = useInView();
   const stats = item.stats ?? FALLBACK_STATS;
 
+  console.log(stats);
+
   const date = item.publishedAt
     ? new Date(item.publishedAt).toLocaleDateString("en-US", {
         year: "numeric",
@@ -164,14 +166,15 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
 
           {/* Results Grid */}
           <div className="grid grid-cols-2 gap-4 mb-6 p-6 bg-zinc-900 rounded-xl">
-            {stats.map((s, idx) => (
-              <div key={idx} className="text-center">
-                <div className="text-3xl font-bold text-blue-400 mb-1">
-                  {s.value}
+            {stats &&
+              Object.entries(stats).map(([label, value], idx) => (
+                <div key={idx} className="text-center">
+                  <div className="text-3xl font-bold text-blue-400 mb-1">
+                    {value}
+                  </div>
+                  <div className="text-sm text-zinc-400">{label}</div>
                 </div>
-                <div className="text-sm text-zinc-400">{s.label}</div>
-              </div>
-            ))}
+              ))}
           </div>
 
           {/* Key Outcomes */}

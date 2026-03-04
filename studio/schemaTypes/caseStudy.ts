@@ -32,10 +32,9 @@ export const caseStudySchema = {
       of: [{ type: "image" }],
     },
     {
-      name: "technologiesUsed",
-      title: "Technologies used",
-      type: "array",
-      of: [{ type: "string" }],
+      name: "industry",
+      title: "Industry",
+      type: "string",
     },
     { name: "projectUrl", title: "Project URL", type: "url" },
     {
@@ -56,6 +55,33 @@ export const caseStudySchema = {
       title: "Solutions Proposed",
       type: "array",
       of: [{ type: "string" }],
+    },
+{
+      name: "stats",
+      title: "Stats",
+      type: "object",
+      fields: [
+        {
+          name: "teamMembers",
+          title: "Team Members",
+          type: "string",
+        },
+        {
+          name: "workTime",
+          title: "Work Time",
+          type: "string",
+        },
+        {
+          name: "impact",
+          title: "Impact",
+          type: "string",
+        },
+        {
+          name: "role",
+          title: "Role",
+          type: "string",
+        },
+      ],
     },
     {
       name: "isPopular",

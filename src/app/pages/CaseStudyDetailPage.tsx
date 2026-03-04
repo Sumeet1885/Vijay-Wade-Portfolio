@@ -13,7 +13,8 @@ import {
   Calendar,
   Users,
   Globe,
-  Image,
+  BarChart2,
+  Building2,
 } from "lucide-react";
 import { SEO } from "../../components/SEO";
 import { PortableTextContent } from "../../components/PortableTextContent";
@@ -23,12 +24,15 @@ import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import type { PortableTextBlock } from "../../types/blog";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
+type Stats = Record<string, string | number>;
+
 type CaseStudyDetail = {
   _id: string;
   title: string;
   slug: string;
   clientName?: string;
   projectType?: string;
+  industry?: string;
   shortSummary?: string;
   heroImage?: SanityImageSource;
   galleryImages?: SanityImageSource[];
@@ -38,6 +42,7 @@ type CaseStudyDetail = {
   body?: PortableTextBlock[];
   challenges?: string[];
   solutions?: string[];
+  stats?: Stats;
   isPopular?: boolean;
   seoTitle?: string;
   seoDescription?: string;
@@ -289,7 +294,7 @@ export function CaseStudyDetailPage() {
               </p>
             )}
 
-            {/* Meta row — client, date, project URL */}
+            {/* Meta row — client, date, projectType, industry */}
             <div className="flex flex-wrap items-center gap-6 text-zinc-400 mb-6">
               {caseStudy.clientName && (
                 <div className="flex items-center gap-2">
@@ -309,6 +314,15 @@ export function CaseStudyDetailPage() {
                 <div className="flex items-center gap-2">
                   <Zap className="w-5 h-5 text-blue-400" />
                   <span>{caseStudy.projectType}</span>
+                </div>
+              )}
+              {/* ── Industry ── */}
+              {caseStudy.industry && (
+                <div className="flex items-center gap-2">
+                  <Building2 className="w-5 h-5 text-blue-400" />
+                  <span className="text-white font-semibold">
+                    {caseStudy.industry}
+                  </span>
                 </div>
               )}
             </div>
@@ -349,73 +363,65 @@ export function CaseStudyDetailPage() {
             </motion.section>
           )}
 
-          {/* ── Stats bar ── */}
-          {caseStudy.challenges?.length ||
-          caseStudy.solutions?.length ||
-          caseStudy.technologiesUsed?.length ||
-          caseStudy.galleryImages?.length ? (
+          {/* ── Project Stats ── */}
+          {caseStudy.stats && Object.keys(caseStudy.stats).length > 0 && (
             <motion.section
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="mb-12"
             >
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {[
-                  {
-                    icon: <Target className="w-5 h-5 text-red-400" />,
-                    value: caseStudy.challenges?.length ?? 0,
-                    label: "Challenges",
-                    color: "text-red-400",
-                  },
-                  {
-                    icon: <CheckCircle className="w-5 h-5 text-green-400" />,
-                    value: caseStudy.solutions?.length ?? 0,
-                    label: "Solutions",
-                    color: "text-green-400",
-                  },
-                  {
-                    icon: <Zap className="w-5 h-5 text-blue-400" />,
-                    value: caseStudy.technologiesUsed?.length ?? 0,
-                    label: "Technologies",
-                    color: "text-blue-400",
-                  },
-                  {
-                    icon: <Image className="w-5 h-5 text-cyan-400" />,
-                    value: caseStudy.galleryImages?.length ?? 0,
-                    label: "Gallery",
-                    color: "text-cyan-400",
-                  },
-                ].map((stat, idx) => (
+              <div className="flex items-center gap-2 mb-6">
+                <BarChart2 className="w-6 h-6 text-blue-400" />
+                <h2 className="text-2xl font-bold text-white">
+                  Project Results
+                </h2>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+                {Object.entries(caseStudy.stats).map(([label, value], idx) => (
                   <div
                     key={idx}
-                    className="bg-gradient-to-br from-zinc-950 to-zinc-900 border border-zinc-800 rounded-xl p-6 text-center"
+                    className="relative bg-zinc-950 border border-zinc-800 rounded-2xl p-6 text-center overflow-hidden hover:border-blue-600/50 transition-all duration-300 hover:shadow-[0_0_30px_-8px_rgba(37,99,235,0.3)]"
                   >
-                    <div className="flex justify-center mb-2">{stat.icon}</div>
-                    <div
-                      className={`text-3xl md:text-4xl font-bold mb-1 ${stat.color}`}
-                    >
-                      {String(stat.value).padStart(2, "0")}
+                    {/* top accent line */}
+                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-600 via-cyan-500 to-transparent" />
+
+                    {/* icon */}
+                    <div className="flex justify-center mb-3">
+                      <div className="w-10 h-10 rounded-full bg-blue-600/10 border border-blue-600/20 flex items-center justify-center">
+                        <BarChart2 className="w-5 h-5 text-blue-400" />
+                      </div>
                     </div>
-                    <div className="text-zinc-300 text-sm">{stat.label}</div>
+
+                    {/* metric value */}
+                    <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2 leading-none">
+                      {value as string}
+                    </div>
+
+                    {/* divider */}
+                    <div className="w-8 h-px bg-zinc-700 mx-auto mb-2" />
+
+                    {/* label */}
+                    <div className="text-zinc-400 text-sm font-medium leading-snug first-letter:uppercase  ">
+                      {label}
+                    </div>
                   </div>
                 ))}
               </div>
             </motion.section>
-          ) : null}
+          )}
 
-          {/* ── Challenges & Solutions ── */}
-          {((caseStudy.challenges && caseStudy.challenges.length > 0) ||
-            (caseStudy.solutions && caseStudy.solutions.length > 0)) && (
-            <div className="grid md:grid-cols-2 gap-8 mb-12">
-              {/* Challenges */}
+          {/* ── Challenges + Solutions ── */}
+          {(caseStudy.challenges?.length || caseStudy.solutions?.length) && (
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.32 }}
+              className="grid md:grid-cols-2 gap-8 mb-12"
+            >
+              {/* ── Challenges ── */}
               {caseStudy.challenges && caseStudy.challenges.length > 0 && (
-                <motion.section
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.35 }}
-                  className="bg-zinc-950 border border-zinc-800 rounded-xl p-8"
-                >
+                <section className="bg-zinc-950 border border-zinc-800 rounded-xl p-8">
                   <div className="flex items-center gap-2 mb-6">
                     <Target className="w-6 h-6 text-red-400" />
                     <h2 className="text-2xl font-bold text-white">
@@ -436,17 +442,12 @@ export function CaseStudyDetailPage() {
                       </li>
                     ))}
                   </ul>
-                </motion.section>
+                </section>
               )}
 
-              {/* Solutions / Key Points */}
+              {/* ── Solutions / Key Points ── */}
               {caseStudy.solutions && caseStudy.solutions.length > 0 && (
-                <motion.section
-                  initial={{ opacity: 0, x: 30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.35 }}
-                  className="bg-zinc-950 border border-zinc-800 rounded-xl p-8"
-                >
+                <section className="bg-zinc-950 border border-zinc-800 rounded-xl p-8">
                   <div className="flex items-center gap-2 mb-6">
                     <Lightbulb className="w-6 h-6 text-yellow-400" />
                     <h2 className="text-2xl font-bold text-white">
@@ -467,9 +468,9 @@ export function CaseStudyDetailPage() {
                       </li>
                     ))}
                   </ul>
-                </motion.section>
+                </section>
               )}
-            </div>
+            </motion.div>
           )}
 
           {/* ── Technologies ── */}
