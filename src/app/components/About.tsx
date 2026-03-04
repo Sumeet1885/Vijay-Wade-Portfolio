@@ -10,7 +10,6 @@ import { STATS } from "../data/general";
 function AnimatedImage({
   src,
   alt,
-
 }: {
   src: any;
   alt: string;
@@ -144,7 +143,6 @@ function AnimatedImage({
             }}
           />
 
-
           {/* Hover orbs */}
           {isHovering &&
             [
@@ -224,115 +222,98 @@ function useCountUp(value: string, active: boolean) {
   }, [active, num]);
   return isNaN(num) ? value : count + suffix;
 }
-
-// ─── Stat card ────────────────────────────────────────────────────────────────
-function StatCard({
-  stat,
-  index,
-  isInView,
+// ─── Reveal ───────────────────────────────────────────────────────────────────
+function Reveal({
+  children,
+  delay = 0,
+  className = "",
 }: {
-  stat: {
-    icon: React.ComponentType<{ className?: string }>;
-    value: string;
-    label: string;
-  };
-  index: number;
-  isInView: boolean;
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
 }) {
-  const display = useCountUp(stat.value, isInView);
-  const [hovered, setHovered] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.12 },
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="relative rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center overflow-hidden cursor-pointer"
+    <div
+      ref={ref}
+      className={className}
       style={{
-        background: hovered ? "rgba(12,18,32,0.98)" : "rgba(10,14,26,0.9)",
-        border: `1px solid ${hovered ? "rgba(6,182,212,0.4)" : "rgba(55,65,81,0.5)"}`,
-        backdropFilter: "blur(14px)",
-        boxShadow: hovered
-          ? "0 0 0 1px rgba(6,182,212,0.15), 0 20px 40px rgba(0,0,0,0.4)"
-          : "0 4px 24px rgba(0,0,0,0.3)",
-        transition: "all 0.35s ease",
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0px)" : "translateY(28px)",
+        transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
       }}
     >
-      {/* Glow line */}
-      <div
-        className="absolute top-0 left-0 right-0 h-px transition-opacity duration-500"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, #22d3ee, transparent)",
-          opacity: hovered ? 1 : 0,
-        }}
-      />
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full blur-2xl transition-opacity duration-500"
-        style={{ background: "rgba(6,182,212,0.12)", opacity: hovered ? 1 : 0 }}
-      />
+      {children}
+    </div>
+  );
+}
 
-      {/* Icon */}
+// ─── Stat Card ────────────────────────────────────────────────────────────────
+function StatCard({
+  value,
+  label,
+  icon: Icon,
+  delay,
+  active,
+}: Stat & { delay: number; active: boolean }) {
+  const count = useCountUp(value, 1500, active);
+  return (
+    <Reveal delay={delay}>
       <div
-        className="relative z-10 flex items-center justify-center w-11 h-11 sm:w-13 sm:h-13 rounded-xl mb-4"
+        className="relative group text-center px-4 py-6 rounded-2xl overflow-hidden cursor-default"
         style={{
-          background: hovered
-            ? "linear-gradient(135deg,rgba(6,182,212,0.22),rgba(37,99,235,0.16))"
-            : "rgba(6,182,212,0.08)",
-          border: `1px solid ${hovered ? "rgba(6,182,212,0.5)" : "rgba(6,182,212,0.18)"}`,
-          transform: hovered ? "scale(1.08)" : "scale(1)",
-          boxShadow: hovered ? "0 0 20px rgba(6,182,212,0.2)" : "none",
-          transition: "all 0.3s ease",
-          padding: "10px",
+          background: "rgba(15,15,22,0.8)",
+          border: "1px solid rgba(55,65,81,0.6)",
+          transition: "border-color 0.3s",
         }}
+        onMouseEnter={(e) =>
+          ((e.currentTarget as HTMLDivElement).style.borderColor =
+            "rgba(6,182,212,0.6)")
+        }
+        onMouseLeave={(e) =>
+          ((e.currentTarget as HTMLDivElement).style.borderColor =
+            "rgba(55,65,81,0.6)")
+        }
       >
-        <stat.icon
-          className="w-5 h-5 sm:w-6 sm:h-6"
+        <div
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-500"
           style={{
-            color: hovered ? "#22d3ee" : "#67e8f9",
-            transition: "color 0.3s ease",
+            background:
+              "linear-gradient(135deg, rgba(6,182,212,0.1), rgba(37,99,235,0.07))",
           }}
         />
+        <Icon className="w-5 h-5 text-cyan-400 mx-auto mb-3 relative z-10" />
+        <div
+          className="text-3xl sm:text-4xl font-bold relative z-10"
+          style={{
+            fontFamily: "Georgia, serif",
+            background: "linear-gradient(90deg,#60a5fa,#22d3ee)",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            color: "transparent",
+            display: "inline-block",
+          }}
+        >
+          {count}
+        </div>
+        <div className="text-xs text-zinc-500 mt-1 relative z-10 tracking-widest uppercase">
+          {label}
+        </div>
       </div>
-
-      {/* Value */}
-      <span
-        className="relative z-10 text-3xl sm:text-4xl font-bold tabular-nums bg-clip-text text-transparent"
-        style={{
-          fontFamily: "Georgia,'Times New Roman',serif",
-          backgroundImage: hovered
-            ? "linear-gradient(135deg,#f8fafc,#22d3ee,#3b82f6)"
-            : "linear-gradient(135deg,#cbd5e1,#94a3b8)",
-          transition: "all 0.35s ease",
-        }}
-      >
-        {display}
-      </span>
-
-      {/* Divider */}
-      <div
-        className="relative z-10 my-2.5 h-px rounded-full transition-all duration-500"
-        style={{
-          background: hovered
-            ? "linear-gradient(90deg,#06b6d4,#3b82f6)"
-            : "rgba(55,65,81,0.6)",
-          width: hovered ? "40px" : "20px",
-        }}
-      />
-
-      {/* Label */}
-      <p
-        className="relative z-10 text-[10px] sm:text-xs font-semibold tracking-widest uppercase"
-        style={{
-          color: hovered ? "#94a3b8" : "#6b7280",
-          transition: "color 0.3s ease",
-        }}
-      >
-        {stat.label}
-      </p>
-    </motion.div>
+    </Reveal>
   );
 }
 
@@ -360,6 +341,7 @@ function PillTag({ children }: { children: React.ReactNode }) {
 // ─── About section ────────────────────────────────────────────────────────────
 export function About() {
   const ref = useRef(null);
+  const [inView, setInView] = useState(false);
   const isInView = useInView(ref, { once: true, amount: 0.15 });
 
   const paragraphs = [
@@ -380,7 +362,7 @@ export function About() {
     <section
       id="about"
       ref={ref}
-      className="relative py-20 sm:py-28 bg-zinc-950 overflow-hidden"
+      className="relative py-20 sm:py-10 bg-zinc-950 overflow-hidden"
     >
       {/* ── Background ── */}
       <div className="absolute inset-0 pointer-events-none select-none">
@@ -553,9 +535,15 @@ export function About() {
             <div className="h-px flex-1 bg-zinc-800/70" />
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+          {/* ── Stats Row ── */}
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4 sm:mb-20">
             {STATS.map((stat, i) => (
-              <StatCard key={i} stat={stat} index={i} isInView={isInView} />
+              <StatCard
+                key={stat.label}
+                {...stat}
+                delay={i * 0.12}
+                active={inView}
+              />
             ))}
           </div>
         </motion.div>
