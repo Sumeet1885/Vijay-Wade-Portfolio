@@ -3,6 +3,8 @@ import { Root } from "./Root";
 import { Home } from "./pages/Home";
 import { ProductsPage } from "./pages/ProductsPage";
 import { ProductDetailPage } from "./pages/ProductDetail";
+import { HobbiesPage } from "./pages/HobbiesPage";
+import { TalkShowsPage } from "./pages/TalkShowPage";
 
 export const router = createBrowserRouter([
   {
@@ -46,6 +48,20 @@ export const router = createBrowserRouter([
         lazy: () =>
           import("./pages/ProductsPage").then((m) => ({
             Component: m.ProductsPage,
+          })),
+      },
+      {
+        path: "hobbies-interests/",
+        lazy: () =>
+          import("./pages/HobbiesPage").then((m) => ({
+            Component: HobbiesPage,
+          })),
+      },
+      {
+        path: "talkshow-engagements/",
+        lazy: () =>
+          import("./pages/TalkShowPage").then((m) => ({
+            Component: TalkShowsPage,
           })),
       },
       {

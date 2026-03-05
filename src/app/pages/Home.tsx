@@ -6,6 +6,7 @@ import { ProductSnippets } from "../components/ProductSnippets";
 import { BlogSnippets } from "../components/BlogSnippets";
 import { RecommendationsSection } from "../components/RecommendationsSection";
 import { useHandleScrollOnLoad } from "../hooks/useScrollToSection";
+import { ExploreSection } from "../components/ExploreSection";
 
 export function Home() {
   useHandleScrollOnLoad();
@@ -16,6 +17,7 @@ export function Home() {
       <Services />
       <CaseStudies />
       <ProductSnippets />
+      <ExploreSection />
       <BlogSnippets />
       <RecommendationsSection />
     </>
