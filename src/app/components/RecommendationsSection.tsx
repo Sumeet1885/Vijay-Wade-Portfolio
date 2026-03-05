@@ -185,7 +185,7 @@ export function RecommendationsSection() {
       id="recommendations"
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative py-24 md:py-32 overflow-hidden bg-zinc-900"
+      className="relative py-24 md:py-26 overflow-hidden bg-zinc-900"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -260,7 +260,7 @@ export function RecommendationsSection() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-16 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-12 relative z-10">
         <div className="text-center">
           <motion.div
             className="inline-flex items-center gap-2 mb-4"
