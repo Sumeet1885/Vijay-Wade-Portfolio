@@ -123,63 +123,6 @@ function Reveal({
   );
 }
 
-// ─── Stat Card ────────────────────────────────────────────────────────────────
-function StatCard({
-  value,
-  label,
-  icon: Icon,
-  delay,
-  active,
-}: Stat & { delay: number; active: boolean }) {
-  const count = useCountUp(value, 1500, active);
-  return (
-    <Reveal delay={delay}>
-      <div
-        className="relative group text-center px-4 py-6 rounded-2xl overflow-hidden cursor-default"
-        style={{
-          background: "rgba(15,15,22,0.8)",
-          border: "1px solid rgba(55,65,81,0.6)",
-          transition: "border-color 0.3s",
-        }}
-        onMouseEnter={(e) =>
-          ((e.currentTarget as HTMLDivElement).style.borderColor =
-            "rgba(6,182,212,0.6)")
-        }
-        onMouseLeave={(e) =>
-          ((e.currentTarget as HTMLDivElement).style.borderColor =
-            "rgba(55,65,81,0.6)")
-        }
-      >
-        <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-500"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(6,182,212,0.1), rgba(37,99,235,0.07))",
-          }}
-        />
-        <Icon className="w-5 h-5 text-cyan-400 mx-auto mb-3 relative z-10" />
-        <div
-          className="text-3xl sm:text-4xl font-bold relative z-10"
-          style={{
-            fontFamily: "Georgia, serif",
-            background: "linear-gradient(90deg,#60a5fa,#22d3ee)",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            color: "transparent",
-            display: "inline-block",
-          }}
-        >
-          {count}
-        </div>
-        <div className="text-xs text-zinc-500 mt-1 relative z-10 tracking-widest uppercase">
-          {label}
-        </div>
-      </div>
-    </Reveal>
-  );
-}
-
 // ─── Reusable Contact Card ────────────────────────────────────────────────────
 interface ContactCardProps {
   href: string;
@@ -275,7 +218,7 @@ function ScrollToTopButton() {
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Scroll to top"
-      className="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full flex items-center justify-center shadow-xl"
+      className="fixed bottom-6 right-6 z-50 w-13 h-13 rounded-full flex items-center justify-center shadow-xl"
       style={{
         background: "linear-gradient(135deg,#2563eb,#06b6d4)",
         opacity: visible ? 1 : 0,
@@ -286,7 +229,7 @@ function ScrollToTopButton() {
         transition: "opacity 0.3s, transform 0.3s",
       }}
     >
-      <ChevronUp className="w-5 h-5 text-white" />
+      <ChevronUp className="w-6 h-6 text-white" />
     </button>
   );
 }
@@ -383,7 +326,7 @@ export function Footer() {
           }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16 sm:py-20 lg:py-28">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-20 lg:py-10">
           {/* ── Hero Heading ── */}
           <div
             className="text-center mb-14 sm:mb-20"
@@ -434,18 +377,6 @@ export function Footer() {
               26 years of global excellence in Product Ownership, Agile &amp; AI
               — let's put that experience to work for your organisation.
             </p>
-          </div>
-
-          {/* ── Stats Row ── */}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-14 sm:mb-20">
-            {STATS.map((stat, i) => (
-              <StatCard
-                key={stat.label}
-                {...stat}
-                delay={i * 0.12}
-                active={inView}
-              />
-            ))}
           </div>
 
           {/* ── Contact Grid ── */}

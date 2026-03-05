@@ -1,17 +1,20 @@
-import { motion } from 'motion/react';
-import { ChevronDown } from 'lucide-react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import { motion } from "motion/react";
+import { ChevronDown } from "lucide-react";
+import { ImageWithFallback } from "./figma/ImageWithFallback";
 
 export function Hero() {
   const scrollToAbout = () => {
-    const element = document.querySelector('#about');
+    const element = document.querySelector("#about");
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900">
+    <section
+      id="home"
+      className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900"
+    >
       {/* Background Image Overlay */}
       <div className="absolute inset-0 opacity-10">
         <ImageWithFallback
@@ -36,7 +39,7 @@ export function Hero() {
             >
               VIJAY WADE
             </motion.h1>
-            
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -61,7 +64,9 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.8 }}
               className="text-lg md:text-xl text-zinc-300 mb-12 max-w-2xl mx-auto"
             >
-              Empowering organizations globally with proven expertise spanning 26 years in product ownership, agile methodologies, and AI-driven transformation
+              Empowering organizations globally with proven expertise spanning
+              26 years in product ownership, agile methodologies, and AI-driven
+              transformation
             </motion.p>
 
             <motion.div
@@ -71,7 +76,11 @@ export function Hero() {
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
               <button
-                onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() =>
+                  document
+                    .querySelector("#contact")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
                 className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-lg font-semibold"
               >
                 Get In Touch
@@ -91,7 +100,10 @@ export function Hero() {
       <motion.button
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: [0, 10, 0] }}
-        transition={{ opacity: { delay: 1.2 }, y: { repeat: Infinity, duration: 2 } }}
+        transition={{
+          opacity: { delay: 1.2 },
+          y: { repeat: Infinity, duration: 2 },
+        }}
         onClick={scrollToAbout}
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white"
       >

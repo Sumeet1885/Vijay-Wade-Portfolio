@@ -454,7 +454,7 @@ export function RecommendationsSection() {
         </div>
       </div>
 
-      <div className="flex justify-center items-center gap-3 mt-8 relative z-10">
+      <div className="flex justify-center items-center gap-3 relative z-10">
         <div className="flex gap-1.5">
           {RECOMMENDATIONS.slice(0, Math.min(10, RECOMMENDATIONS.length)).map(
             (_, index) => (
