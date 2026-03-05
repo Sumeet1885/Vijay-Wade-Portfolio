@@ -218,7 +218,7 @@ function ScrollToTopButton() {
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Scroll to top"
-      className="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full flex items-center justify-center shadow-xl"
+      className="fixed bottom-6 right-6 z-50 w-13 h-13 rounded-full flex items-center justify-center shadow-xl"
       style={{
         background: "linear-gradient(135deg,#2563eb,#06b6d4)",
         opacity: visible ? 1 : 0,
@@ -229,7 +229,7 @@ function ScrollToTopButton() {
         transition: "opacity 0.3s, transform 0.3s",
       }}
     >
-      <ChevronUp className="w-5 h-5 text-white" />
+      <ChevronUp className="w-6 h-6 text-white" />
     </button>
   );
 }

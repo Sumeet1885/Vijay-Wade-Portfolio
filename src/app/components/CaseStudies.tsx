@@ -10,6 +10,7 @@ import {
   Building2,
   ArrowRight,
 } from "lucide-react";
+import { log } from "three/src/utils.js";
 
 // ─── Intersection observer ────────────────────────────────────────────────────
 function useInView(threshold = 0.2) {
@@ -50,20 +51,17 @@ type CaseStudy = {
   stats?: StatItem[];
 };
 
-// ─── Fallback stats ───────────────────────────────────────────────────────────
-const FALLBACK_STATS: StatItem[] = [
-  { label: "Timeline", value: "12 wks" },
-  { label: "Team Size", value: "6" },
-  { label: "Delivered", value: "On Time" },
-  { label: "Impact", value: "High" },
+const STAT_KEYS: { key: string; label: string }[] = [
+  { key: "impact", label: "Impact" },
+  { key: "role", label: "Role" },
+  { key: "teamMembers", label: "Team Member" },
+  { key: "workTime", label: "Work Hour" },
 ];
 
 // ─── Card ─────────────────────────────────────────────────────────────────────
 function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
   const { ref, visible } = useInView();
-  const stats = item.stats ?? FALLBACK_STATS;
-
-  console.log(stats);
+  const stats = item.stats;
 
   const date = item.publishedAt
     ? new Date(item.publishedAt).toLocaleDateString("en-US", {
@@ -167,10 +165,10 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
           {/* Results Grid */}
           <div className="grid grid-cols-2 gap-4 mb-6 p-6 bg-zinc-900 rounded-xl">
             {stats &&
-              Object.entries(stats).map(([label, value], idx) => (
+              STAT_KEYS.map(({ key, label }, idx) => (
                 <div key={idx} className="text-center">
                   <div className="text-3xl font-bold text-blue-400 mb-1">
-                    {value}
+                    {stats[key]}
                   </div>
                   <div className="text-sm text-zinc-400">{label}</div>
                 </div>

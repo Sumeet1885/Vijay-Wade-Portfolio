@@ -20,10 +20,10 @@ interface Stat {
 }
 
 export const STATS: Stat[] = [
-  { value: "20+", label: "Years of Excellence", icon: Award },
-  { value: "50+", label: "Global Projects", icon: Briefcase },
+  { value: "25+", label: "Years of Excellence", icon: Award },
+  { value: "100+", label: "Global Projects", icon: Briefcase },
   { value: "100%", label: "Client Satisfaction", icon: Sparkles },
-  { value: "100+", label: "Projects Delivered", icon: TrendingUp },
+  { value: "100%", label: "Projects Delivered", icon: TrendingUp },
 ];
 
 export const FOOTER_LINKS: SocialLink[] = [

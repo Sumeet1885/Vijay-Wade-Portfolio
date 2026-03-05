@@ -15,6 +15,8 @@ import {
   Globe,
   BarChart2,
   Building2,
+  Briefcase,
+  Clock,
 } from "lucide-react";
 import { SEO } from "../../components/SEO";
 import { PortableTextContent } from "../../components/PortableTextContent";
@@ -48,6 +50,13 @@ type CaseStudyDetail = {
   seoDescription?: string;
   seoImage?: SanityImageSource;
 };
+
+const STAT_KEYS = [
+  { key: "impact", label: "Impact", icon: TrendingUp },
+  { key: "role", label: "Role", icon: Briefcase },
+  { key: "teamMembers", label: "Team Member", icon: Users },
+  { key: "workTime", label: "Work Hour", icon: Clock },
+];
 
 // ─── Gallery with lightbox ────────────────────────────────────────────────────
 function Gallery({ images }: { images: SanityImageSource[] }) {
@@ -364,7 +373,7 @@ export function CaseStudyDetailPage() {
           )}
 
           {/* ── Project Stats ── */}
-          {caseStudy.stats && Object.keys(caseStudy.stats).length > 0 && (
+          {caseStudy.stats && STAT_KEYS.length > 0 && (
             <motion.section
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -378,31 +387,31 @@ export function CaseStudyDetailPage() {
                 </h2>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-                {Object.entries(caseStudy.stats).map(([label, value], idx) => (
+                {STAT_KEYS.map(({ key, label, icon: Icon }, idx) => (
                   <div
-                    key={idx}
-                    className="relative bg-zinc-950 border border-zinc-800 rounded-2xl p-6 text-center overflow-hidden hover:border-blue-600/50 transition-all duration-300 hover:shadow-[0_0_30px_-8px_rgba(37,99,235,0.3)]"
+                    key={key}
+                    className="relative bg-zinc-900 border border-zinc-800 rounded-2xl p-5 text-center overflow-hidden hover:border-zinc-700 transition-colors duration-200"
                   >
-                    {/* top accent line */}
-                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-600 via-cyan-500 to-transparent" />
+                    {/* Top accent line */}
+                    <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent" />
 
-                    {/* icon */}
-                    <div className="flex justify-center mb-3">
-                      <div className="w-10 h-10 rounded-full bg-blue-600/10 border border-blue-600/20 flex items-center justify-center">
-                        <BarChart2 className="w-5 h-5 text-blue-400" />
+                    {/* Icon */}
+                    <div className="flex justify-center mb-4">
+                      <div className="w-9 h-9 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center">
+                        <Icon className="w-4 h-4 text-zinc-400" />
                       </div>
                     </div>
 
-                    {/* metric value */}
-                    <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2 leading-none">
-                      {value as string}
+                    {/* Value */}
+                    <div className="text-2xl font-bold text-white mb-1 leading-none tracking-tight">
+                      {caseStudy.stats[key]}
                     </div>
 
-                    {/* divider */}
-                    <div className="w-8 h-px bg-zinc-700 mx-auto mb-2" />
+                    {/* Divider */}
+                    <div className="w-6 h-px bg-zinc-700 mx-auto my-2" />
 
-                    {/* label */}
-                    <div className="text-zinc-400 text-sm font-medium leading-snug first-letter:uppercase  ">
+                    {/* Label */}
+                    <div className="text-zinc-500 text-xs font-medium uppercase tracking-widest">
                       {label}
                     </div>
                   </div>

@@ -24,7 +24,7 @@ const WhatsAppButton = () => {
       aria-label="Chat on WhatsApp"
       className="fixed right-6 z-50 bg-green-500 p-1 rounded-full shadow-lg hover:scale-110"
       style={{
-        bottom: scrolled ? "80px" : "24px",
+        bottom: scrolled ? "85px" : "24px",
         transition: "bottom 0.4s ease-in-out",
       }}
     >

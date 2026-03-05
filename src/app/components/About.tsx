@@ -258,8 +258,8 @@ export function About() {
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
   const paragraphs = [
-    "With over 20 years of proven global experience, I specialize in driving organizational transformation through agile methodologies, product ownership excellence, and cutting-edge AI integration.",
-    "My expertise lies in bridging the gap between business objectives and technological innovation — enabling teams to deliver exceptional value while embracing the future of AI-driven solutions.",
+    "With over 25 years of proven global experience, I specialise in driving organisational transformation through agile methodologies, which are flexible project management approaches, product ownership excellence, and cutting-edge AI integration, where artificial intelligence is incorporated into processes and products.",
+    " My expertise lies in bridging the gap between business objectives and technological innovation — enabling teams to deliver exceptional value while embracing the future of AI-driven solutions.",
     "I've worked with Fortune 500 companies and startups alike, helping them navigate complex digital transformations and establish sustainable agile practices that drive measurable results.",
   ];
 
