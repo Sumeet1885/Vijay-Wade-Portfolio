@@ -90,16 +90,8 @@ export function About() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="w-full h-full max-w-[320px] px-25 sm:max-w-sm mx-auto md:max-w-none"
           >
-<<<<<<< Updated upstream
-            <AnimatedImage
-              src={Profile}
-              alt="Vijay Wade"
-              location="Global"
-              experience="25+ Years"
-            />
-=======
             {/* Desktop */}
-            <div className="hidden md:block px-26">
+            <div className="hidden md:block ">
               <AnimatedImage
                 src={Profile}
                 alt="Vijay Wade"
@@ -116,7 +108,6 @@ export function About() {
                 className="w-full h-auto rounded-xl object-cover"
               />
             </div>
->>>>>>> Stashed changes
           </motion.div>
 
           {/* Bio text */}
