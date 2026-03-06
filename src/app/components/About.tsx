@@ -88,10 +88,10 @@ export function About() {
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="w-full h-full max-w-[320px] px-25 sm:max-w-sm mx-auto md:max-w-none"
+            className="w-full h-full max-w-[320px]  sm:max-w-sm mx-auto md:max-w-none"
           >
             {/* Desktop */}
-            <div className="hidden md:block ">
+            <div className="hidden md:block px-25 ">
               <AnimatedImage
                 src={Profile}
                 alt="Vijay Wade"
