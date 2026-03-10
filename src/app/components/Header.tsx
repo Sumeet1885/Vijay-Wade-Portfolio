@@ -15,11 +15,10 @@ export function Header() {
     { label: "Case Studies", href: "#case-studies", path: "/" },
     {
       label: "AI Products",
-      href: "/ai-products",
-      path: "/ai-products",
-      isRoute: true,
+      href: "#ai-products",
+      path: "/",
     },
-    { label: "Blogs", href: "/blogs", path: "/blogs", isRoute: true },
+    { label: "Blogs", href: "#blog-snippets", path: "/" },
     { label: "Contact", href: "#contact", path: "/" },
   ];
 

@@ -357,10 +357,10 @@ export function ProductsPage() {
         )}
 
         {!hasMore && allProducts.length > 0 && (
-          <div className="flex items-center gap-4 mt-12">
+          <div className="flex items-center gap-4 mt-12 max-w-6xl mx-auto">
             <div className="h-px flex-1 bg-zinc-800" />
             <span className="text-xs font-bold tracking-widest uppercase text-zinc-600">
-              end
+              you're all caught up
             </span>
             <div className="h-px flex-1 bg-zinc-800" />
           </div>

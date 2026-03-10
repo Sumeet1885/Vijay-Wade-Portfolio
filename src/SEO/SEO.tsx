@@ -2,7 +2,7 @@
 // Pass it the unique title, description, image, and URL for each page.
 
 import { Helmet } from "react-helmet-async";
-import { Profile } from "../assets/Profile.webp";
+import Profile from "../assets/Profile.webp";
 
 type SEOType = {
   title?: string;
@@ -18,7 +18,7 @@ type SEOType = {
   schema?: any;
 };
 
-const SEO = ({
+export function SEO({
   title, // Page-specific title (e.g., "Agile Transformation Guide India")
   description, // 150-160 character summary of this page
   keywords, // Comma-separated focus keywords for this page
@@ -27,10 +27,10 @@ const SEO = ({
   type = "website", // 'website' for normal pages, 'article' for blog posts
   article = null, // Pass article info for blog posts: { publishedAt, tags }
   schema = null, // JSON-LD structured data object (or array of objects)
-}: SEOType) => {
+}: SEOType) {
   const defaultImage = Profile;
   const siteName = "Vijay Wade | Agile Expert India";
-  const fullTitle = title ? `${title} | ${siteName}` : siteName;
+  const fullTitle = title ? title : siteName;
 
   return (
     <Helmet>
@@ -80,6 +80,4 @@ const SEO = ({
       )}
     </Helmet>
   );
-};
-
-export default SEO;
+}

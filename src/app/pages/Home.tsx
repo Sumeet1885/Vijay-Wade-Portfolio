@@ -7,18 +7,34 @@ import { BlogSnippets } from "../components/BlogSnippets";
 import { RecommendationsSection } from "../components/RecommendationsSection";
 import { useHandleScrollOnLoad } from "../hooks/useScrollToSection";
 import { ExploreSection } from "../components/ExploreSection";
+import { SEO } from "../../seo/SEO";
+import { personSchema } from "../../seo/schema/schemas";
+import { websiteSchema } from "../../seo/schema/schemas";
+
+const MetaData = {
+  title: "Vijay Wade | Agile Coach & Founder — India",
+  description:
+    "Founder at AgileWaters Consulting & Recrui8. 20+ years helping teams build better products through Agile coaching, leadership mentoring, and transformation.",
+  keywords:
+    "Agile Coach India, Agile Consultant, Scrum Master, Kanban Trainer, Leadership Mentor, Organizational Agility",
+  image: "https://yourdomain.com/og/home.jpg",
+  url: "https://yourdomain.com",
+  type: "website",
+};
 
 export function Home() {
   useHandleScrollOnLoad();
   return (
     <>
+      <SEO {...MetaData} schema={[personSchema, websiteSchema]} />
       <Hero />
       <About />
       <Services />
       <CaseStudies />
       <ProductSnippets />
-      <ExploreSection />
       <BlogSnippets />
+      <ExploreSection />
+
       <RecommendationsSection />
     </>
   );
