@@ -21,6 +21,7 @@ cp .env.example .env
 - `VITE_SANITY_PROJECT_ID`
 - `VITE_SANITY_DATASET`
 - `VITE_SANITY_API_VERSION`
+- `SITE_URL` (optional, defaults to `https://www.vijaywade.com`) for sitemap canonical URLs
 
 4. Start dev server:
 
@@ -60,12 +61,20 @@ In your Sanity project settings, allow these origins:
 - `/blog/:slug`
 - `/case-studies`
 - `/case-studies/:slug`
+- `/ai-products`
+- `/ai-products/:slug`
 
 ### Deployment notes
 
 - Set all `VITE_SANITY_*` vars in your hosting provider.
+- Set `SITE_URL` to your production domain so the sitemap uses the correct canonical base.
 - Ensure your Sanity dataset has published blog/caseStudy documents.
 - Sanity CDN (`useCdn: true`) is enabled for fast reads.
+
+### Sitemap
+
+- Generate/update `public/sitemap.xml` with `npm run sitemap` (runs automatically before `npm run build`).
+- The script pulls ai product slugs from Sanity when network access is available; otherwise it falls back to static routes and logs a warning.
 
 
 ### Important: Sanity API version
