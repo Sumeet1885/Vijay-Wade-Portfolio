@@ -10,7 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { SEO } from "../../components/SEO";
+import { SEO } from "../../seo/SEO";
 import { useCaseStudies } from "../../hooks/useCaseStudies";
 import { urlFor } from "../../lib/sanityClient";
 

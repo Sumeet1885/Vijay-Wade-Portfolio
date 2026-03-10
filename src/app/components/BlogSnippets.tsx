@@ -229,7 +229,7 @@ export function BlogSnippets() {
             }}
           >
             <Link
-              to="/blog"
+              to="/blogs"
               className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold text-lg"
             >
               View All Articles

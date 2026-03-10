@@ -8,7 +8,6 @@ export const useAiProduct = (slug?: string) => {
   const [aiProduct, setAiProduct] = useState<AiProduct | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  console.log(slug);
 
   useEffect(() => {
     if (!slug) {

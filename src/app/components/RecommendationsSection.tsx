@@ -207,7 +207,7 @@ export function RecommendationsSection() {
           }}
         />
         <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-10"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[800px] rounded-full opacity-10"
           style={{
             background:
               "radial-gradient(circle, rgba(234,88,12,0.15) 0%, transparent 60%)",

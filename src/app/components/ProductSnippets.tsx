@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useEffect, useRef, useState } from "react";
-import { usePopularAiProducts } from "../../hooks/useAiPorducts";
+import { usePopularAiProducts } from "../../hooks/useAiProducts";
 import { urlFor } from "../../lib/sanityClient";
 import { ArrowRight, Briefcase, Calendar, Sparkles } from "lucide-react";
 
