@@ -17,7 +17,7 @@ export function Root() {
     return null;
   }
   return (
-    <div className="min-h-screen bg-zinc-900">
+    <div className=" bg-zinc-900">
       <ScrollToTop />
       <Header />
       <main>

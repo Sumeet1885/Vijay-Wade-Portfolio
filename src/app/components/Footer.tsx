@@ -292,7 +292,7 @@ export function Footer() {
         {/* ── Ambient blobs — cyan / blue / violet ── */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div
-            className="absolute -top-20 right-0 w-[400px] sm:w-[600px] lg:w-[800px] h-[400px] sm:h-[600px] lg:h-[800px] rounded-full blur-3xl opacity-50"
+            className="absolute -top-20 right-0 w-[80%] sm:w-[600px] lg:w-[80%] h-[400px] sm:h-[600px] lg:h-[800px] rounded-full blur-3xl opacity-50"
             style={{
               background:
                 "radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%)",
