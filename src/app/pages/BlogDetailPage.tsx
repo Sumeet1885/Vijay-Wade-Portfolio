@@ -11,7 +11,7 @@ import {
   BookOpen,
   Layers,
 } from "lucide-react";
-import { SEO } from "../../components/SEO";
+import { SEO } from "../../seo/SEO";
 import { PortableTextContent } from "../../components/PortableTextContent";
 import { useBlog } from "../../hooks/useBlog";
 import { urlFor } from "../../lib/sanityClient";

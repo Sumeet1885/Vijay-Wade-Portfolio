@@ -47,6 +47,7 @@ export const useAiProducts = (page = 1, pageSize = 6): UseAiProductResult => {
     };
   }, [page, pageSize]);
 
+
   return { aiProducts, loading, error };
 };
 

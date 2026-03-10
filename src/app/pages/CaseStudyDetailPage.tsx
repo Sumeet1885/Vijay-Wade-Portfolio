@@ -18,7 +18,7 @@ import {
   Briefcase,
   Clock,
 } from "lucide-react";
-import { SEO } from "../../components/SEO";
+import { SEO } from "../../seo/SEO";
 import { PortableTextContent } from "../../components/PortableTextContent";
 import { useCaseStudy } from "../../hooks/useCaseStudy";
 import { urlFor } from "../../lib/sanityClient";

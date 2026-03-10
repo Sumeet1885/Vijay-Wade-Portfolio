@@ -4,7 +4,7 @@ import { ArrowRight, Clock, Calendar, ExternalLink } from "lucide-react";
 import { Link } from "react-router";
 import { useBlogs } from "../../hooks/useBlogs";
 import { urlFor } from "../../lib/sanityClient";
-import { SEO } from "../../components/SEO";
+import { SEO } from "../../seo/SEO";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */
 interface Blog {

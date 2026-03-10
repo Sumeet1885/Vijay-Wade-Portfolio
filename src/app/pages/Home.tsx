@@ -18,7 +18,7 @@ const MetaData = {
   keywords:
     "Agile Coach India, Agile Consultant, Scrum Master, Kanban Trainer, Leadership Mentor, Organizational Agility",
   image: "https://yourdomain.com/og/home.jpg",
-  url: "https://yourdomain.com",
+  url: `${window.location.origin}/`,
   type: "website",
 };
 

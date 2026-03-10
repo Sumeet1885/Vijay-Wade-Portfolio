@@ -12,7 +12,7 @@ import {
   Sparkles,
   Calendar,
 } from "lucide-react";
-import { SEO } from "../../components/SEO";
+import { SEO } from "../../seo/SEO";
 import { PortableTextContent } from "../../components/PortableTextContent";
 import { useAiProduct } from "../../hooks/useAiProduct";
 import { urlFor } from "../../lib/sanityClient";
