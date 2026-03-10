@@ -58,13 +58,6 @@ interface Award {
 // DATA
 // ─────────────────────────────────────────────────────────────────────────────
 
-const HERO_STATS = [
-  { value: "60+", label: "Talks Delivered", icon: Mic },
-  { value: "22", label: "Countries", icon: Globe },
-  { value: "50K+", label: "Total Attendees", icon: Users },
-  { value: "15", label: "Years Speaking", icon: Calendar },
-];
-
 const TALKS: Talk[] = [
   {
     id: 1,
@@ -219,14 +212,6 @@ const AWARDS: Award[] = [
   },
 ];
 
-const CATEGORY_TABS: { label: TalkCategory; icon: React.ElementType }[] = [
-  { label: "All", icon: LayoutGrid },
-  { label: "Keynote", icon: Presentation },
-  { label: "Panel", icon: Users },
-  { label: "Workshop", icon: Tag },
-  { label: "Podcast", icon: Radio },
-];
-
 // ─────────────────────────────────────────────────────────────────────────────
 // HELPERS
 // ─────────────────────────────────────────────────────────────────────────────
@@ -377,24 +362,6 @@ function Hero() {
             leadership with practitioners across six continents.
           </motion.p>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-px mt-16 border border-zinc-800 rounded-2xl overflow-hidden"
-        >
-          {HERO_STATS.map((s) => (
-            <div
-              key={s.label}
-              className="bg-zinc-900 px-6 py-5 flex flex-col gap-1 hover:bg-zinc-800/60 transition-colors"
-            >
-              <s.icon className="w-5 h-5 text-blue-400 mb-1" />
-              <span className="text-2xl font-black text-white">{s.value}</span>
-              <span className="text-xs text-zinc-500">{s.label}</span>
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );
@@ -655,23 +622,6 @@ function TalkGrid({
             <p className="text-xs text-zinc-600 italic pb-1">
               Currently featured talk is hidden from this list
             </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {CATEGORY_TABS.map(({ label, icon: Icon }) => (
-              <button
-                key={label}
-                onClick={() => setActive(label)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border transition-colors duration-200 ${
-                  active === label
-                    ? "bg-blue-600 border-blue-600 text-white"
-                    : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-blue-600/40 hover:text-zinc-200"
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {label}
-              </button>
-            ))}
           </div>
         </motion.div>
 

@@ -33,6 +33,65 @@ const LIFE_STATS = [
   { value: "38", label: "Countries Explored", icon: Globe },
 ];
 
+const BOOK_PALETTE = [
+  {
+    bg: "bg-violet-950/60",
+    border: "border-violet-700/40",
+    num: "text-violet-400",
+    genre: "bg-violet-600/20 text-violet-300 border-violet-500/30",
+    accent: "bg-violet-500",
+  },
+  {
+    bg: "bg-amber-950/60",
+    border: "border-amber-700/40",
+    num: "text-amber-400",
+    genre: "bg-amber-600/20 text-amber-300 border-amber-500/30",
+    accent: "bg-amber-500",
+  },
+  {
+    bg: "bg-emerald-950/60",
+    border: "border-emerald-700/40",
+    num: "text-emerald-400",
+    genre: "bg-emerald-600/20 text-emerald-300 border-emerald-500/30",
+    accent: "bg-emerald-500",
+  },
+  {
+    bg: "bg-rose-950/60",
+    border: "border-rose-700/40",
+    num: "text-rose-400",
+    genre: "bg-rose-600/20 text-rose-300 border-rose-500/30",
+    accent: "bg-rose-500",
+  },
+  {
+    bg: "bg-sky-950/60",
+    border: "border-sky-700/40",
+    num: "text-sky-400",
+    genre: "bg-sky-600/20 text-sky-300 border-sky-500/30",
+    accent: "bg-sky-500",
+  },
+  {
+    bg: "bg-orange-950/60",
+    border: "border-orange-700/40",
+    num: "text-orange-400",
+    genre: "bg-orange-600/20 text-orange-300 border-orange-500/30",
+    accent: "bg-orange-500",
+  },
+  {
+    bg: "bg-teal-950/60",
+    border: "border-teal-700/40",
+    num: "text-teal-400",
+    genre: "bg-teal-600/20 text-teal-300 border-teal-500/30",
+    accent: "bg-teal-500",
+  },
+  {
+    bg: "bg-pink-950/60",
+    border: "border-pink-700/40",
+    num: "text-pink-400",
+    genre: "bg-pink-600/20 text-pink-300 border-pink-500/30",
+    accent: "bg-pink-500",
+  },
+];
+
 type HobbyType = {
   id: number;
   icon: React.ElementType;
@@ -720,109 +779,97 @@ function ReadingList() {
   return (
     <section ref={ref} className="py-20 bg-zinc-950">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-end mb-14">
+        {/* ── Two-column layout: left = text, right = shelf ── */}
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* ── LEFT — label, heading, description, quote ── */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7 }}
+            className="flex flex-col gap-8"
           >
-            <SectionLabel>Currently Reading</SectionLabel>
-            <SectionHeading className="mb-5">
-              Books That Shape My Thinking
-            </SectionHeading>
-            <p className="text-zinc-400 leading-relaxed text-sm">
-              My reading list sits at the intersection of philosophy, strategy,
-              and systems thinking — the same lens I apply to agile leadership
-              and organisational transformation.
+            {/* Label + heading + body */}
+            <div>
+              <SectionLabel>Currently Reading</SectionLabel>
+              <SectionHeading className="mb-4">
+                Books That Shape
+                <br />
+                My Thinking
+              </SectionHeading>
+              <p className="text-zinc-400 leading-relaxed text-sm">
+                My reading list sits at the intersection of philosophy,
+                strategy, and systems thinking — the same lens I apply to agile
+                leadership and organisational transformation.
+              </p>
+            </div>
+
+            {/* Divider */}
+            <div className="w-12 h-px bg-zinc-800" />
+
+            {/* Quote */}
+            <div className="pl-5 border-l-2 border-blue-600">
+              <p className="text-zinc-300 italic text-sm leading-relaxed">
+                "The impediment to action advances action. What stands in the
+                way becomes the way."
+              </p>
+              <p className="text-zinc-500 text-xs mt-2">— Marcus Aurelius</p>
+            </div>
+
+            {/* Footnote */}
+            <p className="text-xs text-zinc-600">
+              200+ books read · shelf shows current favourites
             </p>
           </motion.div>
 
+          {/* ── RIGHT — stacked book cards ── */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="pl-5 border-l-2 border-blue-600"
+            className="flex flex-col gap-3"
           >
-            <p className="text-zinc-300 italic text-sm leading-relaxed">
-              "The impediment to action advances action. What stands in the way
-              becomes the way."
-            </p>
-            <p className="text-zinc-500 text-xs mt-2">— Marcus Aurelius</p>
-          </motion.div>
-        </div>
-
-        {/* Book-spine shelf */}
-        <div className="relative">
-          <div className="flex items-end gap-3 overflow-x-auto pb-3">
             {READING_LIST.map((book, i) => {
-              const colour = SPINE_COLOURS[i % SPINE_COLOURS.length];
+              const pal = BOOK_PALETTE[i % BOOK_PALETTE.length];
               return (
                 <motion.div
                   key={book.title}
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.55, delay: 0.2 + i * 0.1 }}
-                  className={`group relative flex-shrink-0 flex flex-col justify-between
-                              rounded-lg border ${colour.border} ${colour.bg}
-                              cursor-default select-none overflow-hidden
-                              transition-all duration-300 ease-out
-                              hover:-translate-y-3 hover:shadow-lg hover:shadow-black/40`}
-                  style={{ width: "72px", height: "220px" }}
+                  transition={{ duration: 0.5, delay: 0.25 + i * 0.08 }}
+                  className={`group relative flex items-center gap-5 px-5 py-4 rounded-2xl
+                           border ${pal.bg} ${pal.border}
+                           hover:brightness-110
+                           transition-all duration-300 cursor-default overflow-hidden`}
                 >
+                  {/* Left accent bar */}
+                  <div
+                    className={`absolute left-0 top-0 bottom-0 w-1 ${pal.accent} opacity-60 group-hover:opacity-100 transition-opacity duration-300`}
+                  />
+
+                  {/* Book number */}
                   <span
-                    className={`text-xs font-black px-2 pt-3 ${colour.num} opacity-60`}
+                    className={`text-sm font-black w-6 shrink-0 tabular-nums ${pal.num}`}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
 
-                  <div className="flex-1 flex items-center justify-center px-1">
-                    <p
-                      className="text-white text-xs font-semibold leading-tight text-center
-                                 group-hover:text-blue-200 transition-colors duration-300"
-                      style={{
-                        writingMode: "vertical-rl",
-                        textOrientation: "mixed",
-                        transform: "rotate(180deg)",
-                        maxHeight: "140px",
-                        overflow: "hidden",
-                        display: "-webkit-box",
-                        WebkitLineClamp: 3,
-                        WebkitBoxOrient: "vertical",
-                      }}
+                  {/* Title + author */}
+                  <div className="flex-1 min-w-0">
+                    <h4
+                      className="text-base font-bold text-white leading-snug
+                                 group-hover:text-white transition-colors duration-300"
                     >
                       {book.title}
+                    </h4>
+                    <p className="text-sm text-zinc-400 mt-0.5">
+                      {book.author}
                     </p>
                   </div>
-
-                  <p
-                    className="text-zinc-500 text-[10px] px-2 pb-3 text-center
-                                group-hover:text-zinc-300 transition-colors duration-300
-                                leading-tight truncate"
-                  >
-                    {book.author.split(" ").slice(-1)[0]}
-                  </p>
-
-                  <div
-                    className="absolute left-0 top-0 bottom-0 w-0.5 bg-blue-500/30
-                                  group-hover:bg-blue-400/60 transition-colors duration-300"
-                  />
                 </motion.div>
               );
             })}
-          </div>
-
-          {/* Shelf plank */}
-          <div className="h-3 rounded-lg bg-zinc-800 border border-zinc-700/60 shadow-[0_4px_12px_rgba(0,0,0,0.5)]" />
+          </motion.div>
         </div>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.8 }}
-          className="mt-5 text-xs text-zinc-600 text-right"
-        >
-          200+ books read · shelf shows current favourites
-        </motion.p>
       </div>
     </section>
   );
