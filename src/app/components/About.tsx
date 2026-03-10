@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "motion/react";
 import { useRef, useState, useEffect } from "react";
-import Profile from "../../assests/Profile.webp";
+import Profile from "../../assets/Profile.webp";
 import { STATS } from "../data/general";
 import AnimatedImage from "../components/ui/AnimatedImg";
 
