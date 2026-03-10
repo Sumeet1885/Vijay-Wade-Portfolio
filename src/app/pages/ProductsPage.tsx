@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router";
 import { SEO } from "../../seo/SEO";
-import { useAiProducts } from "../../hooks/useAiPorducts";
+import { useAiProducts } from "../../hooks/useAiProducts";
 import { urlFor } from "../../lib/sanityClient";
 import { ArrowRight, Briefcase, Calendar, Sparkles } from "lucide-react";
 
