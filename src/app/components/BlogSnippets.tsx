@@ -84,8 +84,10 @@ function BlogCard({ item, index }: { item: Blog; index: number }) {
         <div className="relative h-48 overflow-hidden">
           {item.mainImage ? (
             <img
-              src={urlFor(item.mainImage)?.width(700).height(440).url()}
+              src={urlFor(item.mainImage)?.url()}
               alt={item.title}
+              width={700}
+              height={440}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               loading="lazy"
             />

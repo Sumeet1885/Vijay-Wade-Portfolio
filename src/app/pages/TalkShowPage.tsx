@@ -17,8 +17,6 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 
-
-
 type TalkCategory = "All" | "Keynote" | "Panel" | "Workshop" | "Podcast";
 
 interface Talk {
@@ -45,8 +43,6 @@ interface Award {
   tier: "gold" | "silver" | "recognition";
   image: string;
 }
-
-
 
 const TALKS: Talk[] = [
   {
@@ -202,8 +198,6 @@ const AWARDS: Award[] = [
   },
 ];
 
-
-
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest text-blue-400 uppercase mb-3">
@@ -281,8 +275,6 @@ function ImageCarousel({ images, title }: { images: string[]; title: string }) {
   );
 }
 
-
-
 function Hero() {
   return (
     <section className="relative pt-28 pb-20 bg-zinc-950 overflow-hidden">
@@ -348,7 +340,6 @@ function Hero() {
     </section>
   );
 }
-
 
 function FeaturedTalk({
   talk,
@@ -475,8 +466,6 @@ function FeaturedTalk({
   );
 }
 
-
-
 function TalkCard({
   talk,
   index,
@@ -561,7 +550,6 @@ function TalkCard({
   );
 }
 
-
 function TalkGrid({
   selectedId,
   onSelect,
@@ -624,7 +612,6 @@ function TalkGrid({
     </section>
   );
 }
-
 
 const TIER_STYLES = {
   gold: {
@@ -729,7 +716,6 @@ function AwardsSection() {
   );
 }
 
-
 function InviteCTA() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.4 });
@@ -773,7 +759,6 @@ function InviteCTA() {
     </section>
   );
 }
-
 
 export function TalkShowsPage() {
   const defaultTalk = TALKS.find((t) => t.featured) ?? TALKS[0];

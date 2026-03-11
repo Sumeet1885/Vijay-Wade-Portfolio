@@ -4,7 +4,6 @@ import Profile from "../../assets/Profile.webp";
 import { STATS } from "../data/general";
 import AnimatedImage from "../components/ui/AnimatedImg";
 
-
 function useCountUp(value: string, duration: number, active: boolean) {
   const num = parseFloat(value.replace(/[^0-9.]/g, ""));
   const suffix = value.replace(/[0-9.]/g, "");
@@ -99,6 +98,7 @@ export function About() {
                 src={Profile}
                 alt="Vijay Wade"
                 className="w-full h-auto rounded-xl object-cover aspect-[3/4]"
+                loading="lazy"
               />
             </div>
           </motion.div>

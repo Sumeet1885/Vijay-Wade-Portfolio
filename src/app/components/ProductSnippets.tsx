@@ -62,8 +62,10 @@ function ProductCard({ item, index }: { item: AiProduct; index: number }) {
         <div className="relative h-48 overflow-hidden">
           {item.heroImage ? (
             <img
-              src={urlFor(item.heroImage)?.width(800).height(500).url()}
+              src={urlFor(item.heroImage)?.url()}
               alt={item.title}
+              width={800}
+              height={500}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               loading="lazy"
             />

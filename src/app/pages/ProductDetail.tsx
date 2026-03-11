@@ -54,8 +54,10 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
             onClick={() => setActive(i)}
           >
             <img
-              src={urlFor(img)?.width(600).height(340).url()}
+              src={urlFor(img)?.url()}
               alt={`Gallery ${i + 1}`}
+              width={600}
+              height={340}
               className="w-full h-full object-cover"
               loading="lazy"
             />
@@ -75,8 +77,10 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
             ✕ Close
           </button>
           <img
-            src={urlFor(images[active])?.width(1400).height(800).url()}
+            src={urlFor(images[active])?.url()}
             alt={`Gallery ${active + 1}`}
+            width={1400}
+            height={800}
             className="max-w-full max-h-[85vh] rounded-2xl object-contain"
             onClick={(e) => e.stopPropagation()}
           />

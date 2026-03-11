@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, useEffect, useRef } from "react";
 import {
   Mail,
@@ -10,7 +8,6 @@ import {
   ArrowUpRight,
   Send,
   Sparkles,
-
   ChevronUp,
   Facebook,
 } from "lucide-react";
@@ -59,7 +56,6 @@ const SOCIAL_LINKS: SocialLink[] = [
   ,
 ];
 
-
 function Reveal({
   children,
   delay = 0,
@@ -90,6 +86,7 @@ function Reveal({
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0px)" : "translateY(28px)",
         transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
+        willChange: "opacity, transform",
       }}
     >
       {children}
@@ -271,6 +268,7 @@ export function Footer() {
         style={{
           background:
             "linear-gradient(160deg,#080b12 0%,#0d1117 50%,#080b12 100%)",
+          contain: "layout paint",
         }}
       >
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -280,6 +278,8 @@ export function Footer() {
               background:
                 "radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%)",
               animation: "pulse 7s ease-in-out infinite",
+              willChange: "opacity",
+              contain: "strict",
             }}
           />
           <div
@@ -604,7 +604,7 @@ export function Footer() {
               <p className="text-zinc-600 text-xs uppercase tracking-[0.2em] font-mono mb-7">
                 Find Me Online
               </p>
-              <div className="flex justify-center items-center gap-3 sm:gap-5 flex-wrap pb-4">
+              <div className="flex justify-center items-center gap-3 sm:gap-5 flex-wrap pb-10">
                 {SOCIAL_LINKS.map((link, i) => {
                   const Icon = link.icon;
                   const isHovered = hoveredSocial === i;
@@ -616,6 +616,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       aria-label={link.label}
                       className="relative group"
+                      style={{ isolation: "isolate" }}
                       onMouseEnter={() => setHoveredSocial(i)}
                       onMouseLeave={() => setHoveredSocial(null)}
                     >

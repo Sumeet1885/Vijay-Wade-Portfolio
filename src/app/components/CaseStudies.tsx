@@ -89,8 +89,10 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
           <div className="absolute inset-0">
             {item.heroImage ? (
               <img
-                src={urlFor(item.heroImage)?.width(900).height(700).url()}
+                src={urlFor(item.heroImage)?.url()}
                 alt={item.title}
+                width={900}
+                height={700}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />

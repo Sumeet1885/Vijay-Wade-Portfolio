@@ -58,8 +58,10 @@ function BlogCard({ blog, isExternal }: BlogCardProps) {
       <div className="relative h-50 sm:h-48 md:h-50 lg:h-65 xl:h-56 overflow-hidden">
         {blog.mainImage ? (
           <img
-            src={urlFor(blog.mainImage)?.width(800).height(500).url()}
+            src={urlFor(blog.mainImage)?.url()}
             alt={blog.title}
+            width={800}
+            height={500}
             loading="lazy"
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           />

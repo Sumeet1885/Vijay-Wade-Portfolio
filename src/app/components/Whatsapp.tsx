@@ -29,7 +29,8 @@ const WhatsAppButton = () => {
       }}
     >
       <img
-        className="w-12 h-12"
+        width={50}
+        height={50}
         src="https://img.icons8.com/?size=100&id=AltfLkFSP7XN&format=png&color=000000"
         alt="WhatsApp Icon"
       />
