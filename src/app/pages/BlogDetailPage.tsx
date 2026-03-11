@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
@@ -18,6 +18,7 @@ import { urlFor } from "../../lib/sanityClient";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import type { PortableTextBlock } from "../../types/blog";
 
+// ─── Types ────────────────────────────────────────────────────────────────────
 type BlogDetail = {
   _id: string;
   title: string;
@@ -36,6 +37,7 @@ type BlogDetail = {
   seoImage?: SanityImageSource;
 };
 
+// ─── Gallery with lightbox ────────────────────────────────────────────────────
 function Gallery({ images }: { images: SanityImageSource[] }) {
   const [active, setActive] = useState<number | null>(null);
 
@@ -49,10 +51,9 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
             onClick={() => setActive(i)}
           >
             <img
-              src={urlFor(img)?.url() as string}
+              // @ts-ignore
+              src={urlFor(img)?.width(600).height(340).url()}
               alt={`Gallery ${i + 1}`}
-              width={600}
-              height={340}
               className="w-full h-full object-cover"
               loading="lazy"
             />
@@ -60,6 +61,7 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
         ))}
       </div>
 
+      {/* Lightbox */}
       {active !== null && (
         <div
           className="fixed inset-0 bg-zinc-950/95 backdrop-blur-sm z-50 flex items-center justify-center p-4"
@@ -72,12 +74,9 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
             ✕ Close
           </button>
           <img
-            src={
-              urlFor(images[active])?.url() as string
-            }
+            // @ts-ignore
+            src={urlFor(images[active])?.width(1400).height(800).url()}
             alt={`Gallery ${active + 1}`}
-            width={1400}
-            height={800}
             className="max-w-full max-h-[85vh] rounded-2xl object-contain"
             onClick={(e) => e.stopPropagation()}
           />
@@ -101,6 +100,7 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
   );
 }
 
+// ─── Loading skeleton ─────────────────────────────────────────────────────────
 function LoadingSkeleton() {
   return (
     <div className="min-h-screen bg-zinc-900 pt-24 pb-20 animate-pulse">
@@ -134,56 +134,7 @@ function LoadingSkeleton() {
   );
 }
 
-function StickySidebar({ children }: { children: React.ReactNode }) {
-  const sidebarRef = useRef<HTMLDivElement>(null);
-  const [sidebarTop, setSidebarTop] = useState(112);
-
-  useEffect(() => {
-    let el = sidebarRef.current?.parentElement ?? null;
-    let hasOverflowAncestor = false;
-
-    while (el && el !== document.body) {
-      const style = window.getComputedStyle(el);
-      const overflow = style.overflow + style.overflowY;
-      if (/auto|scroll|hidden/.test(overflow)) {
-        hasOverflowAncestor = true;
-        break;
-      }
-      el = el.parentElement;
-    }
-
-    if (!hasOverflowAncestor) {
-      return;
-    }
-
-    const NAVBAR_HEIGHT = 112; 
-    const sidebar = sidebarRef.current;
-    if (!sidebar) return;
-
-    function onScroll() {
-      setSidebarTop(
-        Math.max(
-          NAVBAR_HEIGHT,
-          window.scrollY > 0 ? NAVBAR_HEIGHT : NAVBAR_HEIGHT,
-        ),
-      );
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <div
-      ref={sidebarRef}
-      style={{ top: sidebarTop }}
-      className="sticky top-28 space-y-6"
-    >
-      {children}
-    </div>
-  );
-}
-
+// ─── Main page ────────────────────────────────────────────────────────────────
 export function BlogDetailPage() {
   const { slug } = useParams();
   const { blog, loading, error } = useBlog(slug) as {
@@ -191,15 +142,6 @@ export function BlogDetailPage() {
     loading: boolean;
     error: string | null;
   };
-
-  useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "auto";
-    document.documentElement.style.overflow = "auto";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, []);
 
   if (loading) return <LoadingSkeleton />;
 
@@ -291,6 +233,7 @@ export function BlogDetailPage() {
       />
 
       <div className="container mx-auto px-4 lg:px-8">
+        {/* ── Back Button ── */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -306,6 +249,7 @@ export function BlogDetailPage() {
           </Link>
         </motion.div>
 
+        {/* ── Hero Image — full width, before everything ── */}
         {heroImageUrl && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -322,8 +266,9 @@ export function BlogDetailPage() {
           </motion.div>
         )}
 
-
-        <div className="flex flex-col lg:flex-row gap-12 items-start">
+        {/* ── Two column layout: content left, sidebar right ── */}
+        <div className="flex flex-col lg:flex-row gap-12">
+          {/* ── LEFT — main article content ── */}
           <article className="flex-1 min-w-0">
             <motion.header
               initial={{ opacity: 0, y: 30 }}
@@ -331,6 +276,7 @@ export function BlogDetailPage() {
               transition={{ duration: 0.6 }}
               className="mb-8"
             >
+              {/* Category / Subject badges */}
               <div className="mb-4 flex flex-wrap gap-2">
                 {primaryCategory && (
                   <span className="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-full">
@@ -355,10 +301,12 @@ export function BlogDetailPage() {
                 )}
               </div>
 
+              {/* Title */}
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
                 {blog.title}
               </h1>
 
+              {/* Meta row */}
               <div className="flex flex-wrap items-center gap-6 text-zinc-400 mb-6">
                 {date && (
                   <div className="flex items-center gap-2">
@@ -372,6 +320,7 @@ export function BlogDetailPage() {
                 </div>
               </div>
 
+              {/* Excerpt */}
               {blog.excerpt && (
                 <p className="text-xl text-zinc-300 leading-relaxed">
                   {blog.excerpt}
@@ -379,6 +328,7 @@ export function BlogDetailPage() {
               )}
             </motion.header>
 
+            {/* Body */}
             {blog.body && blog.body.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -392,6 +342,7 @@ export function BlogDetailPage() {
               </motion.div>
             )}
 
+            {/* Gallery */}
             {blog.galleryImages && blog.galleryImages.length > 0 && (
               <motion.section
                 initial={{ opacity: 0, y: 30 }}
@@ -404,6 +355,7 @@ export function BlogDetailPage() {
               </motion.section>
             )}
 
+            {/* Footer — author + share */}
             <motion.footer
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -438,6 +390,7 @@ export function BlogDetailPage() {
               </div>
             </motion.footer>
 
+            {/* More Articles CTA */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -461,9 +414,13 @@ export function BlogDetailPage() {
             </motion.div>
           </article>
 
-         
-          <aside className="w-full lg:w-72 xl:w-80 flex-shrink-0 self-start">
-            <StickySidebar>
+          {/* ── RIGHT SIDEBAR ── */}
+          <aside className="w-full lg:w-72 xl:w-80 flex-shrink-0">
+            <div
+              className=" lg:h-[calc(100vh-8rem)] lg:overflow-y-auto lg:top-28 space-y-6 pb-6"
+              style={{ scrollbarWidth: "none" }}
+            >
+              {/* Article Info */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -487,6 +444,7 @@ export function BlogDetailPage() {
                 </div>
               </motion.div>
 
+              {/* Subject */}
               {blog.subject && (
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -506,6 +464,7 @@ export function BlogDetailPage() {
                 </motion.div>
               )}
 
+              {/* Categories */}
               {blog.category && blog.category.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -532,6 +491,7 @@ export function BlogDetailPage() {
                 </motion.div>
               )}
 
+              {/* Tags */}
               {blog.tags && blog.tags.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -557,7 +517,7 @@ export function BlogDetailPage() {
                   </div>
                 </motion.div>
               )}
-            </StickySidebar>
+            </div>
           </aside>
         </div>
       </div>
