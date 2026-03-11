@@ -11,7 +11,7 @@ import {
   ClipboardList,
   RefreshCw,
 } from "lucide-react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { ImageWithFallback } from "./ImageWithFallback";
 import Product from "../../assets/images/Product-Owner.webp";
 import Agile from "../../assets/images/Agile.webp";
 import AI from "../../assets/images/AI.webp";
@@ -36,35 +36,35 @@ export function Services() {
       title: "Agile Transformation",
       description:
         "Comprehensive agile coaching and organizational change management to build high-performing teams.",
-      image:Agile,
+      image: Agile,
     },
     {
       icon: Bot,
       title: "AI Integration",
       description:
         "Cutting-edge AI strategy and implementation to drive innovation and competitive advantage.",
-      image:AI,
+      image: AI,
     },
     {
       icon: Lightbulb,
       title: "Strategic Consulting",
       description:
         "Business strategy and digital transformation roadmaps tailored to your unique challenges.",
-      image:Strategic,
+      image: Strategic,
     },
     {
       icon: Rocket,
       title: "Team Enablement",
       description:
         "Training and mentorship programs to build internal capabilities and foster continuous improvement.",
-      image:Team,
+      image: Team,
     },
     {
       icon: Zap,
       title: "Process Optimization",
       description:
         "Streamline workflows and eliminate bottlenecks for maximum efficiency and delivery speed.",
-      image:Process,
+      image: Process,
     },
   ];
 

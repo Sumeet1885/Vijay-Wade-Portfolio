@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { ImageWithFallback } from "./ImageWithFallback";
 
 export function Hero() {
   const scrollToAbout = () => {
