@@ -5,7 +5,6 @@ import { useAiProducts } from "../../hooks/useAiProducts";
 import { urlFor } from "../../lib/sanityClient";
 import { ArrowRight, Briefcase, Calendar, Sparkles } from "lucide-react";
 
-/* ─── Types ──────────────────────────────────────────────────────────────── */
 interface AiProduct {
   _id: string;
   title: string;
@@ -29,7 +28,6 @@ const fmtDate = (iso?: string) =>
       })
     : null;
 
-/* ─── Scroll-reveal ───────────────────────────────────────────────────────── */
 function Reveal({
   children,
   delay = 0,
@@ -72,7 +70,6 @@ function Reveal({
   );
 }
 
-/* ─── Status pill ─────────────────────────────────────────────────────────── */
 function StatusPill({ status }: { status?: string }) {
   if (!status) return null;
   const color =
@@ -93,9 +90,7 @@ function StatusPill({ status }: { status?: string }) {
   );
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   PRODUCT CARD
-   ═══════════════════════════════════════════════════════════════════════════ */
+
 function ProductCard({
   item,
   index,
@@ -111,7 +106,6 @@ function ProductCard({
     <Reveal delay={delay} className="w-full">
       <article className="group bg-zinc-950 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-zinc-800 hover:border-blue-600/50">
         <Link to={`/ai-products/${item.slug}`} className="block">
-          {/* Image */}
           <div className="relative h-56 overflow-hidden">
             {item.heroImage ? (
               <img
@@ -134,7 +128,6 @@ function ProductCard({
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent" />
 
-            {/* AI Badge */}
             <div className="absolute top-4 left-4">
               <div className="flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-sm font-bold rounded-full">
                 <Sparkles className="w-4 h-4" />
@@ -142,7 +135,6 @@ function ProductCard({
               </div>
             </div>
 
-            {/* Industry / productType Badge */}
             {item.productType && (
               <div className="absolute top-4 right-4">
                 <span className="px-3 py-1 bg-zinc-900/80 backdrop-blur text-zinc-200 text-sm font-semibold rounded-full">
@@ -152,7 +144,6 @@ function ProductCard({
             )}
           </div>
 
-          {/* Content */}
           <div className="p-6">
             <div className="flex items-center gap-4 text-sm text-zinc-400 mb-3">
               {item.productName && (
@@ -187,7 +178,6 @@ function ProductCard({
 
             <StatusPill status={item.status} />
 
-            {/* Technology Tags */}
             {item.technologiesUsed && item.technologiesUsed.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-4 mt-4">
                 {item.technologiesUsed.slice(0, 4).map((tech, idx) => (
@@ -217,7 +207,6 @@ function ProductCard({
   );
 }
 
-/* ─── Skeleton card ───────────────────────────────────────────────────────── */
 function SkeletonCard() {
   return (
     <div className="w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950 animate-pulse">
@@ -244,7 +233,6 @@ function SkeletonCard() {
   );
 }
 
-/* ─── Infinite scroll sentinel ────────────────────────────────────────────── */
 function InfiniteSentinel({ onVisible }: { onVisible: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -262,9 +250,7 @@ function InfiniteSentinel({ onVisible }: { onVisible: () => void }) {
   return <div ref={ref} />;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   PAGE
-   ═══════════════════════════════════════════════════════════════════════════ */
+
 export function ProductsPage() {
   const [page, setPage] = useState(1);
   const [allProducts, setAllProducts] = useState<AiProduct[]>([]);
@@ -302,7 +288,6 @@ export function ProductsPage() {
       />
 
       <div className="container mx-auto px-4 lg:px-8">
-        {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600/20 border border-blue-600/30 rounded-full mb-6">
             <Sparkles className="w-5 h-5 text-blue-400" />
@@ -325,7 +310,6 @@ export function ProductsPage() {
           </p>
         )}
 
-        {/* Skeleton */}
         {loading && allProducts.length === 0 && (
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {[0, 1, 2, 3].map((i) => (
@@ -334,7 +318,6 @@ export function ProductsPage() {
           </div>
         )}
 
-        {/* Products Grid */}
         {allProducts.length > 0 && (
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {allProducts.map((item, i) => (

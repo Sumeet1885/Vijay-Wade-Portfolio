@@ -10,15 +10,13 @@ import {
   ArrowUpRight,
   Send,
   Sparkles,
-  Award,
-  Briefcase,
+
   ChevronUp,
   Facebook,
 } from "lucide-react";
-import { BRAND_NAME, STATS } from "../data/general";
+import { BRAND_NAME } from "../data/general";
 import emailjs from "@emailjs/browser";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 interface SocialLink {
   label: string;
   href: string;
@@ -27,7 +25,6 @@ interface SocialLink {
   glowColor: string;
 }
 
-// ─── Constants ────────────────────────────────────────────────────────────────
 const CONTACT = {
   email: "vijay@vijaywade.com",
   phone: "+1 (555) 000-0000",
@@ -62,31 +59,7 @@ const SOCIAL_LINKS: SocialLink[] = [
   ,
 ];
 
-// ─── Animated Counter ─────────────────────────────────────────────────────────
-function useCountUp(target: string, duration = 1600, active = false): string {
-  const [display, setDisplay] = useState("0");
-  useEffect(() => {
-    if (!active) return;
-    const num = parseFloat(target.replace(/[^0-9.]/g, ""));
-    const suffix = target.replace(/[0-9.]/g, "");
-    if (isNaN(num)) {
-      setDisplay(target);
-      return;
-    }
-    const startTime = Date.now();
-    const tick = () => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.floor(eased * num) + suffix);
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }, [active, target, duration]);
-  return display;
-}
 
-// ─── Reveal ───────────────────────────────────────────────────────────────────
 function Reveal({
   children,
   delay = 0,
@@ -124,7 +97,6 @@ function Reveal({
   );
 }
 
-// ─── Reusable Contact Card ────────────────────────────────────────────────────
 interface ContactCardProps {
   href: string;
   external?: boolean;
@@ -178,7 +150,6 @@ function ContactCard({
             "rgba(15,15,22,0.85)";
         }}
       >
-        {/* blob */}
         <div
           className={`absolute top-0 right-0 w-28 h-28 ${blobClass} rounded-full blur-2xl opacity-40 group-hover:opacity-80 group-hover:scale-150 transition-all duration-500`}
         />
@@ -207,7 +178,6 @@ function ContactCard({
   );
 }
 
-// ─── Scroll-to-top ────────────────────────────────────────────────────────────
 function ScrollToTopButton() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -235,7 +205,6 @@ function ScrollToTopButton() {
   );
 }
 
-// ─── Main Footer ──────────────────────────────────────────────────────────────
 export function Footer() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -304,7 +273,6 @@ export function Footer() {
             "linear-gradient(160deg,#080b12 0%,#0d1117 50%,#080b12 100%)",
         }}
       >
-        {/* ── Ambient blobs — cyan / blue / violet ── */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div
             className="absolute -top-20 right-0 w-[80%] sm:w-[600px] lg:w-[80%] h-[400px] sm:h-[600px] lg:h-[800px] rounded-full blur-3xl opacity-50"
@@ -331,7 +299,6 @@ export function Footer() {
           />
         </div>
 
-        {/* ── Grid texture ── */}
         <div
           className="absolute inset-0 pointer-events-none opacity-[0.035]"
           style={{
@@ -342,7 +309,6 @@ export function Footer() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-20 lg:py-10">
-          {/* ── Hero Heading ── */}
           <div
             className="text-center mb-14 sm:mb-20"
             style={{
@@ -351,7 +317,6 @@ export function Footer() {
               transition: "opacity 1s ease 0.1s, transform 1s ease 0.1s",
             }}
           >
-            {/* badge */}
             <div
               className="inline-flex items-center gap-2 mb-5 px-4 py-2 rounded-full backdrop-blur-sm"
               style={{
@@ -365,7 +330,6 @@ export function Footer() {
               </span>
             </div>
 
-            {/* heading — FIXED gradient text */}
             <h2
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white mb-5 leading-[1.15]"
               style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
@@ -394,11 +358,8 @@ export function Footer() {
             </p>
           </div>
 
-          {/* ── Contact Grid ── */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 mb-14 sm:mb-20">
-            {/* ─── Left: 4 contact cards in 2×2 + location full-width ─── */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {/* 1 — Email · blue (your original colour) */}
               <ContactCard
                 href={`mailto:${BRAND_NAME.contact.gmail}`}
                 icon={Mail}
@@ -412,7 +373,6 @@ export function Footer() {
                 delay={0.2}
               />
 
-              {/* 2 — LinkedIn · cyan (your original colour) */}
               <ContactCard
                 href={BRAND_NAME.contact.LinkedIn}
                 external
@@ -427,7 +387,6 @@ export function Footer() {
                 delay={0.28}
               />
 
-              {/* 3 — Phone · emerald (fresh, in the cyan family) */}
               <ContactCard
                 href={`tel:${BRAND_NAME.contact.number}`}
                 icon={Phone}
@@ -441,7 +400,6 @@ export function Footer() {
                 delay={0.36}
               />
 
-              {/* 4 — Twitter · sky-blue (sits perfectly in the cyan palette) */}
               <ContactCard
                 href={BRAND_NAME.contact.twitter}
                 external
@@ -456,7 +414,6 @@ export function Footer() {
                 delay={0.44}
               />
 
-              {/* Location — spans both columns */}
               <Reveal delay={0.52} className="sm:col-span-2">
                 <div
                   className="relative rounded-2xl p-6 sm:p-7 overflow-hidden shadow-2xl"
@@ -487,9 +444,7 @@ export function Footer() {
               </Reveal>
             </div>
 
-            {/* ─── Right: status + form ─── */}
             <div className="lg:col-span-5 flex flex-col gap-5">
-              {/* Status */}
               <Reveal delay={0.3}>
                 <div
                   className="relative rounded-2xl p-5 sm:p-6 overflow-hidden shadow-2xl"
@@ -524,7 +479,6 @@ export function Footer() {
                 </div>
               </Reveal>
 
-              {/* Contact Form */}
               <Reveal delay={0.45} className="flex-1">
                 <div
                   className="relative rounded-2xl p-5 sm:p-7 overflow-hidden shadow-2xl h-full"
@@ -645,7 +599,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* ── Social Links ── */}
           <Reveal delay={0.2}>
             <div className="mb-12 sm:mb-16 text-center">
               <p className="text-zinc-600 text-xs uppercase tracking-[0.2em] font-mono mb-7">
@@ -707,7 +660,6 @@ export function Footer() {
             </div>
           </Reveal>
 
-          {/* ── Bottom bar ── */}
           <div
             className="border-t pt-7 sm:pt-8"
             style={{ borderColor: "rgba(55,65,81,0.4)" }}
@@ -726,7 +678,6 @@ export function Footer() {
               </div>
             </Reveal>
 
-            {/* cyan → blue → violet accent line */}
             <div
               className="mt-6 h-px w-full rounded-full"
               style={{

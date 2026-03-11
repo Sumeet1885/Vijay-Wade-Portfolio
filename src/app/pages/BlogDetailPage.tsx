@@ -18,7 +18,6 @@ import { urlFor } from "../../lib/sanityClient";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import type { PortableTextBlock } from "../../types/blog";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 type BlogDetail = {
   _id: string;
   title: string;
@@ -37,7 +36,6 @@ type BlogDetail = {
   seoImage?: SanityImageSource;
 };
 
-// ─── Gallery with lightbox ────────────────────────────────────────────────────
 function Gallery({ images }: { images: SanityImageSource[] }) {
   const [active, setActive] = useState<number | null>(null);
 
@@ -60,7 +58,6 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
         ))}
       </div>
 
-      {/* Lightbox */}
       {active !== null && (
         <div
           className="fixed inset-0 bg-zinc-950/95 backdrop-blur-sm z-50 flex items-center justify-center p-4"
@@ -100,7 +97,6 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
   );
 }
 
-// ─── Loading skeleton ─────────────────────────────────────────────────────────
 function LoadingSkeleton() {
   return (
     <div className="min-h-screen bg-zinc-900 pt-24 pb-20 animate-pulse">
@@ -134,15 +130,11 @@ function LoadingSkeleton() {
   );
 }
 
-// ─── Sticky Sidebar ───────────────────────────────────────────────────────────
-// Uses a JS-driven approach that works even when CSS sticky is blocked
-// by an overflow ancestor in the layout shell.
 function StickySidebar({ children }: { children: React.ReactNode }) {
   const sidebarRef = useRef<HTMLDivElement>(null);
-  const [sidebarTop, setSidebarTop] = useState(112); // fallback: 7rem (top-28)
+  const [sidebarTop, setSidebarTop] = useState(112);
 
   useEffect(() => {
-    // Find if any ancestor has overflow that would break CSS sticky
     let el = sidebarRef.current?.parentElement ?? null;
     let hasOverflowAncestor = false;
 
@@ -157,12 +149,10 @@ function StickySidebar({ children }: { children: React.ReactNode }) {
     }
 
     if (!hasOverflowAncestor) {
-      // CSS sticky will work fine — do nothing
       return;
     }
 
-    // CSS sticky is broken — drive position manually via scroll listener
-    const NAVBAR_HEIGHT = 112; // matches top-28 (7rem = 112px)
+    const NAVBAR_HEIGHT = 112; 
     const sidebar = sidebarRef.current;
     if (!sidebar) return;
 
@@ -190,7 +180,6 @@ function StickySidebar({ children }: { children: React.ReactNode }) {
   );
 }
 
-// ─── Main page ────────────────────────────────────────────────────────────────
 export function BlogDetailPage() {
   const { slug } = useParams();
   const { blog, loading, error } = useBlog(slug) as {
@@ -199,7 +188,6 @@ export function BlogDetailPage() {
     error: string | null;
   };
 
-  // ── Ensure body can scroll (fixes overflow:hidden on root) ──────────────────
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "auto";
@@ -280,7 +268,6 @@ export function BlogDetailPage() {
     blog.subject || (blog.category && blog.category[0]) || null;
 
   return (
-    // ── CRITICAL: no overflow-hidden here ──────────────────────────────────
     <div className="min-h-screen bg-zinc-900 pt-24 pb-20">
       <SEO
         title={seoTitle}
@@ -300,7 +287,6 @@ export function BlogDetailPage() {
       />
 
       <div className="container mx-auto px-4 lg:px-8">
-        {/* ── Back Button ── */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -316,7 +302,6 @@ export function BlogDetailPage() {
           </Link>
         </motion.div>
 
-        {/* ── Hero Image ── */}
         {heroImageUrl && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -333,15 +318,8 @@ export function BlogDetailPage() {
           </motion.div>
         )}
 
-        {/* ── Two column layout ── */}
-        {/* 
-          ✅ FIX CHECKLIST:
-          1. items-start  → stops aside from stretching to article height
-          2. No overflow on this div or any parent
-          3. StickySidebar component handles broken CSS sticky edge cases
-        */}
+
         <div className="flex flex-col lg:flex-row gap-12 items-start">
-          {/* ── LEFT — main article content ── */}
           <article className="flex-1 min-w-0">
             <motion.header
               initial={{ opacity: 0, y: 30 }}
@@ -349,7 +327,6 @@ export function BlogDetailPage() {
               transition={{ duration: 0.6 }}
               className="mb-8"
             >
-              {/* Category / Subject badges */}
               <div className="mb-4 flex flex-wrap gap-2">
                 {primaryCategory && (
                   <span className="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-full">
@@ -374,12 +351,10 @@ export function BlogDetailPage() {
                 )}
               </div>
 
-              {/* Title */}
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
                 {blog.title}
               </h1>
 
-              {/* Meta row */}
               <div className="flex flex-wrap items-center gap-6 text-zinc-400 mb-6">
                 {date && (
                   <div className="flex items-center gap-2">
@@ -393,7 +368,6 @@ export function BlogDetailPage() {
                 </div>
               </div>
 
-              {/* Excerpt */}
               {blog.excerpt && (
                 <p className="text-xl text-zinc-300 leading-relaxed">
                   {blog.excerpt}
@@ -401,7 +375,6 @@ export function BlogDetailPage() {
               )}
             </motion.header>
 
-            {/* Body */}
             {blog.body && blog.body.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -415,7 +388,6 @@ export function BlogDetailPage() {
               </motion.div>
             )}
 
-            {/* Gallery */}
             {blog.galleryImages && blog.galleryImages.length > 0 && (
               <motion.section
                 initial={{ opacity: 0, y: 30 }}
@@ -428,7 +400,6 @@ export function BlogDetailPage() {
               </motion.section>
             )}
 
-            {/* Footer — author + share */}
             <motion.footer
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -463,7 +434,6 @@ export function BlogDetailPage() {
               </div>
             </motion.footer>
 
-            {/* More Articles CTA */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -487,17 +457,9 @@ export function BlogDetailPage() {
             </motion.div>
           </article>
 
-          {/* ── RIGHT SIDEBAR ── */}
-          {/*
-            ✅ KEY FIXES ON THIS aside:
-            - self-start         → aside only takes its natural height (not article height)
-            - w-full lg:w-72     → correct width
-            - flex-shrink-0      → never shrinks
-            - StickySidebar      → handles sticky even if CSS sticky is broken by ancestor overflow
-          */}
+         
           <aside className="w-full lg:w-72 xl:w-80 flex-shrink-0 self-start">
             <StickySidebar>
-              {/* Article Info */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -521,7 +483,6 @@ export function BlogDetailPage() {
                 </div>
               </motion.div>
 
-              {/* Subject */}
               {blog.subject && (
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -541,7 +502,6 @@ export function BlogDetailPage() {
                 </motion.div>
               )}
 
-              {/* Categories */}
               {blog.category && blog.category.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -568,7 +528,6 @@ export function BlogDetailPage() {
                 </motion.div>
               )}
 
-              {/* Tags */}
               {blog.tags && blog.tags.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}

@@ -3,10 +3,9 @@ import { useInView } from "motion/react";
 import { useRef } from "react";
 import {
   Lightbulb,
-  Users,
   Rocket,
   Bot,
-  Target,
+
   Zap,
   ClipboardList,
   RefreshCw,
@@ -96,7 +95,6 @@ export function Services() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="group relative bg-zinc-800 rounded-xl overflow-hidden hover:shadow-2xl transition-shadow duration-300"
             >
-              {/* Image Background */}
               <div className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity">
                 <ImageWithFallback
                   src={service.image}
@@ -117,7 +115,6 @@ export function Services() {
                 </p>
               </div>
 
-              {/* Hover Effect Border */}
               <div className="absolute inset-0 border-2 border-transparent group-hover:border-blue-600/50 rounded-xl transition-colors pointer-events-none"></div>
             </motion.div>
           ))}

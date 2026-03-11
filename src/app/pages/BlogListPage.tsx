@@ -6,7 +6,6 @@ import { useBlogs } from "../../hooks/useBlogs";
 import { urlFor } from "../../lib/sanityClient";
 import { SEO } from "../../seo/SEO";
 
-/* ─── Types ──────────────────────────────────────────────────────────────── */
 interface Blog {
   _id: string;
   title: string;
@@ -29,7 +28,6 @@ const fmtDate = (iso?: string) =>
       })
     : null;
 
-/* ─── Infinite scroll sentinel ───────────────────────────────────────────── */
 function InfiniteSentinel({ onVisible }: { onVisible: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -47,7 +45,6 @@ function InfiniteSentinel({ onVisible }: { onVisible: () => void }) {
   return <div ref={ref} />;
 }
 
-/* ─── Blog Card ──────────────────────────────────────────────────────────── */
 interface BlogCardProps {
   blog: Blog;
   isExternal?: boolean;
@@ -58,7 +55,6 @@ function BlogCard({ blog, isExternal }: BlogCardProps) {
 
   return (
     <>
-      {/* Image — responsive height per breakpoint */}
       <div className="relative h-50 sm:h-48 md:h-50 lg:h-65 xl:h-56 overflow-hidden">
         {blog.mainImage ? (
           <img
@@ -72,7 +68,6 @@ function BlogCard({ blog, isExternal }: BlogCardProps) {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"></div>
 
-        {/* Category Badge */}
         {blog.blogSubject && (
           <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
             <span className="px-2.5 py-1 sm:px-3 sm:py-1 bg-blue-600 text-white text-xs sm:text-sm font-semibold rounded-full">
@@ -81,7 +76,6 @@ function BlogCard({ blog, isExternal }: BlogCardProps) {
           </div>
         )}
 
-        {/* External Link Badge */}
         {isExternal && (
           <div className="absolute top-3 right-3 sm:top-4 sm:right-4">
             <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 bg-zinc-900/80 backdrop-blur text-white text-xs sm:text-sm font-semibold rounded-full">
@@ -92,7 +86,6 @@ function BlogCard({ blog, isExternal }: BlogCardProps) {
         )}
       </div>
 
-      {/* Content — responsive padding and text */}
       <div className="p-4 sm:p-5 lg:p-6">
         <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-zinc-400 mb-2 sm:mb-3">
           {date && (
@@ -128,7 +121,6 @@ function BlogCard({ blog, isExternal }: BlogCardProps) {
   );
 }
 
-/* ─── Skeleton ───────────────────────────────────────────────────────────── */
 function SkeletonCard() {
   return (
     <div className="bg-zinc-950 rounded-xl overflow-hidden animate-pulse">
@@ -150,7 +142,6 @@ function SkeletonCard() {
   );
 }
 
-/* ─── Page ───────────────────────────────────────────────────────────────── */
 export function BlogListPage() {
   const [page, setPage] = useState(1);
   const [allBlogs, setAllBlogs] = useState<Blog[]>([]);
@@ -188,7 +179,6 @@ export function BlogListPage() {
       />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -205,14 +195,12 @@ export function BlogListPage() {
           </p>
         </motion.div>
 
-        {/* Error */}
         {error && (
           <p className="text-rose-400 text-sm border border-rose-900/40 bg-rose-950/20 rounded-lg px-4 py-3 mb-8">
             {error}
           </p>
         )}
 
-        {/* Skeleton */}
         {loading && allBlogs.length === 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
             {[1, 2, 3, 4].map((i) => (
@@ -221,7 +209,6 @@ export function BlogListPage() {
           </div>
         )}
 
-        {/* Blog Grid */}
         {allBlogs.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
             {allBlogs.map((blog, index) => (
@@ -251,17 +238,14 @@ export function BlogListPage() {
           </div>
         )}
 
-        {/* Infinite scroll trigger */}
         {hasMore && !loading && <InfiniteSentinel onVisible={loadNext} />}
 
-        {/* Loading more */}
         {(fetching || (loading && allBlogs.length > 0)) && (
           <div className="flex justify-center mt-12">
             <div className="w-8 h-8 border-2 border-zinc-700 border-t-blue-600 rounded-full animate-spin" />
           </div>
         )}
 
-        {/* End of feed */}
         {!hasMore && allBlogs.length > 0 && (
           <div className="flex items-center gap-4 mt-12 max-w-6xl mx-auto">
             <div className="h-px flex-1 bg-zinc-800" />

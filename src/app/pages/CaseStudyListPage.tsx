@@ -14,7 +14,6 @@ import { SEO } from "../../seo/SEO";
 import { useCaseStudies } from "../../hooks/useCaseStudies";
 import { urlFor } from "../../lib/sanityClient";
 
-/* ─── Types ──────────────────────────────────────────────────────────────── */
 type StatItem = { label: string; value: string };
 
 interface CaseStudy {
@@ -38,7 +37,6 @@ const STAT_KEYS: { key: string; label: string }[] = [
   { key: "workTime", label: "Work Hour" },
 ];
 
-/* ─── Intersection observer ──────────────────────────────────────────────── */
 function useInView(threshold = 0.2) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -60,7 +58,6 @@ function useInView(threshold = 0.2) {
   return { ref, visible };
 }
 
-/* ─── Card ───────────────────────────────────────────────────────────────── */
 function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
   const { ref, visible } = useInView();
   const stats = item.stats;
@@ -91,12 +88,10 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
       }}
     >
       <div className="grid lg:grid-cols-2 gap-0">
-        {/* ── Image Section ─────────────────────────────────────────── */}
         <div className="relative h-64 lg:h-auto">
           <div className="absolute inset-0">
             {item.heroImage ? (
               <img
-                // @ts-ignore
                 src={urlFor(item.heroImage)?.width(900).height(700).url()}
                 alt={item.title}
                 className="w-full h-full object-cover"
@@ -122,9 +117,7 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
           </div>
         </div>
 
-        {/* ── Content Section ───────────────────────────────────────── */}
         <div className="p-8">
-          {/* Meta */}
           <div className="flex flex-wrap gap-6 mb-6 pb-6 border-b border-zinc-800">
             {item.clientName && (
               <div className="flex items-center gap-2 text-zinc-300">
@@ -140,7 +133,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
             )}
           </div>
 
-          {/* Challenge */}
           {item.shortSummary && (
             <div className="mb-6">
               <h4 className="text-lg font-semibold text-blue-400 mb-2">
@@ -152,7 +144,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
             </div>
           )}
 
-          {/* Solution */}
           {parsedSolution.length > 0 && (
             <div className="mb-6">
               <h4 className="text-lg font-semibold text-cyan-400 mb-2">
@@ -164,7 +155,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
             </div>
           )}
 
-          {/* Results Grid */}
           <div className="grid grid-cols-2 gap-4 mb-6 p-6 bg-zinc-900 rounded-xl">
             {stats &&
               STAT_KEYS.map(({ key, label }, idx) => (
@@ -177,7 +167,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
               ))}
           </div>
 
-          {/* Key Outcomes */}
           {item.challenges && item.challenges.length > 0 && (
             <div className="mb-6">
               <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
@@ -198,7 +187,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
             </div>
           )}
 
-          {/* CTA */}
           <Link
             to={`/case-studies/${item.slug}`}
             className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold text-sm mt-2"
@@ -212,7 +200,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
   );
 }
 
-/* ─── Skeleton ───────────────────────────────────────────────────────────── */
 function SkeletonCard() {
   return (
     <div className="bg-zinc-950 rounded-2xl overflow-hidden shadow-2xl animate-pulse">
@@ -251,7 +238,6 @@ function SkeletonCard() {
   );
 }
 
-/* ─── Main Page ───────────────────────────────────────────────────────────── */
 export function CaseStudyListPage() {
   const [params, setParams] = useSearchParams();
   const page = Number(params.get("page") || "1");
@@ -267,7 +253,6 @@ export function CaseStudyListPage() {
       />
 
       <div className="container mx-auto px-4 lg:px-8">
-        {/* Header — matches BlogsPage exactly */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -283,14 +268,12 @@ export function CaseStudyListPage() {
           </p>
         </motion.div>
 
-        {/* Error */}
         {error && (
           <p className="text-rose-400 text-sm border border-rose-900/40 bg-rose-950/20 rounded-lg px-4 py-3 mb-8">
             {error}
           </p>
         )}
 
-        {/* Cards — stacked full width */}
         <div className="space-y-16 max-w-6xl mx-auto">
           {loading
             ? Array.from({ length: 3 }).map((_, i) => <SkeletonCard key={i} />)
@@ -301,7 +284,6 @@ export function CaseStudyListPage() {
               ))}
         </div>
 
-        {/* Pagination */}
         {!loading && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}

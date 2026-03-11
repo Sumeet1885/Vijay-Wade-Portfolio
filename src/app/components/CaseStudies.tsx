@@ -10,9 +10,7 @@ import {
   Building2,
   ArrowRight,
 } from "lucide-react";
-import { log } from "three/src/utils.js";
 
-// ─── Intersection observer ────────────────────────────────────────────────────
 function useInView(threshold = 0.2) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -34,7 +32,6 @@ function useInView(threshold = 0.2) {
   return { ref, visible };
 }
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 type StatItem = { label: string; value: string };
 
 type CaseStudy = {
@@ -58,7 +55,6 @@ const STAT_KEYS: { key: string; label: string }[] = [
   { key: "workTime", label: "Work Hour" },
 ];
 
-// ─── Card ─────────────────────────────────────────────────────────────────────
 function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
   const { ref, visible } = useInView();
   const stats = item.stats;
@@ -89,12 +85,10 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
       }}
     >
       <div className="grid lg:grid-cols-2 gap-0">
-        {/* Image Section */}
         <div className="relative h-64 lg:h-auto">
           <div className="absolute inset-0">
             {item.heroImage ? (
               <img
-                // @ts-ignore
                 src={urlFor(item.heroImage)?.width(900).height(700).url()}
                 alt={item.title}
                 className="w-full h-full object-cover"
@@ -120,9 +114,7 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
           </div>
         </div>
 
-        {/* Content Section */}
         <div className="p-8">
-          {/* Meta */}
           <div className="flex flex-wrap gap-6 mb-6 pb-6 border-b border-zinc-800">
             {item.clientName && (
               <div className="flex items-center gap-2 text-zinc-300">
@@ -138,7 +130,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
             )}
           </div>
 
-          {/* Challenge */}
           {item.shortSummary && (
             <div className="mb-6">
               <h4 className="text-lg font-semibold text-blue-400 mb-2">
@@ -150,7 +141,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
             </div>
           )}
 
-          {/* Solution */}
           {parsedSolution.length > 0 && (
             <div className="mb-6">
               <h4 className="text-lg font-semibold text-cyan-400 mb-2">
@@ -162,7 +152,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
             </div>
           )}
 
-          {/* Results Grid */}
           <div className="grid grid-cols-2 gap-4 mb-6 p-6 bg-zinc-900 rounded-xl">
             {stats &&
               STAT_KEYS.map(({ key, label }, idx) => (
@@ -175,7 +164,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
               ))}
           </div>
 
-          {/* Key Outcomes */}
           {item.challenges && item.challenges.length > 0 && (
             <div>
               <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
@@ -201,7 +189,6 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
   );
 }
 
-// ─── Skeleton ─────────────────────────────────────────────────────────────────
 function SkeletonCard() {
   return (
     <div className="bg-zinc-950 rounded-2xl overflow-hidden shadow-2xl animate-pulse">
@@ -239,7 +226,6 @@ function SkeletonCard() {
   );
 }
 
-// ─── Main export ──────────────────────────────────────────────────────────────
 export function CaseStudies() {
   const { caseStudies, loading, error } = usePopularCaseStudies();
   const { ref, visible } = useInView(0.2);
@@ -247,7 +233,6 @@ export function CaseStudies() {
   return (
     <section id="case-studies" className="py-20 bg-zinc-900">
       <div className="container mx-auto px-4 lg:px-8">
-        {/* Header */}
         <div
           ref={ref}
           className="text-center mb-16"
@@ -266,7 +251,6 @@ export function CaseStudies() {
           </p>
         </div>
 
-        {/* Loading */}
         {loading && (
           <div className="space-y-16">
             <SkeletonCard />
@@ -274,14 +258,11 @@ export function CaseStudies() {
           </div>
         )}
 
-        {/* Error */}
         {error && (
           <p className="text-rose-400 text-sm border border-rose-900/40 bg-rose-950/20 rounded-lg px-4 py-3">
             {error}
           </p>
         )}
-
-        {/* Cards */}
         <div className="space-y-16">
           {caseStudies.map((item, index) => (
             <Link key={item._id} to={`/case-studies/${item.slug}`}>
@@ -290,7 +271,6 @@ export function CaseStudies() {
           ))}
         </div>
 
-        {/* CTA */}
         {!loading && caseStudies.length > 0 && (
           <div
             className="mt-16 text-center"
