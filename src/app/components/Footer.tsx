@@ -16,6 +16,7 @@ import {
   Facebook,
 } from "lucide-react";
 import { BRAND_NAME, STATS } from "../data/general";
+import emailjs from "@emailjs/browser";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface SocialLink {
@@ -259,18 +260,32 @@ export function Footer() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !message) return;
+
+    if (!email || !message) {
+      alert("Please fill all fields");
+      return;
+    }
+
     setLoading(true);
+
     try {
-      // 🔌 Replace with your emailjs.send() call:
-      // await emailjs.send(SERVICE, TEMPLATE, { user_email: email, user_message: message }, KEY);
-      await new Promise((r) => setTimeout(r, 1400));
-      setSent(true);
+      await emailjs.send(
+        import.meta.env.VITE_PUBLIC_EMAILJS_SERVICE || "",
+        import.meta.env.VITE_PUBLIC_EMAILJS_TEMPLATE || "",
+        {
+          user_email: email,
+          user_message: message,
+        },
+        import.meta.env.VITE_PUBLIC_EMAILJS_KEY,
+      );
+
+      alert("Message sent successfully ✅");
+
       setEmail("");
       setMessage("");
-      setTimeout(() => setSent(false), 4000);
-    } catch {
-      alert("Failed to send ❌");
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      alert("Failed to send message ❌");
     } finally {
       setLoading(false);
     }

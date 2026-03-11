@@ -218,7 +218,7 @@ export default function AnimatedImage({
         />
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes gradient {
           0%,
           100% {

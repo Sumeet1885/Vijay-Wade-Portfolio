@@ -1,0 +1,23 @@
+
+User-agent: *
+
+Allow: /
+Allow: /blogs/  
+Allow: /case-studies/  
+Allow: /ai-products/  
+Allow: /talkshow-engagements/  
+Allow: /hobbies-interests
+ 
+Disallow: /dashboard/
+
+Disallow: /api/
+Disallow: /src/  
+Disallow: /node_modules/  
+Disallow: /*.json$  
+Disallow: /404 
+ 
+Sitemap: https://your-domain.com/sitemap.xml
+
+Host: https://your-domain.com
+your-domain.com
+ 
