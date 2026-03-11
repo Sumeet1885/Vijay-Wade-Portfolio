@@ -12,6 +12,12 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import Product from "../../assets/images/Product-Owner.webp";
+import Agile from "../../assets/images/Agile.webp";
+import AI from "../../assets/images/AI.webp";
+import Strategic from "../../assets/images/Strategic.webp";
+import Team from "../../assets/images/Team.webp";
+import Process from "../../assets/images/Process.webp";
 
 export function Services() {
   const ref = useRef(null);
@@ -23,48 +29,42 @@ export function Services() {
       title: "Product Ownership",
       description:
         "Strategic product vision and backlog management to maximize business value and customer satisfaction.",
-      image:
-        "https://images.unsplash.com/photo-1692133226337-55e513450a32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGNvbnN1bHRhbnQlMjBvZmZpY2V8ZW58MXx8fHwxNzcyMjkyMzg2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image: Product,
     },
     {
       icon: RefreshCw,
       title: "Agile Transformation",
       description:
         "Comprehensive agile coaching and organizational change management to build high-performing teams.",
-      image:
-        "https://images.unsplash.com/photo-1758876202468-5ffe0ee61f07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZ2lsZSUyMHRlYW0lMjBjb2xsYWJvcmF0aW9uJTIwd29ya3NwYWNlfGVufDF8fHx8MTc3MjM0NTE0N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image:Agile,
     },
     {
       icon: Bot,
       title: "AI Integration",
       description:
         "Cutting-edge AI strategy and implementation to drive innovation and competitive advantage.",
-      image:
-        "https://images.unsplash.com/photo-1660165458059-57cfb6cc87e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwdGVjaG5vbG9neSUyMG1vZGVybnxlbnwxfHx8fDE3NzIzNDUxNDh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image:AI,
     },
     {
       icon: Lightbulb,
       title: "Strategic Consulting",
       description:
         "Business strategy and digital transformation roadmaps tailored to your unique challenges.",
-      image:
-        "https://images.unsplash.com/photo-1692133226337-55e513450a32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGNvbnN1bHRhbnQlMjBvZmZpY2V8ZW58MXx8fHwxNzcyMjkyMzg2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image:Strategic,
     },
     {
       icon: Rocket,
       title: "Team Enablement",
       description:
         "Training and mentorship programs to build internal capabilities and foster continuous improvement.",
-      image:
-        "https://images.unsplash.com/photo-1758876202468-5ffe0ee61f07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZ2lsZSUyMHRlYW0lMjBjb2xsYWJvcmF0aW9uJTIwd29ya3NwYWNlfGVufDF8fHx8MTc3MjM0NTE0N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image:Team,
     },
     {
       icon: Zap,
       title: "Process Optimization",
       description:
         "Streamline workflows and eliminate bottlenecks for maximum efficiency and delivery speed.",
-      image:
-        "https://images.unsplash.com/photo-1660165458059-57cfb6cc87e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwdGVjaG5vbG9neSUyMG1vZGVybnxlbnwxfHx8fDE3NzIzNDUxNDh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      image:Process,
     },
   ];
 
