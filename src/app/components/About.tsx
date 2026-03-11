@@ -83,29 +83,31 @@ export function About() {
 
         {/* ── Image + Bio ── */}
         <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-          {/* AnimatedImage — kept exactly as-is */}
+          {/* AnimatedImage */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="w-full h-full max-w-[320px]  sm:max-w-sm mx-auto md:max-w-none"
+            className="w-full flex justify-center md:justify-start"
           >
-            {/* Desktop */}
-            <div className="hidden md:block px-25 ">
-              <AnimatedImage
-                src={Profile}
-                alt="Vijay Wade"
-                location="Global"
-                experience="25+ Years"
-              />
+            {/* Desktop (md and above) */}
+            <div className="hidden md:flex items-center justify-center w-full min-h-[420px] lg:min-h-[500px]">
+              <div className="w-full max-w-[340px] lg:max-w-[380px] xl:max-w-[420px]">
+                <AnimatedImage
+                  src={Profile}
+                  alt="Vijay Wade"
+                  location="Global"
+                  experience="25+ Years"
+                />
+              </div>
             </div>
 
-            {/* Mobile */}
-            <div className="block md:hidden">
+            {/* Mobile / Tablet fold (below md) */}
+            <div className="block md:hidden w-full max-w-[320px] sm:max-w-[400px]">
               <img
                 src={Profile}
                 alt="Vijay Wade"
-                className="w-full h-auto rounded-xl object-cover"
+                className="w-full h-auto rounded-xl object-cover aspect-[3/4]"
               />
             </div>
           </motion.div>
@@ -115,7 +117,7 @@ export function About() {
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="space-y-6"
+            className="space-y-6 flex flex-col justify-center"
           >
             <h3 className="text-3xl font-bold text-white">
               Transforming Organizations Through Innovation

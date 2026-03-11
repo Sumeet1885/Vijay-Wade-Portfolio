@@ -1,8 +1,17 @@
-import { motion } from 'motion/react';
-import { useInView } from 'motion/react';
-import { useRef } from 'react';
-import { Lightbulb, Users, Rocket, BrainCircuit, Target, Zap } from 'lucide-react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import { motion } from "motion/react";
+import { useInView } from "motion/react";
+import { useRef } from "react";
+import {
+  Lightbulb,
+  Users,
+  Rocket,
+  Bot,
+  Target,
+  Zap,
+  ClipboardList,
+  RefreshCw,
+} from "lucide-react";
+import { ImageWithFallback } from "./figma/ImageWithFallback";
 
 export function Services() {
   const ref = useRef(null);
@@ -10,40 +19,52 @@ export function Services() {
 
   const services = [
     {
-      icon: Target,
-      title: 'Product Ownership',
-      description: 'Strategic product vision and backlog management to maximize business value and customer satisfaction.',
-      image: 'https://images.unsplash.com/photo-1692133226337-55e513450a32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGNvbnN1bHRhbnQlMjBvZmZpY2V8ZW58MXx8fHwxNzcyMjkyMzg2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+      icon: ClipboardList,
+      title: "Product Ownership",
+      description:
+        "Strategic product vision and backlog management to maximize business value and customer satisfaction.",
+      image:
+        "https://images.unsplash.com/photo-1692133226337-55e513450a32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGNvbnN1bHRhbnQlMjBvZmZpY2V8ZW58MXx8fHwxNzcyMjkyMzg2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
     },
     {
-      icon: Users,
-      title: 'Agile Transformation',
-      description: 'Comprehensive agile coaching and organizational change management to build high-performing teams.',
-      image: 'https://images.unsplash.com/photo-1758876202468-5ffe0ee61f07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZ2lsZSUyMHRlYW0lMjBjb2xsYWJvcmF0aW9uJTIwd29ya3NwYWNlfGVufDF8fHx8MTc3MjM0NTE0N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+      icon: RefreshCw,
+      title: "Agile Transformation",
+      description:
+        "Comprehensive agile coaching and organizational change management to build high-performing teams.",
+      image:
+        "https://images.unsplash.com/photo-1758876202468-5ffe0ee61f07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZ2lsZSUyMHRlYW0lMjBjb2xsYWJvcmF0aW9uJTIwd29ya3NwYWNlfGVufDF8fHx8MTc3MjM0NTE0N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
     },
     {
-      icon: BrainCircuit,
-      title: 'AI Integration',
-      description: 'Cutting-edge AI strategy and implementation to drive innovation and competitive advantage.',
-      image: 'https://images.unsplash.com/photo-1660165458059-57cfb6cc87e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwdGVjaG5vbG9neSUyMG1vZGVybnxlbnwxfHx8fDE3NzIzNDUxNDh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+      icon: Bot,
+      title: "AI Integration",
+      description:
+        "Cutting-edge AI strategy and implementation to drive innovation and competitive advantage.",
+      image:
+        "https://images.unsplash.com/photo-1660165458059-57cfb6cc87e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwdGVjaG5vbG9neSUyMG1vZGVybnxlbnwxfHx8fDE3NzIzNDUxNDh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
     },
     {
       icon: Lightbulb,
-      title: 'Strategic Consulting',
-      description: 'Business strategy and digital transformation roadmaps tailored to your unique challenges.',
-      image: 'https://images.unsplash.com/photo-1692133226337-55e513450a32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGNvbnN1bHRhbnQlMjBvZmZpY2V8ZW58MXx8fHwxNzcyMjkyMzg2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+      title: "Strategic Consulting",
+      description:
+        "Business strategy and digital transformation roadmaps tailored to your unique challenges.",
+      image:
+        "https://images.unsplash.com/photo-1692133226337-55e513450a32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGNvbnN1bHRhbnQlMjBvZmZpY2V8ZW58MXx8fHwxNzcyMjkyMzg2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
     },
     {
       icon: Rocket,
-      title: 'Team Enablement',
-      description: 'Training and mentorship programs to build internal capabilities and foster continuous improvement.',
-      image: 'https://images.unsplash.com/photo-1758876202468-5ffe0ee61f07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZ2lsZSUyMHRlYW0lMjBjb2xsYWJvcmF0aW9uJTIwd29ya3NwYWNlfGVufDF8fHx8MTc3MjM0NTE0N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+      title: "Team Enablement",
+      description:
+        "Training and mentorship programs to build internal capabilities and foster continuous improvement.",
+      image:
+        "https://images.unsplash.com/photo-1758876202468-5ffe0ee61f07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhZ2lsZSUyMHRlYW0lMjBjb2xsYWJvcmF0aW9uJTIwd29ya3NwYWNlfGVufDF8fHx8MTc3MjM0NTE0N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
     },
     {
       icon: Zap,
-      title: 'Process Optimization',
-      description: 'Streamline workflows and eliminate bottlenecks for maximum efficiency and delivery speed.',
-      image: 'https://images.unsplash.com/photo-1660165458059-57cfb6cc87e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwdGVjaG5vbG9neSUyMG1vZGVybnxlbnwxfHx8fDE3NzIzNDUxNDh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+      title: "Process Optimization",
+      description:
+        "Streamline workflows and eliminate bottlenecks for maximum efficiency and delivery speed.",
+      image:
+        "https://images.unsplash.com/photo-1660165458059-57cfb6cc87e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwdGVjaG5vbG9neSUyMG1vZGVybnxlbnwxfHx8fDE3NzIzNDUxNDh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
     },
   ];
 
@@ -56,10 +77,13 @@ export function Services() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Services & Expertise</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            Services & Expertise
+          </h2>
           <div className="w-24 h-1 bg-blue-600 mx-auto mb-6"></div>
           <p className="text-xl text-zinc-300 max-w-3xl mx-auto">
-            Comprehensive solutions to transform your organization and achieve measurable results
+            Comprehensive solutions to transform your organization and achieve
+            measurable results
           </p>
         </motion.div>
 
@@ -85,8 +109,12 @@ export function Services() {
                 <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-600/20 rounded-lg mb-6 group-hover:bg-blue-600/30 transition-colors">
                   <service.icon className="w-8 h-8 text-blue-400" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-4">{service.title}</h3>
-                <p className="text-zinc-300 leading-relaxed">{service.description}</p>
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  {service.title}
+                </h3>
+                <p className="text-zinc-300 leading-relaxed">
+                  {service.description}
+                </p>
               </div>
 
               {/* Hover Effect Border */}

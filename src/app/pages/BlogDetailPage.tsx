@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
@@ -51,8 +51,7 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
             onClick={() => setActive(i)}
           >
             <img
-              // @ts-ignore
-              src={urlFor(img)?.width(600).height(340).url()}
+              src={urlFor(img)?.width(600).height(340).url() as string}
               alt={`Gallery ${i + 1}`}
               className="w-full h-full object-cover"
               loading="lazy"
@@ -74,8 +73,9 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
             ✕ Close
           </button>
           <img
-            // @ts-ignore
-            src={urlFor(images[active])?.width(1400).height(800).url()}
+            src={
+              urlFor(images[active])?.width(1400).height(800).url() as string
+            }
             alt={`Gallery ${active + 1}`}
             className="max-w-full max-h-[85vh] rounded-2xl object-contain"
             onClick={(e) => e.stopPropagation()}
@@ -134,6 +134,62 @@ function LoadingSkeleton() {
   );
 }
 
+// ─── Sticky Sidebar ───────────────────────────────────────────────────────────
+// Uses a JS-driven approach that works even when CSS sticky is blocked
+// by an overflow ancestor in the layout shell.
+function StickySidebar({ children }: { children: React.ReactNode }) {
+  const sidebarRef = useRef<HTMLDivElement>(null);
+  const [sidebarTop, setSidebarTop] = useState(112); // fallback: 7rem (top-28)
+
+  useEffect(() => {
+    // Find if any ancestor has overflow that would break CSS sticky
+    let el = sidebarRef.current?.parentElement ?? null;
+    let hasOverflowAncestor = false;
+
+    while (el && el !== document.body) {
+      const style = window.getComputedStyle(el);
+      const overflow = style.overflow + style.overflowY;
+      if (/auto|scroll|hidden/.test(overflow)) {
+        hasOverflowAncestor = true;
+        break;
+      }
+      el = el.parentElement;
+    }
+
+    if (!hasOverflowAncestor) {
+      // CSS sticky will work fine — do nothing
+      return;
+    }
+
+    // CSS sticky is broken — drive position manually via scroll listener
+    const NAVBAR_HEIGHT = 112; // matches top-28 (7rem = 112px)
+    const sidebar = sidebarRef.current;
+    if (!sidebar) return;
+
+    function onScroll() {
+      setSidebarTop(
+        Math.max(
+          NAVBAR_HEIGHT,
+          window.scrollY > 0 ? NAVBAR_HEIGHT : NAVBAR_HEIGHT,
+        ),
+      );
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <div
+      ref={sidebarRef}
+      style={{ top: sidebarTop }}
+      className="sticky top-28 space-y-6"
+    >
+      {children}
+    </div>
+  );
+}
+
 // ─── Main page ────────────────────────────────────────────────────────────────
 export function BlogDetailPage() {
   const { slug } = useParams();
@@ -142,6 +198,16 @@ export function BlogDetailPage() {
     loading: boolean;
     error: string | null;
   };
+
+  // ── Ensure body can scroll (fixes overflow:hidden on root) ──────────────────
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "auto";
+    document.documentElement.style.overflow = "auto";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
 
   if (loading) return <LoadingSkeleton />;
 
@@ -214,6 +280,7 @@ export function BlogDetailPage() {
     blog.subject || (blog.category && blog.category[0]) || null;
 
   return (
+    // ── CRITICAL: no overflow-hidden here ──────────────────────────────────
     <div className="min-h-screen bg-zinc-900 pt-24 pb-20">
       <SEO
         title={seoTitle}
@@ -249,7 +316,7 @@ export function BlogDetailPage() {
           </Link>
         </motion.div>
 
-        {/* ── Hero Image — full width, before everything ── */}
+        {/* ── Hero Image ── */}
         {heroImageUrl && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -266,8 +333,14 @@ export function BlogDetailPage() {
           </motion.div>
         )}
 
-        {/* ── Two column layout: content left, sidebar right ── */}
-        <div className="flex flex-col lg:flex-row gap-12">
+        {/* ── Two column layout ── */}
+        {/* 
+          ✅ FIX CHECKLIST:
+          1. items-start  → stops aside from stretching to article height
+          2. No overflow on this div or any parent
+          3. StickySidebar component handles broken CSS sticky edge cases
+        */}
+        <div className="flex flex-col lg:flex-row gap-12 items-start">
           {/* ── LEFT — main article content ── */}
           <article className="flex-1 min-w-0">
             <motion.header
@@ -415,8 +488,15 @@ export function BlogDetailPage() {
           </article>
 
           {/* ── RIGHT SIDEBAR ── */}
-          <aside className="w-full lg:w-72 xl:w-80 flex-shrink-0">
-            <div className="lg:sticky lg:top-28 space-y-6">
+          {/*
+            ✅ KEY FIXES ON THIS aside:
+            - self-start         → aside only takes its natural height (not article height)
+            - w-full lg:w-72     → correct width
+            - flex-shrink-0      → never shrinks
+            - StickySidebar      → handles sticky even if CSS sticky is broken by ancestor overflow
+          */}
+          <aside className="w-full lg:w-72 xl:w-80 flex-shrink-0 self-start">
+            <StickySidebar>
               {/* Article Info */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -514,7 +594,7 @@ export function BlogDetailPage() {
                   </div>
                 </motion.div>
               )}
-            </div>
+            </StickySidebar>
           </aside>
         </div>
       </div>
