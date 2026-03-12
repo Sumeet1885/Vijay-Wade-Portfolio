@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router";
-import { SEO } from "../../seo/SEO";
+import { SEO } from "../../seo/SEO.tsx";
 import { useAiProducts } from "../../hooks/useAiProducts";
 import { urlFor } from "../../lib/sanityClient";
 import { ArrowRight, Briefcase, Calendar, Sparkles } from "lucide-react";
@@ -89,7 +89,6 @@ function StatusPill({ status }: { status?: string }) {
     </span>
   );
 }
-
 
 function ProductCard({
   item,
@@ -251,7 +250,6 @@ function InfiniteSentinel({ onVisible }: { onVisible: () => void }) {
   }, [onVisible]);
   return <div ref={ref} />;
 }
-
 
 export function ProductsPage() {
   const [page, setPage] = useState(1);

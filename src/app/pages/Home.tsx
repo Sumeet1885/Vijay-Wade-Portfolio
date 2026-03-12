@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { useHandleScrollOnLoad } from "../hooks/useScrollToSection";
-import { SEO } from "../../seo/SEO";
+import { SEO } from "../../seo/SEO.tsx";
 import { personSchema, websiteSchema } from "../../seo/schema/schemas";
 
 import { Hero } from "../components/Hero";
