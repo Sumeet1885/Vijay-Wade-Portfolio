@@ -12,14 +12,13 @@ import {
   Sparkles,
   Calendar,
 } from "lucide-react";
-import { SEO } from "../../seo/SEO";
+import { SEO } from "../../seo/SEO.tsx";
 import { PortableTextContent } from "../../components/PortableTextContent";
 import { useAiProduct } from "../../hooks/useAiProduct";
 import { urlFor } from "../../lib/sanityClient";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import type { PortableTextBlock } from "../../types/blog";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 type AiProductDetail = {
   _id: string;
   title: string;
@@ -42,7 +41,6 @@ type AiProductDetail = {
   seoImage?: SanityImageSource;
 };
 
-// ─── Gallery with lightbox ────────────────────────────────────────────────────
 function Gallery({ images }: { images: SanityImageSource[] }) {
   const [active, setActive] = useState<number | null>(null);
 
@@ -56,9 +54,10 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
             onClick={() => setActive(i)}
           >
             <img
-              // @ts-ignore
-              src={urlFor(img)?.width(600).height(340).url()}
+              src={urlFor(img)?.url()}
               alt={`Gallery ${i + 1}`}
+              width={600}
+              height={340}
               className="w-full h-full object-cover"
               loading="lazy"
             />
@@ -66,7 +65,6 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
         ))}
       </div>
 
-      {/* Lightbox */}
       {active !== null && (
         <div
           className="fixed inset-0 bg-zinc-950/95 backdrop-blur-sm z-50 flex items-center justify-center p-4"
@@ -79,9 +77,10 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
             ✕ Close
           </button>
           <img
-            // @ts-ignore
-            src={urlFor(images[active])?.width(1400).height(800).url()}
+            src={urlFor(images[active])?.url()}
             alt={`Gallery ${active + 1}`}
+            width={1400}
+            height={800}
             className="max-w-full max-h-[85vh] rounded-2xl object-contain"
             onClick={(e) => e.stopPropagation()}
           />
@@ -105,14 +104,11 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
   );
 }
 
-// ─── Loading skeleton ─────────────────────────────────────────────────────────
 function LoadingSkeleton() {
   return (
     <div className="min-h-screen bg-zinc-900 pt-24 pb-20 animate-pulse">
       <div className="container mx-auto px-4 lg:px-8 max-w-6xl">
-        {/* back */}
         <div className="h-4 w-36 bg-zinc-800 rounded-full mb-8" />
-        {/* header */}
         <div className="mb-12 space-y-4">
           <div className="flex gap-3">
             <div className="h-8 w-28 bg-zinc-800 rounded-full" />
@@ -129,15 +125,12 @@ function LoadingSkeleton() {
             <div className="h-4 w-5/6 bg-zinc-800 rounded-full" />
           </div>
         </div>
-        {/* image */}
         <div className="w-full aspect-video bg-zinc-800 rounded-2xl mb-12" />
-        {/* outcomes */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="bg-zinc-800 rounded-xl h-32" />
           ))}
         </div>
-        {/* challenges / solutions */}
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           <div className="bg-zinc-800 rounded-xl h-56" />
           <div className="bg-zinc-800 rounded-xl h-56" />
@@ -147,7 +140,6 @@ function LoadingSkeleton() {
   );
 }
 
-// ─── Main page ────────────────────────────────────────────────────────────────
 export function ProductDetailPage() {
   const { slug } = useParams();
   const { aiProduct, loading, error } = useAiProduct(slug) as {
@@ -156,10 +148,8 @@ export function ProductDetailPage() {
     error: string | null;
   };
 
-  // ── Loading ──
   if (loading) return <LoadingSkeleton />;
 
-  // ── Error ──
   if (error)
     return (
       <div className="min-h-screen bg-zinc-900 flex items-center justify-center px-4">
@@ -178,7 +168,6 @@ export function ProductDetailPage() {
       </div>
     );
 
-  // ── Not found ──
   if (!aiProduct)
     return (
       <div className="min-h-screen bg-zinc-900 flex items-center justify-center px-4">
@@ -195,7 +184,6 @@ export function ProductDetailPage() {
       </div>
     );
 
-  // ── SEO ──
   const seoTitle = aiProduct.seoTitle || aiProduct.title;
   const seoDescription =
     aiProduct.seoDescription || aiProduct.shortSummary || "";
@@ -237,7 +225,6 @@ export function ProductDetailPage() {
       />
 
       <div className="container mx-auto px-4 lg:px-8">
-        {/* ── Back Button ── */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -254,14 +241,12 @@ export function ProductDetailPage() {
         </motion.div>
 
         <div className="max-w-6xl mx-auto">
-          {/* ── Header ── */}
           <motion.header
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="mb-12"
           >
-            {/* Badges */}
             <div className="flex flex-wrap gap-3 mb-4">
               <div className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-sm font-bold rounded-full">
                 <Sparkles className="w-4 h-4" />
@@ -279,12 +264,10 @@ export function ProductDetailPage() {
               )}
             </div>
 
-            {/* Title */}
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
               {aiProduct.title}
             </h1>
 
-            {/* Product name subtitle */}
             {aiProduct.productName &&
               aiProduct.productName !== aiProduct.title && (
                 <p className="text-xl text-zinc-400 mb-3">
@@ -292,14 +275,12 @@ export function ProductDetailPage() {
                 </p>
               )}
 
-            {/* Purpose / tagline */}
             {aiProduct.productPurpose && (
               <p className="text-2xl text-cyan-400 mb-6 font-semibold">
                 {aiProduct.productPurpose}
               </p>
             )}
 
-            {/* Meta row */}
             <div className="flex flex-wrap items-center gap-6 text-zinc-400 mb-6">
               {date && (
                 <div className="flex items-center gap-2">
@@ -309,7 +290,6 @@ export function ProductDetailPage() {
               )}
             </div>
 
-            {/* Short summary */}
             {aiProduct.shortSummary && (
               <p className="text-xl text-zinc-300 leading-relaxed">
                 {aiProduct.shortSummary}
@@ -317,7 +297,6 @@ export function ProductDetailPage() {
             )}
           </motion.header>
 
-          {/* ── Hero Image ── */}
           {heroImageUrl && (
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -334,7 +313,6 @@ export function ProductDetailPage() {
             </motion.div>
           )}
 
-          {/* ── Body / Overview ── */}
           {aiProduct.body && aiProduct.body.length > 0 && (
             <motion.section
               initial={{ opacity: 0, y: 30 }}
@@ -352,11 +330,9 @@ export function ProductDetailPage() {
             </motion.section>
           )}
 
-          {/* ── Challenges & Solutions ── */}
           {((aiProduct.challenges && aiProduct.challenges.length > 0) ||
             (aiProduct.solutions && aiProduct.solutions.length > 0)) && (
             <div className="grid md:grid-cols-2 gap-8 mb-12">
-              {/* Challenges */}
               {aiProduct.challenges && aiProduct.challenges.length > 0 && (
                 <motion.section
                   initial={{ opacity: 0, x: -30 }}
@@ -384,7 +360,6 @@ export function ProductDetailPage() {
                 </motion.section>
               )}
 
-              {/* Solutions */}
               {aiProduct.solutions && aiProduct.solutions.length > 0 && (
                 <motion.section
                   initial={{ opacity: 0, x: 30 }}
@@ -412,7 +387,6 @@ export function ProductDetailPage() {
             </div>
           )}
 
-          {/* ── Technologies ── */}
           {aiProduct.technologiesUsed &&
             aiProduct.technologiesUsed.length > 0 && (
               <motion.section
@@ -437,7 +411,6 @@ export function ProductDetailPage() {
               </motion.section>
             )}
 
-          {/* ── Gallery ── */}
           {aiProduct.galleryImages && aiProduct.galleryImages.length > 0 && (
             <motion.section
               initial={{ opacity: 0, y: 30 }}
@@ -453,7 +426,6 @@ export function ProductDetailPage() {
             </motion.section>
           )}
 
-          {/* ── CTA ── */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

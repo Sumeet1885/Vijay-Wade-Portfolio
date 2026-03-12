@@ -11,7 +11,7 @@ import {
   BookOpen,
   Layers,
 } from "lucide-react";
-import { SEO } from "../../seo/SEO";
+import { SEO } from "../../seo/SEO.tsx";
 import { PortableTextContent } from "../../components/PortableTextContent";
 import { useBlog } from "../../hooks/useBlog";
 import { urlFor } from "../../lib/sanityClient";
@@ -416,7 +416,10 @@ export function BlogDetailPage() {
 
           {/* ── RIGHT SIDEBAR ── */}
           <aside className="w-full lg:w-72 xl:w-80 flex-shrink-0">
-            <div className="lg:sticky lg:top-28 space-y-6">
+            <div
+              className=" lg:h-[calc(100vh-8rem)] lg:overflow-y-auto lg:top-28 space-y-6 pb-6"
+              style={{ scrollbarWidth: "none" }}
+            >
               {/* Article Info */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}

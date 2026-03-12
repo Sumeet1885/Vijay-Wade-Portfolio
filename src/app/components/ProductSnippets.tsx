@@ -4,7 +4,6 @@ import { usePopularAiProducts } from "../../hooks/useAiProducts";
 import { urlFor } from "../../lib/sanityClient";
 import { ArrowRight, Briefcase, Calendar, Sparkles } from "lucide-react";
 
-// ─── Intersection observer ────────────────────────────────────────────────────
 function useInView(threshold = 0.2) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -26,7 +25,6 @@ function useInView(threshold = 0.2) {
   return { ref, visible };
 }
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 type AiProduct = {
   _id: string;
   title: string;
@@ -40,7 +38,6 @@ type AiProduct = {
   heroImage?: object;
 };
 
-// ─── Product Card ─────────────────────────────────────────────────────────────
 function ProductCard({ item, index }: { item: AiProduct; index: number }) {
   const { ref, visible } = useInView();
 
@@ -62,13 +59,13 @@ function ProductCard({ item, index }: { item: AiProduct; index: number }) {
       }}
     >
       <Link to={`/ai-products/${item.slug}`} className="block">
-        {/* Image */}
         <div className="relative h-48 overflow-hidden">
           {item.heroImage ? (
             <img
-              // @ts-ignore
-              src={urlFor(item.heroImage)?.width(800).height(500).url()}
+              src={urlFor(item.heroImage)?.url()}
               alt={item.title}
+              width={800}
+              height={500}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               loading="lazy"
             />
@@ -77,7 +74,6 @@ function ProductCard({ item, index }: { item: AiProduct; index: number }) {
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/70 to-transparent" />
 
-          {/* AI Badge */}
           <div className="absolute top-4 left-4">
             <div className="flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-xs font-bold rounded-full">
               <Sparkles className="w-3 h-3" />
@@ -85,7 +81,6 @@ function ProductCard({ item, index }: { item: AiProduct; index: number }) {
             </div>
           </div>
 
-          {/* Industry / Product Type Badge */}
           {item.productType && (
             <div className="absolute top-4 right-4">
               <span className="px-3 py-1 bg-zinc-900/80 backdrop-blur text-zinc-200 text-xs font-semibold rounded-full">
@@ -95,7 +90,6 @@ function ProductCard({ item, index }: { item: AiProduct; index: number }) {
           )}
         </div>
 
-        {/* Content */}
         <div className="p-6">
           <div className="flex items-center gap-4 text-sm text-zinc-400 mb-3">
             {item.productName && (
@@ -128,7 +122,6 @@ function ProductCard({ item, index }: { item: AiProduct; index: number }) {
             </p>
           )}
 
-          {/* Technologies as quick stats */}
           {item.technologiesUsed && item.technologiesUsed.length > 0 && (
             <div className="grid grid-cols-2 gap-2 mb-4 p-3 bg-zinc-900/50 rounded-lg">
               {item.technologiesUsed.slice(0, 2).map((tech, idx) => (
@@ -149,7 +142,6 @@ function ProductCard({ item, index }: { item: AiProduct; index: number }) {
   );
 }
 
-// ─── Skeleton ─────────────────────────────────────────────────────────────────
 function SkeletonCard() {
   return (
     <div className="bg-zinc-950 rounded-xl overflow-hidden border border-zinc-800 animate-pulse">
@@ -172,7 +164,6 @@ function SkeletonCard() {
   );
 }
 
-// ─── Main export ──────────────────────────────────────────────────────────────
 export function ProductSnippets() {
   const { aiProducts, loading, error } = usePopularAiProducts();
   const { ref, visible } = useInView(0.2);
@@ -180,7 +171,6 @@ export function ProductSnippets() {
   return (
     <section id="ai-products" className="py-20 bg-zinc-900">
       <div className="container mx-auto px-4 lg:px-8">
-        {/* Header */}
         <div
           ref={ref}
           className="text-center mb-16"
@@ -206,7 +196,6 @@ export function ProductSnippets() {
           </p>
         </div>
 
-        {/* Loading */}
         {loading && (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {[1, 2, 3].map((i) => (
@@ -215,14 +204,11 @@ export function ProductSnippets() {
           </div>
         )}
 
-        {/* Error */}
         {error && (
           <p className="text-rose-400 text-sm border border-rose-900/40 bg-rose-950/20 rounded-lg px-4 py-3">
             {error}
           </p>
         )}
-
-        {/* Grid */}
         {!loading && (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {aiProducts.map((item, index) => (
@@ -231,7 +217,6 @@ export function ProductSnippets() {
           </div>
         )}
 
-        {/* View All */}
         {!loading && aiProducts.length > 0 && (
           <div
             className="text-center"

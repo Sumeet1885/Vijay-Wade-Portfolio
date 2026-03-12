@@ -1,15 +1,39 @@
-import { Hero } from "../components/Hero";
-import { About } from "../components/About";
-import { Services } from "../components/Services";
-import { CaseStudies } from "../components/CaseStudies";
-import { ProductSnippets } from "../components/ProductSnippets";
-import { BlogSnippets } from "../components/BlogSnippets";
-import { RecommendationsSection } from "../components/RecommendationsSection";
+import { lazy, Suspense } from "react";
 import { useHandleScrollOnLoad } from "../hooks/useScrollToSection";
-import { ExploreSection } from "../components/ExploreSection";
-import { SEO } from "../../seo/SEO";
-import { personSchema } from "../../seo/schema/schemas";
-import { websiteSchema } from "../../seo/schema/schemas";
+import { SEO } from "../../seo/SEO.tsx";
+import { personSchema, websiteSchema } from "../../seo/schema/schemas";
+
+import { Hero } from "../components/Hero";
+
+const About = lazy(() =>
+  import("../components/About").then((m) => ({ default: m.About })),
+);
+const Services = lazy(() =>
+  import("../components/Services").then((m) => ({ default: m.Services })),
+);
+const CaseStudies = lazy(() =>
+  import("../components/CaseStudies").then((m) => ({ default: m.CaseStudies })),
+);
+const ProductSnippets = lazy(() =>
+  import("../components/ProductSnippets").then((m) => ({
+    default: m.ProductSnippets,
+  })),
+);
+const BlogSnippets = lazy(() =>
+  import("../components/BlogSnippets").then((m) => ({
+    default: m.BlogSnippets,
+  })),
+);
+const ExploreSection = lazy(() =>
+  import("../components/ExploreSection").then((m) => ({
+    default: m.ExploreSection,
+  })),
+);
+const RecommendationsSection = lazy(() =>
+  import("../components/RecommendationsSection").then((m) => ({
+    default: m.RecommendationsSection,
+  })),
+);
 
 const MetaData = {
   title: "Vijay Wade | Agile Coach & Founder — India",
@@ -24,18 +48,21 @@ const MetaData = {
 
 export function Home() {
   useHandleScrollOnLoad();
+
   return (
     <>
       <SEO {...MetaData} schema={[personSchema, websiteSchema]} />
-      <Hero />
-      <About />
-      <Services />
-      <CaseStudies />
-      <ProductSnippets />
-      <BlogSnippets />
-      <ExploreSection />
 
-      <RecommendationsSection />
+      <Suspense fallback={<div style={{ height: "400px" }} />}>
+        <Hero />
+        <About />
+        <Services />
+        <CaseStudies />
+        <ProductSnippets />
+        <BlogSnippets />
+        <ExploreSection />
+        <RecommendationsSection />
+      </Suspense>
     </>
   );
 }
