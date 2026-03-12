@@ -1,7 +1,7 @@
 // ─── AnimatedImage (unchanged) ───────────────────────────────────────────────
 
 import { useRef, useState, useEffect } from "react";
-import { ImageWithFallback } from "../figma/ImageWithFallback";
+import { ImageWithFallback } from "../ImageWithFallback";
 
 interface AnimatedImageProps {
   src: any;
@@ -218,7 +218,7 @@ export default function AnimatedImage({
         />
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes gradient {
           0%,
           100% {

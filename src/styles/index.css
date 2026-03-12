@@ -2,7 +2,10 @@
 @import './tailwind.css';
 @import './theme.css';
 
-html,
-body {
+html {
     overflow-x: hidden;
+}
+
+body {
+    overflow-x: clip;
 }

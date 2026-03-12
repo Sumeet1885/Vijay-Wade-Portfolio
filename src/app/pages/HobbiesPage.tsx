@@ -1,4 +1,3 @@
-"use client";
 
 import { motion, useInView, AnimatePresence } from "motion/react";
 import { useRef, useState } from "react";
@@ -16,15 +15,11 @@ import {
   TrendingUp,
   Wind,
   Sparkles,
-  MapPin,
   BarChart2,
 } from "lucide-react";
 import React from "react";
 import { Link } from "react-router";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// DATA
-// ─────────────────────────────────────────────────────────────────────────────
 
 const LIFE_STATS = [
   { value: "14+", label: "Mountains Trekked", icon: Mountain },
@@ -102,7 +97,7 @@ type HobbyType = {
   description: string;
   detail: string;
   stats: { label: string; value: string }[];
-  images: string[]; // ← multiple images
+  images: string[]; 
   featured?: boolean;
   size?: "wide" | "tall";
 };
@@ -264,7 +259,6 @@ const READING_LIST = [
   { title: "The Lean Startup", author: "Eric Ries" },
 ];
 
-// Spine colours for reading list
 const SPINE_COLOURS = [
   { bg: "bg-blue-950", border: "border-blue-800/60", num: "text-blue-400" },
   { bg: "bg-zinc-800", border: "border-zinc-600/60", num: "text-zinc-300" },
@@ -277,9 +271,7 @@ const SPINE_COLOURS = [
   { bg: "bg-zinc-900", border: "border-zinc-700/60", num: "text-blue-300" },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// HELPERS
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -306,9 +298,7 @@ function SectionHeading({
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// IMAGE CAROUSEL — same as TalkShows, no side arrows, always-visible dots
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 function ImageCarousel({ images, title }: { images: string[]; title: string }) {
   const [current, setCurrent] = useState(0);
@@ -328,10 +318,8 @@ function ImageCarousel({ images, title }: { images: string[]; title: string }) {
         />
       </AnimatePresence>
 
-      {/* Gradient */}
       <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent" />
 
-      {/* Always-visible dot strip */}
       {images.length > 1 && (
         <div
           className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10
@@ -360,9 +348,6 @@ function ImageCarousel({ images, title }: { images: string[]; title: string }) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// HERO
-// ─────────────────────────────────────────────────────────────────────────────
 
 function Hero() {
   return (
@@ -447,9 +432,7 @@ function Hero() {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// FEATURED HOBBY — uses ImageCarousel, animated key swap on hobby change
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 function FeaturedHobby({
   hobby,
@@ -494,7 +477,6 @@ function FeaturedHobby({
           </p>
         </motion.div>
 
-        {/* Animated key swap — fades the whole block when hobby changes */}
         <AnimatePresence mode="wait">
           <motion.div
             key={hobby.id}
@@ -504,10 +486,8 @@ function FeaturedHobby({
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="grid lg:grid-cols-5 gap-0 rounded-2xl overflow-hidden border border-zinc-800"
           >
-            {/* Image carousel — 3 cols */}
             <div className="lg:col-span-3 relative h-72 lg:h-auto min-h-[320px]">
               <ImageCarousel images={hobby.images} title={hobby.title} />
-              {/* Tag badge */}
               <div className="absolute top-4 left-4 z-20">
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-600/20 text-blue-400 border border-blue-600/30">
                   {hobby.tag}
@@ -515,7 +495,6 @@ function FeaturedHobby({
               </div>
             </div>
 
-            {/* Content — 2 cols */}
             <div className="lg:col-span-2 bg-zinc-900 p-8 flex flex-col justify-between">
               <div className="space-y-5">
                 <p className="text-zinc-300 leading-relaxed text-sm">
@@ -526,7 +505,6 @@ function FeaturedHobby({
                 </p>
               </div>
 
-              {/* Mini stats */}
               <div className="grid grid-cols-3 gap-px mt-8 border border-zinc-800 rounded-xl overflow-hidden">
                 {hobby.stats.map((s) => (
                   <div
@@ -550,9 +528,6 @@ function FeaturedHobby({
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// HOBBY CARD — with ImageCarousel + click-to-feature overlay
-// ─────────────────────────────────────────────────────────────────────────────
 
 function HobbyCard({
   hobby,
@@ -575,11 +550,9 @@ function HobbyCard({
                  hover:border-blue-600/50 transition-all duration-300 cursor-pointer
                  hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30"
     >
-      {/* ── Image carousel — top ── */}
       <div className="relative h-52 flex-shrink-0">
         <ImageCarousel images={hobby.images} title={hobby.title} />
 
-        {/* Tag badge — top left */}
         <div className="absolute top-3 left-3 z-20">
           <span
             className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold
@@ -589,7 +562,6 @@ function HobbyCard({
           </span>
         </div>
 
-        {/* "Spotlight this" hover overlay */}
         <div
           className="absolute inset-0 z-10 flex items-center justify-center
                         bg-zinc-950/0 group-hover:bg-zinc-950/40 transition-colors duration-300"
@@ -610,9 +582,7 @@ function HobbyCard({
         </div>
       </div>
 
-      {/* ── Content body — below image ── */}
       <div className="flex flex-col flex-1 p-6 gap-4">
-        {/* Subtitle + stat row */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
           <span className="flex items-center gap-1">
             <hobby.icon className="w-3 h-3 text-blue-400" />
@@ -624,7 +594,6 @@ function HobbyCard({
           </span>
         </div>
 
-        {/* Title */}
         <h3
           className="text-base font-bold text-white leading-snug
                        group-hover:text-blue-200 transition-colors duration-300"
@@ -632,14 +601,12 @@ function HobbyCard({
           {hobby.title}
         </h3>
 
-        {/* Description */}
         <p className="text-zinc-400 text-sm leading-relaxed line-clamp-3 flex-1">
           {hobby.description}
         </p>
 
         <div className="w-full h-px bg-zinc-800" />
 
-        {/* Stats pills */}
         <div className="flex flex-wrap gap-1.5">
           {hobby.stats.map((s) => (
             <span
@@ -656,9 +623,7 @@ function HobbyCard({
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// HOBBY GRID — excludes the featured hobby
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 function HobbyGrid({
   selectedId,
@@ -720,9 +685,7 @@ function HobbyGrid({
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// INTERESTS
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 function Interests() {
   const ref = useRef(null);
@@ -768,9 +731,7 @@ function Interests() {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// READING LIST — book-spine shelf
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 function ReadingList() {
   const ref = useRef(null);
@@ -779,16 +740,13 @@ function ReadingList() {
   return (
     <section ref={ref} className="py-20 bg-zinc-950">
       <div className="container mx-auto px-4 lg:px-8">
-        {/* ── Two-column layout: left = text, right = shelf ── */}
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* ── LEFT — label, heading, description, quote ── */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7 }}
             className="flex flex-col gap-8"
           >
-            {/* Label + heading + body */}
             <div>
               <SectionLabel>Currently Reading</SectionLabel>
               <SectionHeading className="mb-4">
@@ -803,10 +761,8 @@ function ReadingList() {
               </p>
             </div>
 
-            {/* Divider */}
             <div className="w-12 h-px bg-zinc-800" />
 
-            {/* Quote */}
             <div className="pl-5 border-l-2 border-blue-600">
               <p className="text-zinc-300 italic text-sm leading-relaxed">
                 "The impediment to action advances action. What stands in the
@@ -815,13 +771,11 @@ function ReadingList() {
               <p className="text-zinc-500 text-xs mt-2">— Marcus Aurelius</p>
             </div>
 
-            {/* Footnote */}
             <p className="text-xs text-zinc-600">
               200+ books read · shelf shows current favourites
             </p>
           </motion.div>
 
-          {/* ── RIGHT — stacked book cards ── */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -841,19 +795,16 @@ function ReadingList() {
                            hover:brightness-110
                            transition-all duration-300 cursor-default overflow-hidden`}
                 >
-                  {/* Left accent bar */}
                   <div
                     className={`absolute left-0 top-0 bottom-0 w-1 ${pal.accent} opacity-60 group-hover:opacity-100 transition-opacity duration-300`}
                   />
 
-                  {/* Book number */}
                   <span
                     className={`text-sm font-black w-6 shrink-0 tabular-nums ${pal.num}`}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
 
-                  {/* Title + author */}
                   <div className="flex-1 min-w-0">
                     <h4
                       className="text-base font-bold text-white leading-snug
@@ -875,9 +826,6 @@ function ReadingList() {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// PHILOSOPHY
-// ─────────────────────────────────────────────────────────────────────────────
 
 function Philosophy() {
   const ref = useRef(null);
@@ -910,9 +858,7 @@ function Philosophy() {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// PAGE
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 export function HobbiesPage() {
   const defaultHobby = HOBBY_CARDS.find((h) => h.featured) ?? HOBBY_CARDS[0];

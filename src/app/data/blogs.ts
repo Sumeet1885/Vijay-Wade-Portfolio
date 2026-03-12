@@ -340,7 +340,6 @@ The best Product Owners I know are insatiably curious, relentlessly focused on v
   },
 ];
 
-// Get featured blogs for home page (first 3 non-external)
 export const getFeaturedBlogs = (): Blog[] => {
   return blogs.filter(blog => !blog.isExternal).slice(0, 3);
 };

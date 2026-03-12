@@ -95,6 +95,8 @@ npm run dev
    - `/blog` for list view
    - `/blog/<your-slug>` for detail view
    - `/case-studies` and `/case-studies/<your-slug>` for case studies
+   - `/ai-products` and `/ai-products/<your-slug>` for AI products
+
 
 ## 9) (Optional) Create first case study document
 

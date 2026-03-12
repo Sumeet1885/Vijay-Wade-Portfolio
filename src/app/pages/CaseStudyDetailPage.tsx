@@ -18,14 +18,13 @@ import {
   Briefcase,
   Clock,
 } from "lucide-react";
-import { SEO } from "../../seo/SEO";
+import { SEO } from "../../seo/SEO.tsx";
 import { PortableTextContent } from "../../components/PortableTextContent";
 import { useCaseStudy } from "../../hooks/useCaseStudy";
 import { urlFor } from "../../lib/sanityClient";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import type { PortableTextBlock } from "../../types/blog";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 type Stats = Record<string, string | number>;
 
 type CaseStudyDetail = {
@@ -58,7 +57,6 @@ const STAT_KEYS = [
   { key: "workTime", label: "Work Hour", icon: Clock },
 ];
 
-// ─── Gallery with lightbox ────────────────────────────────────────────────────
 function Gallery({ images }: { images: SanityImageSource[] }) {
   const [active, setActive] = useState<number | null>(null);
 
@@ -72,9 +70,10 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
             onClick={() => setActive(i)}
           >
             <img
-              // @ts-ignore
-              src={urlFor(img)?.width(700).height(400).url()}
+              src={urlFor(img)?.url()}
               alt={`Gallery ${i + 1}`}
+              width={700}
+              height={400}
               className="w-full h-full object-cover"
               loading="lazy"
             />
@@ -82,7 +81,6 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
         ))}
       </div>
 
-      {/* Lightbox */}
       {active !== null && (
         <div
           className="fixed inset-0 bg-zinc-950/95 backdrop-blur-sm z-50 flex items-center justify-center p-4"
@@ -95,9 +93,10 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
             ✕ Close
           </button>
           <img
-            // @ts-ignore
-            src={urlFor(images[active])?.width(1400).height(800).url()}
+            src={urlFor(images[active])?.url()}
             alt={`Gallery ${active + 1}`}
+            width={1400}
+            height={800}
             className="max-w-full max-h-[85vh] rounded-2xl object-contain"
             onClick={(e) => e.stopPropagation()}
           />
@@ -121,7 +120,6 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
   );
 }
 
-// ─── Loading skeleton ─────────────────────────────────────────────────────────
 function LoadingSkeleton() {
   return (
     <div className="min-h-screen bg-zinc-900 pt-24 pb-20 animate-pulse">
@@ -159,7 +157,6 @@ function LoadingSkeleton() {
   );
 }
 
-// ─── Main page ────────────────────────────────────────────────────────────────
 export function CaseStudyDetailPage() {
   const { slug } = useParams();
   const { caseStudy, loading, error } = useCaseStudy(slug) as {
@@ -168,10 +165,8 @@ export function CaseStudyDetailPage() {
     error: string | null;
   };
 
-  // ── Loading ──
   if (loading) return <LoadingSkeleton />;
 
-  // ── Error ──
   if (error)
     return (
       <div className="min-h-screen bg-zinc-900 flex items-center justify-center px-4">
@@ -190,7 +185,6 @@ export function CaseStudyDetailPage() {
       </div>
     );
 
-  // ── Not found ──
   if (!caseStudy)
     return (
       <div className="min-h-screen bg-zinc-900 flex items-center justify-center px-4">
@@ -207,7 +201,6 @@ export function CaseStudyDetailPage() {
       </div>
     );
 
-  // ── SEO ──
   const seoTitle = caseStudy.seoTitle || caseStudy.title;
   const seoDescription =
     caseStudy.seoDescription || caseStudy.shortSummary || "";
@@ -249,7 +242,6 @@ export function CaseStudyDetailPage() {
       />
 
       <div className="container mx-auto px-4 lg:px-8">
-        {/* ── Back Button ── */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -266,14 +258,12 @@ export function CaseStudyDetailPage() {
         </motion.div>
 
         <div className="max-w-6xl mx-auto">
-          {/* ── Header ── */}
           <motion.header
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="mb-12"
           >
-            {/* Badges */}
             <div className="flex flex-wrap gap-3 mb-4">
               <div className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-sm font-bold rounded-full">
                 <Sparkles className="w-4 h-4" />
@@ -291,19 +281,16 @@ export function CaseStudyDetailPage() {
               )}
             </div>
 
-            {/* Title */}
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
               {caseStudy.title}
             </h1>
 
-            {/* Short summary as tagline */}
             {caseStudy.shortSummary && (
               <p className="text-2xl text-cyan-400 mb-6 font-semibold leading-snug">
                 {caseStudy.shortSummary}
               </p>
             )}
 
-            {/* Meta row — client, date, projectType, industry */}
             <div className="flex flex-wrap items-center gap-6 text-zinc-400 mb-6">
               {caseStudy.clientName && (
                 <div className="flex items-center gap-2">
@@ -325,7 +312,6 @@ export function CaseStudyDetailPage() {
                   <span>{caseStudy.projectType}</span>
                 </div>
               )}
-              {/* ── Industry ── */}
               {caseStudy.industry && (
                 <div className="flex items-center gap-2">
                   <Building2 className="w-5 h-5 text-blue-400" />
@@ -337,7 +323,6 @@ export function CaseStudyDetailPage() {
             </div>
           </motion.header>
 
-          {/* ── Hero Image ── */}
           {heroImageUrl && (
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -354,7 +339,6 @@ export function CaseStudyDetailPage() {
             </motion.div>
           )}
 
-          {/* ── Body / Full write-up ── */}
           {caseStudy.body && caseStudy.body.length > 0 && (
             <motion.section
               initial={{ opacity: 0, y: 30 }}
@@ -372,7 +356,6 @@ export function CaseStudyDetailPage() {
             </motion.section>
           )}
 
-          {/* ── Project Stats ── */}
           {caseStudy.stats && STAT_KEYS.length > 0 && (
             <motion.section
               initial={{ opacity: 0, y: 30 }}
@@ -392,25 +375,20 @@ export function CaseStudyDetailPage() {
                     key={key}
                     className="relative bg-zinc-900 border border-zinc-800 rounded-2xl p-5 text-center overflow-hidden hover:border-zinc-700 transition-colors duration-200"
                   >
-                    {/* Top accent line */}
                     <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent" />
 
-                    {/* Icon */}
                     <div className="flex justify-center mb-4">
                       <div className="w-9 h-9 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center">
                         <Icon className="w-4 h-4 text-zinc-400" />
                       </div>
                     </div>
 
-                    {/* Value */}
                     <div className="text-2xl font-bold text-white mb-1 leading-none tracking-tight">
                       {caseStudy.stats[key]}
                     </div>
 
-                    {/* Divider */}
                     <div className="w-6 h-px bg-zinc-700 mx-auto my-2" />
 
-                    {/* Label */}
                     <div className="text-zinc-500 text-xs font-medium uppercase tracking-widest">
                       {label}
                     </div>
@@ -420,7 +398,6 @@ export function CaseStudyDetailPage() {
             </motion.section>
           )}
 
-          {/* ── Challenges + Solutions ── */}
           {(caseStudy.challenges?.length || caseStudy.solutions?.length) && (
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -428,7 +405,6 @@ export function CaseStudyDetailPage() {
               transition={{ duration: 0.6, delay: 0.32 }}
               className="grid md:grid-cols-2 gap-8 mb-12"
             >
-              {/* ── Challenges ── */}
               {caseStudy.challenges && caseStudy.challenges.length > 0 && (
                 <section className="bg-zinc-950 border border-zinc-800 rounded-xl p-8">
                   <div className="flex items-center gap-2 mb-6">
@@ -454,7 +430,6 @@ export function CaseStudyDetailPage() {
                 </section>
               )}
 
-              {/* ── Solutions / Key Points ── */}
               {caseStudy.solutions && caseStudy.solutions.length > 0 && (
                 <section className="bg-zinc-950 border border-zinc-800 rounded-xl p-8">
                   <div className="flex items-center gap-2 mb-6">
@@ -482,7 +457,6 @@ export function CaseStudyDetailPage() {
             </motion.div>
           )}
 
-          {/* ── Technologies ── */}
           {caseStudy.technologiesUsed &&
             caseStudy.technologiesUsed.length > 0 && (
               <motion.section
@@ -507,7 +481,6 @@ export function CaseStudyDetailPage() {
               </motion.section>
             )}
 
-          {/* ── Gallery ── */}
           {caseStudy.galleryImages && caseStudy.galleryImages.length > 0 && (
             <motion.section
               initial={{ opacity: 0, y: 30 }}
@@ -526,7 +499,6 @@ export function CaseStudyDetailPage() {
             </motion.section>
           )}
 
-          {/* ── CTA ── */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

@@ -5,27 +5,17 @@ import { useRef, useState } from "react";
 import React from "react";
 import {
   ArrowLeft,
-  Mic,
-  Globe,
   Users,
   Calendar,
   Star,
   MapPin,
-  Tag,
   Trophy,
   Medal,
   BadgeCheck,
-  Presentation,
-  Radio,
-  LayoutGrid,
   ArrowRight,
   Sparkles,
 } from "lucide-react";
 import { Link } from "react-router";
-
-// ─────────────────────────────────────────────────────────────────────────────
-// TYPES
-// ─────────────────────────────────────────────────────────────────────────────
 
 type TalkCategory = "All" | "Keynote" | "Panel" | "Workshop" | "Podcast";
 
@@ -53,10 +43,6 @@ interface Award {
   tier: "gold" | "silver" | "recognition";
   image: string;
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// DATA
-// ─────────────────────────────────────────────────────────────────────────────
 
 const TALKS: Talk[] = [
   {
@@ -212,10 +198,6 @@ const AWARDS: Award[] = [
   },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// HELPERS
-// ─────────────────────────────────────────────────────────────────────────────
-
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest text-blue-400 uppercase mb-3">
@@ -248,10 +230,6 @@ function CategoryBadge({ label }: { label: string }) {
     </span>
   );
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// IMAGE CAROUSEL
-// ─────────────────────────────────────────────────────────────────────────────
 
 function ImageCarousel({ images, title }: { images: string[]; title: string }) {
   const [current, setCurrent] = useState(0);
@@ -296,10 +274,6 @@ function ImageCarousel({ images, title }: { images: string[]; title: string }) {
     </div>
   );
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// HERO
-// ─────────────────────────────────────────────────────────────────────────────
 
 function Hero() {
   return (
@@ -367,10 +341,6 @@ function Hero() {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// FEATURED TALK — accepts sectionRef for scroll targeting
-// ─────────────────────────────────────────────────────────────────────────────
-
 function FeaturedTalk({
   talk,
   sectionRef,
@@ -381,7 +351,6 @@ function FeaturedTalk({
   const inViewRef = useRef<HTMLElement>(null);
   const isInView = useInView(inViewRef, { once: true, amount: 0.2 });
 
-  // Merge inViewRef + sectionRef into the same <section> element
   const setRef = (el: HTMLElement | null) => {
     (inViewRef as React.MutableRefObject<HTMLElement | null>).current = el;
     if (sectionRef) {
@@ -420,7 +389,6 @@ function FeaturedTalk({
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="grid lg:grid-cols-5 rounded-2xl overflow-hidden border border-zinc-800"
           >
-            {/* Image — 3 cols */}
             <div className="lg:col-span-3 relative h-72 lg:h-auto min-h-[360px]">
               <ImageCarousel images={talk.images} title={talk.purpose} />
               <div className="absolute top-4 left-4 z-20">
@@ -428,7 +396,6 @@ function FeaturedTalk({
               </div>
             </div>
 
-            {/* Content — 2 cols */}
             <div className="lg:col-span-2 bg-zinc-900 p-8 flex flex-col justify-between gap-6">
               <div>
                 <div className="flex flex-wrap items-center gap-3 mb-4 text-xs text-zinc-500">
@@ -499,10 +466,6 @@ function FeaturedTalk({
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// TALK CARD
-// ─────────────────────────────────────────────────────────────────────────────
-
 function TalkCard({
   talk,
   index,
@@ -530,7 +493,6 @@ function TalkCard({
           <CategoryBadge label={talk.category} />
         </div>
 
-        {/* "Feature this" hover overlay */}
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950/0 group-hover:bg-zinc-950/40 transition-colors duration-300">
           <div
             className="flex items-center gap-2 px-4 py-2 rounded-full
@@ -587,10 +549,6 @@ function TalkCard({
     </motion.article>
   );
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// TALK GRID — excludes the currently featured talk
-// ─────────────────────────────────────────────────────────────────────────────
 
 function TalkGrid({
   selectedId,
@@ -654,10 +612,6 @@ function TalkGrid({
     </section>
   );
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// AWARDS
-// ─────────────────────────────────────────────────────────────────────────────
 
 const TIER_STYLES = {
   gold: {
@@ -762,10 +716,6 @@ function AwardsSection() {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// INVITE CTA
-// ─────────────────────────────────────────────────────────────────────────────
-
 function InviteCTA() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.4 });
@@ -809,10 +759,6 @@ function InviteCTA() {
     </section>
   );
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// PAGE
-// ─────────────────────────────────────────────────────────────────────────────
 
 export function TalkShowsPage() {
   const defaultTalk = TALKS.find((t) => t.featured) ?? TALKS[0];

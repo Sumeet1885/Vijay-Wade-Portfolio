@@ -1,12 +1,9 @@
-"use client";
-
 import { motion, useInView } from "motion/react";
 import { useRef, useState, useEffect } from "react";
 import Profile from "../../assets/Profile.webp";
 import { STATS } from "../data/general";
 import AnimatedImage from "../components/ui/AnimatedImg";
 
-// ─── Count-up hook ────────────────────────────────────────────────────────────
 function useCountUp(value: string, duration: number, active: boolean) {
   const num = parseFloat(value.replace(/[^0-9.]/g, ""));
   const suffix = value.replace(/[0-9.]/g, "");
@@ -25,7 +22,6 @@ function useCountUp(value: string, duration: number, active: boolean) {
   return isNaN(num) ? value : count + suffix;
 }
 
-// ─── Stat item ────────────────────────────────────────────────────────────────
 function StatItem({
   stat,
   index,
@@ -54,7 +50,6 @@ function StatItem({
   );
 }
 
-// ─── About section ────────────────────────────────────────────────────────────
 export function About() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
@@ -68,7 +63,6 @@ export function About() {
   return (
     <section id="about" ref={ref} className="py-20 bg-zinc-950">
       <div className="container mx-auto px-4 lg:px-8">
-        {/* ── Section heading ── */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -81,41 +75,39 @@ export function About() {
           <div className="w-24 h-1 bg-blue-600 mx-auto" />
         </motion.div>
 
-        {/* ── Image + Bio ── */}
         <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-          {/* AnimatedImage — kept exactly as-is */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="w-full h-full max-w-[320px]  sm:max-w-sm mx-auto md:max-w-none"
+            className="w-full flex justify-center md:justify-start"
           >
-            {/* Desktop */}
-            <div className="hidden md:block px-25 ">
-              <AnimatedImage
-                src={Profile}
-                alt="Vijay Wade"
-                location="Global"
-                experience="25+ Years"
-              />
+            <div className="hidden md:flex items-center justify-center w-full min-h-[420px] lg:min-h-[500px]">
+              <div className="w-full max-w-[340px] lg:max-w-[380px] xl:max-w-[420px]">
+                <AnimatedImage
+                  src={Profile}
+                  alt="Vijay Wade"
+                  location="Global"
+                  experience="25+ Years"
+                />
+              </div>
             </div>
 
-            {/* Mobile */}
-            <div className="block md:hidden">
+            <div className="block md:hidden w-full max-w-[320px] sm:max-w-[400px]">
               <img
                 src={Profile}
                 alt="Vijay Wade"
-                className="w-full h-auto rounded-xl object-cover"
+                className="w-full h-auto rounded-xl object-cover aspect-[3/4]"
+                loading="lazy"
               />
             </div>
           </motion.div>
 
-          {/* Bio text */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="space-y-6"
+            className="space-y-6 flex flex-col justify-center"
           >
             <h3 className="text-3xl font-bold text-white">
               Transforming Organizations Through Innovation
@@ -128,7 +120,6 @@ export function About() {
           </motion.div>
         </div>
 
-        {/* ── Stats Grid ── */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {STATS.map((stat, index) => (
             <StatItem

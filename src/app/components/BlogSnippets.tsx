@@ -5,7 +5,6 @@ import { urlFor } from "../../lib/sanityClient";
 import type { PortableTextBlock } from "../../types/blog";
 import { ArrowRight, Clock, Calendar } from "lucide-react";
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 const formatDate = (publishedAt?: string) => {
   if (!publishedAt) return null;
   return new Date(publishedAt).toLocaleDateString("en-US", {
@@ -31,7 +30,6 @@ const getReadTime = (excerpt?: string, blocks?: PortableTextBlock[]) => {
   return `${Math.max(1, Math.ceil(words / 200))} min read`;
 };
 
-// ─── Intersection observer ────────────────────────────────────────────────────
 function useInView(threshold = 0.2) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -53,7 +51,6 @@ function useInView(threshold = 0.2) {
   return { ref, visible };
 }
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 type Blog = {
   _id: string;
   title: string;
@@ -67,7 +64,6 @@ type Blog = {
   body?: PortableTextBlock[];
 };
 
-// ─── Blog Card ────────────────────────────────────────────────────────────────
 function BlogCard({ item, index }: { item: Blog; index: number }) {
   const { ref, visible } = useInView();
   const date = formatDate(item.publishedAt);
@@ -85,13 +81,13 @@ function BlogCard({ item, index }: { item: Blog; index: number }) {
       }}
     >
       <Link to={`/blog/${item.slug}`} className="block">
-        {/* Image */}
         <div className="relative h-48 overflow-hidden">
           {item.mainImage ? (
             <img
-              // @ts-ignore
-              src={urlFor(item.mainImage)?.width(700).height(440).url()}
+              src={urlFor(item.mainImage)?.url()}
               alt={item.title}
+              width={700}
+              height={440}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               loading="lazy"
             />
@@ -100,7 +96,6 @@ function BlogCard({ item, index }: { item: Blog; index: number }) {
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/50 to-transparent" />
 
-          {/* Category Badge */}
           {item.blogSubject && (
             <div className="absolute top-4 left-4">
               <span className="px-3 py-1 bg-blue-600 text-white text-sm font-semibold rounded-full">
@@ -110,7 +105,6 @@ function BlogCard({ item, index }: { item: Blog; index: number }) {
           )}
         </div>
 
-        {/* Content */}
         <div className="p-6">
           <div className="flex items-center gap-4 text-sm text-zinc-400 mb-3">
             {date && (
@@ -143,7 +137,6 @@ function BlogCard({ item, index }: { item: Blog; index: number }) {
   );
 }
 
-// ─── Skeleton ─────────────────────────────────────────────────────────────────
 function SkeletonCard() {
   return (
     <div className="bg-zinc-900 rounded-xl overflow-hidden animate-pulse">
@@ -165,7 +158,6 @@ function SkeletonCard() {
   );
 }
 
-// ─── Main export ──────────────────────────────────────────────────────────────
 export function BlogSnippets() {
   const { blogs, loading, error } = usePopularBlogs();
   const { ref, visible } = useInView(0.2);
@@ -173,7 +165,6 @@ export function BlogSnippets() {
   return (
     <section id="blog-snippets" className="py-20 bg-zinc-950">
       <div className="container mx-auto px-4 lg:px-8">
-        {/* Header */}
         <div
           ref={ref}
           className="text-center mb-16"
@@ -193,7 +184,6 @@ export function BlogSnippets() {
           </p>
         </div>
 
-        {/* Loading */}
         {loading && (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {[1, 2, 3].map((i) => (
@@ -202,14 +192,12 @@ export function BlogSnippets() {
           </div>
         )}
 
-        {/* Error */}
         {error && (
           <p className="text-rose-400 text-sm border border-rose-900/40 bg-rose-950/20 rounded-lg px-4 py-3">
             {error}
           </p>
         )}
 
-        {/* Cards */}
         {!loading && blogs.length > 0 && (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {blogs.map((blog, index) => (
@@ -218,7 +206,6 @@ export function BlogSnippets() {
           </div>
         )}
 
-        {/* View All */}
         {!loading && blogs.length > 0 && (
           <div
             className="text-center"

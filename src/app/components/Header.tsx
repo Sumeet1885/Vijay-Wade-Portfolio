@@ -6,7 +6,7 @@ import { useScrollToSection } from "../hooks/useScrollToSection";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
+
   const { scrollToSection, scrollToTop } = useScrollToSection();
   const navItems = [
     { label: "Home", href: "#home", path: "/" },
@@ -36,7 +36,6 @@ export function Header() {
             </Link>
           </motion.div>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item, index) => (
               <motion.div
@@ -64,7 +63,6 @@ export function Header() {
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             className="md:hidden text-white"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -73,7 +71,6 @@ export function Header() {
           </button>
         </div>
 
-        {/* Mobile Navigation */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
