@@ -1,6 +1,4 @@
-// ─── 1. PERSON SCHEMA ────────────────────────────────────────────────────────
-// Used on: Home page
-// Purpose: Tells Google who you are — your name, title, skills, social links.
+
 export const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -42,9 +40,7 @@ export const personSchema = {
   ],
 };
 
-// ─── 2. WEBSITE SCHEMA ───────────────────────────────────────────────────────
-// Used on: Home page (alongside personSchema)
-// Purpose: Describes your website to Google.
+
 export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",

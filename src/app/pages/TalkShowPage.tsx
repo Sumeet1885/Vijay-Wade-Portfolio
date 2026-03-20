@@ -247,6 +247,7 @@ function ImageCarousel({ images, title }: { images: string[]; title: string }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6 }}
+          loading="lazy"
         />
       </AnimatePresence>
 
@@ -661,6 +662,7 @@ function AwardCard({
         style={{ aspectRatio: "9 / 14" }}
       >
         <img
+        loading="lazy"
           src={award.image}
           alt={award.title}
           className="absolute inset-0 w-full h-full object-cover object-center

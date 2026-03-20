@@ -1,4 +1,4 @@
-// ─── AnimatedImage (unchanged) ───────────────────────────────────────────────
+
 
 import { useRef, useState, useEffect } from "react";
 import { ImageWithFallback } from "../ImageWithFallback";
@@ -27,7 +27,7 @@ export default function AnimatedImage({
 
     const animate = () => {
       const elapsed = Date.now() - startTime;
-      const offset = Math.sin(elapsed / 1000) * 10; // Slower, smoother float
+      const offset = Math.sin(elapsed / 1000) * 10; 
       setFloatOffset(offset);
       animationId = requestAnimationFrame(animate);
     };

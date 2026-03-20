@@ -316,6 +316,7 @@ function ImageCarousel({ images, title }: { images: string[]; title: string }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6 }}
+          loading="lazy"
         />
       </AnimatePresence>
 

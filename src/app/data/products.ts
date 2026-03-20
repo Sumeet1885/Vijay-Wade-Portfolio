@@ -327,7 +327,7 @@ export const aiProducts: AIProduct[] = [
   },
 ];
 
-// Get featured products for home page (first 3)
+
 export const getFeaturedProducts = (): AIProduct[] => {
   return aiProducts.slice(0, 3);
 };

@@ -16,10 +16,10 @@ export const useScrollToSection = () => {
 
   const scrollToTop = (path: string) => {
     if (location.pathname !== path) {
-      // Different page → navigate then scroll to top
+
       navigate(path, { state: { scrollTo: "top" } });
     } else {
-      // Same page → just scroll to top
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
@@ -37,10 +37,10 @@ export const useHandleScrollOnLoad = () => {
 
       setTimeout(() => {
         if (sectionId === "top") {
-          // Scroll to top
+
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
-          // Scroll to section
+
           const section = document.querySelector(sectionId);
           section?.scrollIntoView({ behavior: "smooth" });
         }
