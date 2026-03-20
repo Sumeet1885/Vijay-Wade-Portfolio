@@ -279,6 +279,7 @@ export function Footer() {
                 "radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%)",
               animation: "pulse 7s ease-in-out infinite",
               willChange: "opacity",
+              transform:"none",
               contain: "strict",
             }}
           />
@@ -313,7 +314,7 @@ export function Footer() {
             className="text-center mb-14 sm:mb-20"
             style={{
               opacity: inView ? 1 : 0,
-              transform: inView ? "translateY(0)" : "translateY(44px)",
+              transform: "translateY(0)" ,
               transition: "opacity 1s ease 0.1s, transform 1s ease 0.1s",
             }}
           >
@@ -332,7 +333,6 @@ export function Footer() {
 
             <h2
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white mb-5 leading-[1.15]"
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
             >
               Ready to drive
               <br />
@@ -554,7 +554,7 @@ export function Footer() {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-2.5 rounded-lg text-white text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60 transition-all duration-200"
+                        className="w-full min-h-[42px] py-2.5 rounded-lg text-white text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60 transition-all duration-200"
                         style={{
                           background: sent
                             ? "linear-gradient(135deg,#16a34a,#15803d)"
