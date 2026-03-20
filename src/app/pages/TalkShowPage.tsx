@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Link } from "react-router";
+import {Images} from "../../assets/image"
 
 type TalkCategory = "All" | "Keynote" | "Panel" | "Workshop" | "Podcast";
 
@@ -56,9 +57,8 @@ const TALKS: Talk[] = [
     summary:
       "Delivered the opening keynote to 2,400+ global agile practitioners exploring how generative AI is reshaping product ownership, sprint planning, and the very definition of 'done' in modern software delivery.",
     images: [
-      "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=900&q=85",
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=85",
-      "https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=900&q=85",
+      Images.TalkShow.Talk1.A,
+      Images.TalkShow.Talk1.B,
     ],
     tags: ["AI", "Agile", "Product Ownership"],
     attendees: "2,400+",
@@ -75,8 +75,10 @@ const TALKS: Talk[] = [
     summary:
       "Panellist alongside four global CTOs discussing real-world challenges and breakthroughs in scaling Scrum beyond 500-person organisations, sharing case studies from three continents.",
     images: [
-      "https://images.unsplash.com/photo-1560523159-4a9692d222ef?w=900&q=85",
-      "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=85",
+      Images.TalkShow.Talk2.A,
+      Images.TalkShow.Talk2.B,
+      Images.TalkShow.Talk2.C,
+
     ],
     tags: ["Scrum", "Enterprise", "Scaling"],
     attendees: "1,800+",
@@ -92,8 +94,7 @@ const TALKS: Talk[] = [
     summary:
       "Led a hands-on full-day workshop guiding 120 senior project managers through a proprietary transformation roadmapping framework — producing live artefacts organisations could implement immediately.",
     images: [
-      "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&q=85",
-      "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=900&q=85",
+      Images.TalkShow.Talk3.A,
     ],
     tags: ["PMI", "Transformation", "Workshop"],
     attendees: "120",

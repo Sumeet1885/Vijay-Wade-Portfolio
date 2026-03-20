@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import React from "react";
 import { Link } from "react-router";
+import {Images} from "../../assets/image"
 
 
 const LIFE_STATS = [
@@ -165,9 +166,9 @@ export const HOBBY_CARDS: HobbyType[] = [
       { label: "Training Weekly", value: "60 km" },
     ],
     images: [
-      "https://images.unsplash.com/photo-1530549387789-4c1017266635?w=900&q=85",
-      "https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=900&q=85",
-      "https://images.unsplash.com/photo-1502904550040-7534597429ae?w=900&q=85",
+      Images.Hobbies.Marathon.A,
+      Images.Hobbies.Marathon.B,
+      Images.Hobbies.Marathon.C,
     ],
   },
   {
@@ -253,9 +254,9 @@ const INTERESTS = [
 
 const READING_LIST = [
   { title: "Thinking, Fast and Slow", author: "Daniel Kahneman" },
-  { title: "Antifragile", author: "Nassim Nicholas Taleb" },
-  { title: "The Art of War", author: "Sun Tzu" },
-  { title: "Meditations", author: "Marcus Aurelius" },
+  { title: "Antifragile", author: "James Clear" },
+  { title: "Zero to One", author: "Blake Masters" },
+  { title: "Rich Dad Poor Dad", author: " Robert Kiyosaki" },
   { title: "The Lean Startup", author: "Eric Ries" },
 ];
 
@@ -410,7 +411,7 @@ function Hero() {
           </motion.p>
         </div>
 
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.5 }}
@@ -426,7 +427,7 @@ function Hero() {
               <span className="text-xs text-zinc-500">{s.label}</span>
             </div>
           ))}
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );
