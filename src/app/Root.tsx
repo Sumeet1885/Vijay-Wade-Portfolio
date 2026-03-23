@@ -4,21 +4,23 @@ import { Footer } from "./components/Footer";
 import { useEffect } from "react";
 import WhatsAppButton from "./components/Whatsapp";
 
+  // function ScrollToTop() {
+  //   const { pathname, state } = useLocation();
+
+  //   useEffect(() => {
+  //     if (state?.scrollTo) return;
+
+  //     window.scrollTo({ top: 0, behavior: "instant" });
+  //   }, [pathname]);
+
+  //   return null;
+  // }
+
 export function Root() {
-  function ScrollToTop() {
-    const { pathname, state } = useLocation();
 
-    useEffect(() => {
-      if (state?.scrollTo) return;
-
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }, [pathname]);
-
-    return null;
-  }
   return (
     <div className=" min-h-screen bg-zinc-900">
-      <ScrollToTop />
+      {/* <ScrollToTop /> */}
       <Header />
       <main>
         <Outlet />

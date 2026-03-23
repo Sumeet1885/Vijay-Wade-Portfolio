@@ -53,18 +53,9 @@ const SOCIAL_LINKS: SocialLink[] = [
     hoverColor: "#7c3aed",
     glowColor: "rgba(124,58,237,0.4)",
   },
-  ,
 ];
 
-function Reveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
+function Reveal({ children, delay = 0, className = "" }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -79,38 +70,24 @@ function Reveal({
     return () => observer.disconnect();
   }, []);
 
-  /*
-   * CLS ROOT CAUSE FIX:
-   *
-   * Previous approach: opacity + translateY on a SINGLE div that was also the
-   * layout box. translateY(28px) on a flow element shifts its painted position
-   * but — crucially — before the browser snaps it back the layout engine still
-   * measures it at its translated position for one frame, causing siblings to
-   * jump. `willChange` does NOT prevent this; it only promotes the layer.
-   *
-   * New approach — two-div pattern:
-   *   OUTER div  →  stable layout box, always its natural size, no transforms.
-   *                 className (flex-1, col-span, h-full, etc.) goes here so
-   *                 the grid/flex parent always sees an unchanging box.
-   *                 overflow:hidden clips the child slide-in so nothing bleeds.
-   *
-   *   INNER div  →  holds opacity + translateY. It is a child of overflow:hidden,
-   *                 so its visual position is clipped and it can never push
-   *                 any sibling. The browser composites only this layer → zero CLS.
-   */
   return (
     <div
       ref={ref}
       className={className}
-      style={{ overflow: "hidden" }}
+      style={{
+        display: "grid",
+        gridTemplateRows: "1fr", // Forces the container to stay the same size
+        overflow: "hidden",
+      }}
     >
       <div
         style={{
           opacity: visible ? 1 : 0,
-          transform: visible ? "translateY(0px)" : "translateY(28px)",
-          transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
+          // FIX: Keep the transform subtle or use scale/opacity only
+          // to prevent the height from being miscalculated during load.
+          transform: visible ? "translateY(0px)" : "translateY(10px)",
+          transition: `opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${delay}s, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${delay}s`,
           willChange: "opacity, transform",
-          height: "100%",
         }}
       >
         {children}
@@ -297,6 +274,7 @@ export function Footer() {
           background:
             "linear-gradient(160deg,#080b12 0%,#0d1117 50%,#080b12 100%)",
           contain: "layout paint",
+          isolation: "isolate", // Added this
         }}
       >
         <div
@@ -355,9 +333,10 @@ export function Footer() {
           <div
             className="text-center mb-14 sm:mb-20"
             style={{
-              opacity: inView ? 1 : 0,
+              opacity: 1,
               transition: "opacity 1s ease 0.1s",
               willChange: "opacity",
+              minHeight: "280px",
             }}
           >
             <div
@@ -373,14 +352,21 @@ export function Footer() {
               </span>
             </div>
 
+            {/* 1. DELETE THE ENTIRE FIRST H2 BLOCK */}
+
+            {/* 2. USE ONLY THIS OPTIMIZED VERSION */}
             <h2
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white mb-5 leading-[1.15]"
+              style={{
+                contain: "layout",
+                
+                minHeight: "2.3em",
+              }}
             >
-              Ready to drive
-              <br />
+              <span className="block sm:inline">Ready to drive</span>{" "}
               <span
                 style={{
-                  display: "inline-block",
+                  display: "inline",
                   background:
                     "linear-gradient(90deg,#60a5fa 0%,#22d3ee 45%,#818cf8 100%)",
                   WebkitBackgroundClip: "text",
@@ -388,6 +374,7 @@ export function Footer() {
                   WebkitTextFillColor: "transparent",
                   color: "transparent",
                   fontStyle: "italic",
+                  willChange: "transform",
                 }}
               >
                 real transformation?
@@ -539,7 +526,11 @@ export function Footer() {
                       Have a project in mind? Let's talk.
                     </p>
 
-                    <form onSubmit={handleSubmit} className="space-y-3" style={{ margin: 0 }}>
+                    <form
+                      onSubmit={handleSubmit}
+                      className="space-y-3"
+                      style={{ margin: 0 }}
+                    >
                       <input
                         type="email"
                         value={email}
@@ -577,6 +568,7 @@ export function Footer() {
                           border: "1px solid rgba(55,65,81,0.7)",
                           transition: "border-color 0.2s",
                           resize: "none",
+                          minHeight: "212px",
                         }}
                         onFocus={(e) =>
                           (e.currentTarget.style.borderColor =

@@ -18,6 +18,13 @@ export function RecommendationsSection() {
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [expandedCard, setExpandedCard] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+
+  useEffect(() => {
+    if (containerRef.current) {
+      rectRef.current = containerRef.current.getBoundingClientRect();
+    }
+  }, []);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -39,17 +46,17 @@ export function RecommendationsSection() {
     damping: 25,
   });
 
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      mouseX.set(e.clientX - centerX);
-      mouseY.set(e.clientY - centerY);
-    },
-    [mouseX, mouseY],
-  );
+const handleMouseMove = useCallback((e: React.MouseEvent) => {
+  if (!rectRef.current) return;
+
+  const rect = rectRef.current;
+
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  mouseX.set(e.clientX - centerX);
+  mouseY.set(e.clientY - centerY);
+}, [mouseX, mouseY]);
 
   const getVisibleIndices = useCallback(() => {
     const total = RECOMMENDATIONS.length;

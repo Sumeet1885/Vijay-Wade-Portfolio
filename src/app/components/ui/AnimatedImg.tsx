@@ -1,5 +1,3 @@
-
-
 import { useRef, useState, useEffect } from "react";
 import { ImageWithFallback } from "../ImageWithFallback";
 
@@ -18,27 +16,39 @@ export default function AnimatedImage({
 }: AnimatedImageProps) {
   const imageRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  
   const [isHovering, setIsHovering] = useState(false);
   const [floatOffset, setFloatOffset] = useState(0);
+  const floatRef = useRef(0);
+
+  const rectRef = useRef<DOMRect | null>(null);
 
   useEffect(() => {
-    let animationId: number;
-    let startTime = Date.now();
-
-    const animate = () => {
-      const elapsed = Date.now() - startTime;
-      const offset = Math.sin(elapsed / 1000) * 10; 
-      setFloatOffset(offset);
-      animationId = requestAnimationFrame(animate);
-    };
-    animationId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animationId);
+    if (imageRef.current) {
+      rectRef.current = imageRef.current.getBoundingClientRect();
+    }
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!imageRef.current) return;
+useEffect(() => {
+  let animationId: number;
+  let startTime = Date.now();
 
-    const rect = imageRef.current.getBoundingClientRect();
+  const animate = () => {
+    const elapsed = Date.now() - startTime;
+    floatRef.current = Math.sin(elapsed / 1000) * 10;
+
+    animationId = requestAnimationFrame(animate);
+  };
+
+  animationId = requestAnimationFrame(animate);
+  return () => cancelAnimationFrame(animationId);
+}, []);
+  
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!rectRef.current) return;
+
+    const rect = rectRef.current;
+
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
