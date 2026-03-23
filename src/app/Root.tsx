@@ -19,10 +19,10 @@ import WhatsAppButton from "./components/Whatsapp";
 export function Root() {
 
   return (
-    <div className=" min-h-screen bg-zinc-900">
+    <div className="flex flex-col min-h-screen bg-zinc-900">
       {/* <ScrollToTop /> */}
       <Header />
-      <main>
+      <main className="flex-1">
         <Outlet />
       </main>
       <WhatsAppButton />

@@ -53,8 +53,8 @@ export default function Home() {
     <>
       <SEO {...MetaData} schema={[personSchema, websiteSchema]} />
 
+      <Hero />
       <Suspense fallback={<div style={{ height: "400px" }} />}>
-        <Hero />
         <About />
         <Services />
         <CaseStudies />

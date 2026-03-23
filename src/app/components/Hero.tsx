@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { ImageWithFallback } from "./ImageWithFallback";
+import hero_img from "../../../images/hero-img.webp"
 
 export function Hero() {
   const scrollToAbout = () => {
@@ -17,7 +18,7 @@ export function Hero() {
     >
       <div className="absolute inset-0 opacity-10">
         <ImageWithFallback
-          src="https://images.unsplash.com/photo-1692133226337-55e513450a32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGNvbnN1bHRhbnQlMjBvZmZpY2V8ZW58MXx8fHwxNzcyMjkyMzg2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+          src={hero_img}
           alt="Professional Background"
           className="w-full h-full object-cover "
           width="800" height="400"
