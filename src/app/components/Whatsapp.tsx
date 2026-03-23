@@ -1,5 +1,6 @@
 import { BRAND_NAME } from "../data/general";
 import { useEffect, useState } from "react";
+import whatsapp from "../../../images/whatsapp.webp"
 
 const WhatsAppButton = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -31,7 +32,7 @@ const WhatsAppButton = () => {
       <img
         width={50}
         height={50}
-        src="https://img.icons8.com/?size=100&id=AltfLkFSP7XN&format=png&color=000000"
+        src={whatsapp}
         alt="WhatsApp Icon"
       />
     </a>
