@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { useHandleScrollOnLoad } from "../hooks/useScrollToSection";
-import { SEO } from "../../seo/SEO.tsx";
+import { SEO } from "../../seo/SEO";
 import { personSchema, websiteSchema } from "../../seo/schema/schemas";
 
 import { Hero } from "../components/Hero";
@@ -46,7 +46,7 @@ const MetaData = {
   type: "website",
 };
 
-export function Home() {
+export default function Home() {
   useHandleScrollOnLoad();
 
   return (

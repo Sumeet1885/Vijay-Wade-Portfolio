@@ -862,7 +862,7 @@ function Philosophy() {
 
 
 
-export function HobbiesPage() {
+export default function HobbiesPage() {
   const defaultHobby = HOBBY_CARDS.find((h) => h.featured) ?? HOBBY_CARDS[0];
   const [selectedHobby, setSelectedHobby] = useState<HobbyType>(defaultHobby);
   const featuredRef = useRef<HTMLElement>(null);

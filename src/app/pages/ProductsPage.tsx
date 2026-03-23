@@ -251,7 +251,7 @@ function InfiniteSentinel({ onVisible }: { onVisible: () => void }) {
   return <div ref={ref} />;
 }
 
-export function ProductsPage() {
+export default function ProductsPage() {
   const [page, setPage] = useState(1);
   const [allProducts, setAllProducts] = useState<AiProduct[]>([]);
   const [hasMore, setHasMore] = useState(true);

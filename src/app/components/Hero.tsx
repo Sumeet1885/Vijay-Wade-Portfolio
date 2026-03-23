@@ -20,6 +20,7 @@ export function Hero() {
           src="https://images.unsplash.com/photo-1692133226337-55e513450a32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGNvbnN1bHRhbnQlMjBvZmZpY2V8ZW58MXx8fHwxNzcyMjkyMzg2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
           alt="Professional Background"
           className="w-full h-full object-cover "
+          width="800" height="400"
         />
       </div>
 
@@ -102,6 +103,7 @@ export function Hero() {
           opacity: { delay: 1.2 },
           y: { repeat: Infinity, duration: 2 },
         }}
+        aria-label="Scroll Down"
         onClick={scrollToAbout}
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white"
       >

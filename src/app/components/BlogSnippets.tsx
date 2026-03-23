@@ -162,6 +162,8 @@ export function BlogSnippets() {
   const { blogs, loading, error } = usePopularBlogs();
   const { ref, visible } = useInView(0.2);
 
+  console.log(blogs);
+  
   return (
     <section id="blog-snippets" className="py-20 bg-zinc-950">
       <div className="container mx-auto px-4 lg:px-8">

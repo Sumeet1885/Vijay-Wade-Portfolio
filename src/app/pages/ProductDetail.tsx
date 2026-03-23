@@ -140,7 +140,7 @@ function LoadingSkeleton() {
   );
 }
 
-export function ProductDetailPage() {
+export default function ProductDetailPage() {
   const { slug } = useParams();
   const { aiProduct, loading, error } = useAiProduct(slug) as {
     aiProduct: AiProductDetail | null;

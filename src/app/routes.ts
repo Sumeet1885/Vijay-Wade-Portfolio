@@ -1,10 +1,17 @@
 import { createBrowserRouter } from "react-router";
 import { Root } from "./Root";
-import { Home } from "./pages/Home";
-import { ProductsPage } from "./pages/ProductsPage";
-import { ProductDetailPage } from "./pages/ProductDetail";
-import { HobbiesPage } from "./pages/HobbiesPage";
-import { TalkShowsPage } from "./pages/TalkShowPage";
+import {lazy} from "react"
+// import { Home } from "./pages/Home";
+// import { ProductsPage } from "./pages/ProductsPage";
+// import { ProductDetailPage } from "./pages/ProductDetail";
+// import { HobbiesPage } from "./pages/HobbiesPage";
+// import { TalkShowsPage } from "./pages/TalkShowPage";
+
+const Home = lazy(() => import("./pages/Home"));
+const ProductsPage = lazy(() => import("./pages/ProductsPage"));
+const ProductDetailPage = lazy(() => import("./pages/ProductDetail"));
+const HobbiesPage = lazy(() => import("./pages/HobbiesPage"));
+const TalkShowsPage = lazy(() => import("./pages/TalkShowPage"));
 
 export const router = createBrowserRouter([
   {
@@ -47,7 +54,7 @@ export const router = createBrowserRouter([
         path: "ai-products",
         lazy: () =>
           import("./pages/ProductsPage").then((m) => ({
-            Component: m.ProductsPage,
+            Component: m.default,
           })),
       },
       {

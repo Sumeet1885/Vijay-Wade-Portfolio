@@ -763,7 +763,7 @@ function InviteCTA() {
   );
 }
 
-export function TalkShowsPage() {
+export default function TalkShowsPage() {
   const defaultTalk = TALKS.find((t) => t.featured) ?? TALKS[0];
   const [selectedTalk, setSelectedTalk] = useState<Talk>(defaultTalk);
   const featuredRef = useRef<HTMLElement>(null);

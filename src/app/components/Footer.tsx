@@ -67,6 +67,7 @@ function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -78,18 +79,42 @@ function Reveal({
     return () => observer.disconnect();
   }, []);
 
+  /*
+   * CLS ROOT CAUSE FIX:
+   *
+   * Previous approach: opacity + translateY on a SINGLE div that was also the
+   * layout box. translateY(28px) on a flow element shifts its painted position
+   * but — crucially — before the browser snaps it back the layout engine still
+   * measures it at its translated position for one frame, causing siblings to
+   * jump. `willChange` does NOT prevent this; it only promotes the layer.
+   *
+   * New approach — two-div pattern:
+   *   OUTER div  →  stable layout box, always its natural size, no transforms.
+   *                 className (flex-1, col-span, h-full, etc.) goes here so
+   *                 the grid/flex parent always sees an unchanging box.
+   *                 overflow:hidden clips the child slide-in so nothing bleeds.
+   *
+   *   INNER div  →  holds opacity + translateY. It is a child of overflow:hidden,
+   *                 so its visual position is clipped and it can never push
+   *                 any sibling. The browser composites only this layer → zero CLS.
+   */
   return (
     <div
       ref={ref}
       className={className}
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0px)" : "translateY(28px)",
-        transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
-        willChange: "opacity, transform",
-      }}
+      style={{ overflow: "hidden" }}
     >
-      {children}
+      <div
+        style={{
+          opacity: visible ? 1 : 0,
+          transform: visible ? "translateY(0px)" : "translateY(28px)",
+          transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
+          willChange: "opacity, transform",
+          height: "100%",
+        }}
+      >
+        {children}
+      </div>
     </div>
   );
 }
@@ -149,11 +174,12 @@ function ContactCard({
       >
         <div
           className={`absolute top-0 right-0 w-28 h-28 ${blobClass} rounded-full blur-2xl opacity-40 group-hover:opacity-80 group-hover:scale-150 transition-all duration-500`}
+          style={{ willChange: "opacity, transform" }}
         />
         <div className="relative z-10">
           <div
             className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-300"
-            style={{ background: iconBg }}
+            style={{ background: iconBg, willChange: "transform" }}
           >
             <Icon className={`w-6 h-6 sm:w-7 sm:h-7 ${iconTextClass}`} />
           </div>
@@ -179,7 +205,8 @@ function ScrollToTopButton() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const fn = () => setVisible(window.scrollY > 500);
-    window.addEventListener("scroll", fn);
+    // passive:true ensures scroll listener never blocks the main thread
+    window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
   }, []);
   return (
@@ -195,6 +222,7 @@ function ScrollToTopButton() {
           ? "scale(1) translateY(0)"
           : "scale(0.8) translateY(12px)",
         transition: "opacity 0.3s, transform 0.3s",
+        willChange: "transform, opacity",
       }}
     >
       <ChevronUp className="w-6 h-6 text-white" />
@@ -271,7 +299,10 @@ export function Footer() {
           contain: "layout paint",
         }}
       >
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div
+          className="absolute inset-0 pointer-events-none overflow-hidden"
+          aria-hidden="true"
+        >
           <div
             className="absolute -top-20 right-0 w-[80%] sm:w-[600px] lg:w-[80%] h-[400px] sm:h-[600px] lg:h-[800px] rounded-full blur-3xl opacity-50"
             style={{
@@ -279,8 +310,10 @@ export function Footer() {
                 "radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%)",
               animation: "pulse 7s ease-in-out infinite",
               willChange: "opacity",
-              transform:"none",
               contain: "strict",
+              // translateZ(0) forces GPU compositing so the pulse animation
+              // never triggers a main-thread paint or layout recalc
+              transform: "translateZ(0)",
             }}
           />
           <div
@@ -289,6 +322,9 @@ export function Footer() {
               background:
                 "radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 70%)",
               animation: "pulse 9s ease-in-out infinite 3s",
+              willChange: "opacity",
+              contain: "strict",
+              transform: "translateZ(0)",
             }}
           />
           <div
@@ -302,6 +338,7 @@ export function Footer() {
 
         <div
           className="absolute inset-0 pointer-events-none opacity-[0.035]"
+          aria-hidden="true"
           style={{
             backgroundImage:
               "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
@@ -310,12 +347,17 @@ export function Footer() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-20 lg:py-10">
+          {/*
+           * Hero heading: opacity-ONLY fade — no translateY.
+           * Any translateY on a block element in normal flow shifts layout.
+           * Opacity is GPU-only and never causes CLS.
+           */}
           <div
             className="text-center mb-14 sm:mb-20"
             style={{
               opacity: inView ? 1 : 0,
-              transform: "translateY(0)" ,
-              transition: "opacity 1s ease 0.1s, transform 1s ease 0.1s",
+              transition: "opacity 1s ease 0.1s",
+              willChange: "opacity",
             }}
           >
             <div
@@ -465,6 +507,7 @@ export function Footer() {
                         background: "#4ade80",
                         boxShadow: "0 0 10px rgba(74,222,128,0.9)",
                         animation: "pulse 2s ease-in-out infinite",
+                        willChange: "opacity",
                       }}
                     />
                     <div>
@@ -496,7 +539,7 @@ export function Footer() {
                       Have a project in mind? Let's talk.
                     </p>
 
-                    <form onSubmit={handleSubmit} className="space-y-3">
+                    <form onSubmit={handleSubmit} className="space-y-3" style={{ margin: 0 }}>
                       <input
                         type="email"
                         value={email}
@@ -533,6 +576,7 @@ export function Footer() {
                           background: "rgba(20,20,30,0.9)",
                           border: "1px solid rgba(55,65,81,0.7)",
                           transition: "border-color 0.2s",
+                          resize: "none",
                         }}
                         onFocus={(e) =>
                           (e.currentTarget.style.borderColor =
@@ -625,6 +669,7 @@ export function Footer() {
                         style={{
                           background: link.glowColor,
                           opacity: isHovered ? 1 : 0,
+                          willChange: "opacity",
                         }}
                       />
                       <div
@@ -641,6 +686,7 @@ export function Footer() {
                             ? `0 10px 28px ${link.glowColor}`
                             : "none",
                           transition: "all 0.3s ease",
+                          willChange: "transform",
                         }}
                       >
                         <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-zinc-300 group-hover:text-white transition-colors" />
@@ -650,6 +696,7 @@ export function Footer() {
                         style={{
                           opacity: isHovered ? 1 : 0,
                           transition: "opacity 0.2s",
+                          willChange: "opacity",
                         }}
                       >
                         {link.label}
