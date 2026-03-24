@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useHandleScrollOnLoad } from "../hooks/useScrollToSection";
 import { SEO } from "../../seo/SEO";
 import { personSchema, websiteSchema } from "../../seo/schema/schemas";
@@ -48,6 +48,10 @@ const MetaData = {
 
 export default function Home() {
   useHandleScrollOnLoad();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <>

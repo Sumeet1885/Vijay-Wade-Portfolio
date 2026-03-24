@@ -1,6 +1,6 @@
 
 import { motion, useInView, AnimatePresence } from "motion/react";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import {
   Mountain,
   Camera,
@@ -866,6 +866,10 @@ export default function HobbiesPage() {
   const defaultHobby = HOBBY_CARDS.find((h) => h.featured) ?? HOBBY_CARDS[0];
   const [selectedHobby, setSelectedHobby] = useState<HobbyType>(defaultHobby);
   const featuredRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   function handleSelect(hobby: HobbyType) {
     setSelectedHobby(hobby);

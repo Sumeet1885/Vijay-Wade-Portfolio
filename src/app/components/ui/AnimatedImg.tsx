@@ -23,12 +23,6 @@ export default function AnimatedImage({
 
   const rectRef = useRef<DOMRect | null>(null);
 
-  useEffect(() => {
-    if (imageRef.current) {
-      rectRef.current = imageRef.current.getBoundingClientRect();
-    }
-  }, []);
-
 useEffect(() => {
   let animationId: number;
   let startTime = Date.now();
@@ -45,9 +39,9 @@ useEffect(() => {
 }, []);
   
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!rectRef.current) return;
+    if (!imageRef.current) return;
 
-    const rect = rectRef.current;
+    const rect = imageRef.current.getBoundingClientRect();
 
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;

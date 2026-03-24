@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, AnimatePresence } from "motion/react";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import React from "react";
 import {
   ArrowLeft,
@@ -767,6 +767,10 @@ export default function TalkShowsPage() {
   const defaultTalk = TALKS.find((t) => t.featured) ?? TALKS[0];
   const [selectedTalk, setSelectedTalk] = useState<Talk>(defaultTalk);
   const featuredRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   function handleSelect(talk: Talk) {
     setSelectedTalk(talk);
