@@ -12,7 +12,6 @@ import {
   Facebook,
 } from "lucide-react";
 import { BRAND_NAME } from "../data/general";
-import emailjs from "@emailjs/browser";
 
 interface SocialLink {
   label: string;
@@ -240,6 +239,7 @@ export function Footer() {
     setLoading(true);
 
     try {
+      const emailjs = (await import("@emailjs/browser")).default;
       await emailjs.send(
         import.meta.env.VITE_PUBLIC_EMAILJS_SERVICE || "",
         import.meta.env.VITE_PUBLIC_EMAILJS_TEMPLATE || "",
