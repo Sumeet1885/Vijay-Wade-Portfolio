@@ -4,7 +4,7 @@ import { ArrowRight, Clock, Calendar, ExternalLink } from "lucide-react";
 import { Link } from "react-router";
 import { useBlogs } from "../../hooks/useBlogs";
 import { urlFor } from "../../lib/sanityClient";
-import { SEO } from "../../seo/SEO.tsx";
+import { SEO } from "../../seo/SEO";
 
 interface Blog {
   _id: string;
@@ -55,7 +55,7 @@ function BlogCard({ blog, isExternal }: BlogCardProps) {
 
   return (
     <>
-      <div className="relative h-50 sm:h-48 md:h-50 lg:h-65 xl:h-56 overflow-hidden">
+      <div className="relative aspect-video overflow-hidden shrink-0">
         {blog.mainImage ? (
           <img
             src={urlFor(blog.mainImage)?.url()}
@@ -88,7 +88,7 @@ function BlogCard({ blog, isExternal }: BlogCardProps) {
         )}
       </div>
 
-      <div className="p-4 sm:p-5 lg:p-6">
+      <div className="p-4 sm:p-5 lg:p-6 flex flex-col flex-1">
         <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-zinc-400 mb-2 sm:mb-3">
           {date && (
             <div className="flex items-center gap-1">
@@ -114,7 +114,7 @@ function BlogCard({ blog, isExternal }: BlogCardProps) {
           </p>
         )}
 
-        <div className="flex items-center text-blue-400 text-xs sm:text-sm font-semibold group-hover:gap-2 transition-all">
+        <div className="flex items-center text-blue-400 text-xs sm:text-sm font-semibold group-hover:gap-2 transition-all mt-auto pt-4">
           {isExternal ? "Read on External Site" : "Read Full Article"}
           <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-1 group-hover:translate-x-1 transition-transform" />
         </div>
@@ -126,8 +126,8 @@ function BlogCard({ blog, isExternal }: BlogCardProps) {
 function SkeletonCard() {
   return (
     <div className="bg-zinc-950 rounded-xl overflow-hidden animate-pulse">
-      <div className="h-40 sm:h-48 md:h-44 lg:h-52 xl:h-56 bg-zinc-900" />
-      <div className="p-4 sm:p-5 lg:p-6 flex flex-col gap-3 sm:gap-4">
+      <div className="aspect-video bg-zinc-900" />
+      <div className="p-4 sm:p-5 lg:p-6 flex flex-col flex-1 gap-3 sm:gap-4">
         <div className="flex gap-3 sm:gap-4">
           <div className="h-3 sm:h-4 w-20 sm:w-24 bg-zinc-800 rounded-full" />
           <div className="h-3 sm:h-4 w-14 sm:w-16 bg-zinc-800 rounded-full" />
@@ -219,19 +219,19 @@ export function BlogListPage() {
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group bg-zinc-950 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300"
+                className="group flex flex-col h-full bg-zinc-950 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300"
               >
                 {blog.isExternal ? (
                   <a
                     href={blog.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block"
+                    className="flex flex-col flex-1 h-full"
                   >
                     <BlogCard blog={blog} isExternal />
                   </a>
                 ) : (
-                  <Link to={`/blog/${blog.slug}`} className="block">
+                  <Link to={`/blog/${blog.slug}`} className="flex flex-col flex-1 h-full">
                     <BlogCard blog={blog} />
                   </Link>
                 )}

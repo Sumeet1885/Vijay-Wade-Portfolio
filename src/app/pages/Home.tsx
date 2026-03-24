@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState, useRef } from "react";
 import { useHandleScrollOnLoad } from "../hooks/useScrollToSection";
 import { SEO } from "../../seo/SEO";
 import { personSchema, websiteSchema } from "../../seo/schema/schemas";
@@ -35,6 +35,33 @@ const RecommendationsSection = lazy(() =>
   })),
 );
 
+function LazySection({ children, minHeight = "50vh" }: { children: React.ReactNode, minHeight?: string }) {
+  const [visited, setVisited] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setVisited(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} style={{ minHeight }}>
+      {visited ? children : null}
+    </div>
+  );
+}
+
 const MetaData = {
   title: "Vijay Wade | Agile Coach & Founder — India",
   description:
@@ -60,12 +87,24 @@ export default function Home() {
       <Hero />
       <Suspense fallback={<div style={{ height: "400px" }} />}>
         <About />
-        <Services />
-        <CaseStudies />
-        <ProductSnippets />
-        <BlogSnippets />
-        <ExploreSection />
-        <RecommendationsSection />
+        <LazySection minHeight="80vh">
+          <Services />
+        </LazySection>
+        <LazySection>
+          <CaseStudies />
+        </LazySection>
+        <LazySection>
+          <ProductSnippets />
+        </LazySection>
+        <LazySection>
+          <BlogSnippets />
+        </LazySection>
+        <LazySection>
+          <ExploreSection />
+        </LazySection>
+        <LazySection>
+          <RecommendationsSection />
+        </LazySection>
       </Suspense>
     </>
   );

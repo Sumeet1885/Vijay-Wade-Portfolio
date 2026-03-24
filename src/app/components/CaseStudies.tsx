@@ -85,7 +85,7 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
       }}
     >
       <div className="grid lg:grid-cols-2 gap-0">
-        <div className="relative h-64 lg:h-auto">
+        <div className="relative aspect-video lg:aspect-auto lg:h-auto">
           <div className="absolute inset-0">
             {item.heroImage ? (
               <img
@@ -137,7 +137,7 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
               <h4 className="text-lg font-semibold text-blue-400 mb-2">
                 Challenge
               </h4>
-              <p className="text-zinc-300 leading-relaxed">
+              <p className="text-zinc-300 leading-relaxed line-clamp-4">
                 {item.shortSummary}
               </p>
             </div>
@@ -148,7 +148,7 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
               <h4 className="text-lg font-semibold text-cyan-400 mb-2">
                 Solution
               </h4>
-              <p className="text-zinc-300 leading-relaxed">
+              <p className="text-zinc-300 leading-relaxed line-clamp-4">
                 {parsedSolution.map((s) => s.replace(/\.+$/, "")).join(". ")}.
               </p>
             </div>
@@ -196,7 +196,7 @@ function SkeletonCard() {
     <div className="bg-zinc-950 rounded-2xl overflow-hidden shadow-2xl animate-pulse">
       <div className="grid lg:grid-cols-2 gap-0">
         <div
-          className="h-64 lg:h-auto bg-zinc-900"
+          className="aspect-video lg:h-auto bg-zinc-900"
           style={{ minHeight: "400px" }}
         />
         <div className="p-8 flex flex-col gap-5">

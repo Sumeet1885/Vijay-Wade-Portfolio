@@ -22,10 +22,10 @@ interface AiProduct {
 const fmtDate = (iso?: string) =>
   iso
     ? new Date(iso).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      })
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    })
     : null;
 
 function Reveal({
@@ -102,10 +102,10 @@ function ProductCard({
   const date = fmtDate(item.publishedAt);
 
   return (
-    <Reveal delay={delay} className="w-full">
-      <article className="group bg-zinc-950 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-zinc-800 hover:border-blue-600/50">
-        <Link to={`/ai-products/${item.slug}`} className="block">
-          <div className="relative h-56 overflow-hidden">
+    <Reveal delay={delay} className="w-full h-full">
+      <article className="group flex flex-col h-full bg-zinc-950 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-zinc-800 hover:border-blue-600/50">
+        <Link to={`/ai-products/${item.slug}`} className="flex flex-col flex-1 h-full">
+          <div className="relative h-56 shrink-0 overflow-hidden">
             {item.heroImage ? (
               <img
                 src={urlFor(item.heroImage)?.url()}
@@ -113,7 +113,7 @@ function ProductCard({
                 width={600}
                 height={600}
                 loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                className="w-full h-full object-fill group-hover:scale-110 transition-transform duration-500"
               />
             ) : (
               <div className="w-full h-full bg-zinc-900 flex items-center justify-center">
@@ -145,7 +145,7 @@ function ProductCard({
             )}
           </div>
 
-          <div className="p-6">
+          <div className="p-6 flex flex-col flex-1">
             <div className="flex items-center gap-4 text-sm text-zinc-400 mb-3">
               {item.productName && (
                 <div className="flex items-center gap-1">
@@ -161,45 +161,47 @@ function ProductCard({
               )}
             </div>
 
-            <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+            <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors line-clamp-2">
               {item.title}
             </h3>
 
             {item.productPurpose && (
-              <p className="text-base text-cyan-400 mb-3 font-semibold">
+              <p className="text-base text-cyan-400 mb-3 font-semibold line-clamp-2">
                 {item.productPurpose}
               </p>
             )}
 
             {item.shortSummary && (
-              <p className="text-zinc-300 leading-relaxed mb-4">
+              <p className="text-zinc-300 leading-relaxed mb-4 line-clamp-3">
                 {item.shortSummary}
               </p>
             )}
 
-            <StatusPill status={item.status} />
+            <div className="mt-auto pt-4 border-t border-zinc-800/50">
+              <StatusPill status={item.status} />
 
-            {item.technologiesUsed && item.technologiesUsed.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-4 mt-4">
-                {item.technologiesUsed.slice(0, 4).map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2 py-1 bg-blue-600/10 border border-blue-600/30 text-blue-400 text-xs rounded"
-                  >
-                    {tech}
-                  </span>
-                ))}
-                {item.technologiesUsed.length > 4 && (
-                  <span className="px-2 py-1 text-zinc-400 text-xs">
-                    +{item.technologiesUsed.length - 4} more
-                  </span>
-                )}
+              {item.technologiesUsed && item.technologiesUsed.length > 0 && (
+                <div className="flex flex-wrap gap-2 mb-4 mt-4">
+                  {item.technologiesUsed.slice(0, 4).map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="px-2 py-1 bg-blue-600/10 border border-blue-600/30 text-blue-400 text-xs rounded"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {item.technologiesUsed.length > 4 && (
+                    <span className="px-2 py-1 text-zinc-400 text-xs">
+                      +{item.technologiesUsed.length - 4} more
+                    </span>
+                  )}
+                </div>
+              )}
+
+              <div className="flex items-center text-blue-400 font-semibold group-hover:gap-2 transition-all mt-2">
+                View Full Case Study
+                <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
               </div>
-            )}
-
-            <div className="flex items-center text-blue-400 font-semibold group-hover:gap-2 transition-all mt-2">
-              View Full Case Study
-              <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
             </div>
           </div>
         </Link>

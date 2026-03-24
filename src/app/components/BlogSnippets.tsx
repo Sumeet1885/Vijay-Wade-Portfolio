@@ -73,15 +73,15 @@ function BlogCard({ item, index }: { item: Blog; index: number }) {
   return (
     <article
       ref={ref}
-      className="group bg-zinc-900 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300"
+      className="group flex flex-col h-full bg-zinc-900 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0)" : "translateY(50px)",
         transition: `opacity 0.6s ${index * 0.1}s ease, transform 0.6s ${index * 0.1}s ease`,
       }}
     >
-      <Link to={`/blog/${item.slug}`} className="block">
-        <div className="relative h-48 overflow-hidden">
+      <Link to={`/blog/${item.slug}`} className="flex flex-col flex-1 h-full">
+        <div className="relative aspect-video overflow-hidden shrink-0">
           {item.mainImage ? (
             <img
               src={urlFor(item.mainImage)?.url()}
@@ -105,7 +105,7 @@ function BlogCard({ item, index }: { item: Blog; index: number }) {
           )}
         </div>
 
-        <div className="p-6">
+        <div className="p-6 flex flex-col flex-1">
           <div className="flex items-center gap-4 text-sm text-zinc-400 mb-3">
             {date && (
               <div className="flex items-center gap-1">
@@ -119,7 +119,7 @@ function BlogCard({ item, index }: { item: Blog; index: number }) {
             </div>
           </div>
 
-          <h3 className="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
+          <h3 className="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors line-clamp-2">
             {item.title}
           </h3>
 
@@ -127,7 +127,7 @@ function BlogCard({ item, index }: { item: Blog; index: number }) {
             {preview}
           </p>
 
-          <div className="flex items-center text-blue-400 font-semibold group-hover:gap-2 transition-all">
+          <div className="flex items-center text-blue-400 font-semibold group-hover:gap-2 transition-all mt-auto pt-4 border-t border-zinc-800">
             Read More
             <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
           </div>
@@ -139,9 +139,9 @@ function BlogCard({ item, index }: { item: Blog; index: number }) {
 
 function SkeletonCard() {
   return (
-    <div className="bg-zinc-900 rounded-xl overflow-hidden animate-pulse">
-      <div className="h-48 bg-zinc-800" />
-      <div className="p-6 flex flex-col gap-4">
+    <div className="bg-zinc-900 flex flex-col h-full rounded-xl overflow-hidden animate-pulse">
+      <div className="aspect-video shrink-0 bg-zinc-800" />
+      <div className="p-6 flex flex-col flex-1 gap-4">
         <div className="flex gap-4">
           <div className="h-4 w-24 bg-zinc-800 rounded-full" />
           <div className="h-4 w-16 bg-zinc-800 rounded-full" />

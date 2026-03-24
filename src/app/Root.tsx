@@ -1,32 +1,35 @@
 import { Outlet, useLocation } from "react-router";
 import { Header } from "./components/Header";
-import { Footer } from "./components/Footer";
-import { useEffect } from "react";
-import WhatsAppButton from "./components/Whatsapp";
+import { lazy, Suspense, useEffect } from "react";
 
-  // function ScrollToTop() {
-  //   const { pathname, state } = useLocation();
+const Footer = lazy(() => import("./components/Footer").then(m => ({ default: m.Footer })));
+const WhatsAppButton = lazy(() => import("./components/Whatsapp"));
 
-  //   useEffect(() => {
-  //     if (state?.scrollTo) return;
+  function ScrollToTop() {
+    const { pathname, state } = useLocation();
 
-  //     window.scrollTo({ top: 0, behavior: "instant" });
-  //   }, [pathname]);
+    useEffect(() => {
+      if (state?.scrollTo) return;
 
-  //   return null;
-  // }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }, [pathname]);
+
+    return null;
+  }
 
 export function Root() {
 
   return (
     <div className="flex flex-col min-h-screen bg-zinc-900">
-      {/* <ScrollToTop /> */}
+      <ScrollToTop />
       <Header />
       <main className="flex-1">
         <Outlet />
       </main>
-      <WhatsAppButton />
-      <Footer />
+      <Suspense fallback={null}>
+        <WhatsAppButton />
+        <Footer />
+      </Suspense>
     </div>
   );
 }
