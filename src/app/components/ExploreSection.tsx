@@ -32,7 +32,7 @@ const EXPLORE_CARDS: ExploreCard[] = [
   },
   {
     icon: Mic,
-    title: "Talk Shows & Professional Engagements",
+    title: "Keynotes, Conferences & Thought Leadership",
     description:
       "A collection of talk shows, conferences, and professional events where I shared insights on agile methodologies, leadership, and technology transformation.",
     cta: "Explore More",

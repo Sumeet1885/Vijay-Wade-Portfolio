@@ -307,7 +307,7 @@ export default function ProductDetailPage() {
               <img
                 src={heroImageUrl}
                 alt={aiProduct.title}
-                className="w-full h-auto object-cover"
+                className="w-full h-auto object-contain"
                 style={{ maxHeight: "560px" }}
               />
             </motion.div>

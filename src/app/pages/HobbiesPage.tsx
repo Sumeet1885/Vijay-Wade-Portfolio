@@ -192,51 +192,7 @@ export const HOBBY_CARDS: HobbyType[] = [
       "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=900&q=85",
       "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900&q=85",
     ],
-  },
-  {
-    id: 5,
-    icon: Globe,
-    tag: "Exploration",
-    title: "World Travel",
-    subtitle: "Culture & Exploration",
-    stat: "38 Countries",
-    description:
-      "Every country visited is a new lens on human behaviour, systems, and potential. Travel is the best education.",
-    detail:
-      "Experiencing diverse cultures provides invaluable insights into global perspectives, communication styles, and human behaviour — lessons that extend far beyond tourism.",
-    stats: [
-      { label: "Countries Visited", value: "38" },
-      { label: "Continents", value: "5" },
-      { label: "Next Destination", value: "Iceland" },
-    ],
-    images: [
-      "https://images.unsplash.com/photo-1488085061387-422e29b40080?w=900&q=85",
-      "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=900&q=85",
-      "https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=900&q=85",
-    ],
-  },
-  {
-    id: 6,
-    icon: Brain,
-    tag: "Strategic Thinking",
-    title: "Chess",
-    subtitle: "Strategy & Tactics",
-    stat: "Elo 1,840",
-    description:
-      "Chess sharpens anticipatory thinking and pattern recognition — skills that directly translate to strategic planning.",
-    detail:
-      "The game of chess reinforces analytical thinking, foresight, and calculated risk-taking — abilities essential for leadership and complex decision-making.",
-    stats: [
-      { label: "Elo Rating", value: "1840" },
-      { label: "Years Playing", value: "15+" },
-      { label: "Favorite Opening", value: "Queen's Gambit" },
-    ],
-    images: [
-      "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=900&q=85",
-      "https://images.unsplash.com/photo-1560174038-da43ac74f01b?w=900&q=85",
-      "https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?w=900&q=85",
-    ],
-  },
+  }
 ];
 
 const INTERESTS = [
@@ -412,23 +368,7 @@ function Hero() {
           </motion.p>
         </div>
 
-        {/* <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-px mt-16 border border-zinc-800 rounded-2xl overflow-hidden"
-        >
-          {LIFE_STATS.map((s) => (
-            <div
-              key={s.label}
-              className="bg-zinc-900 px-6 py-5 flex flex-col gap-1 hover:bg-zinc-800/60 transition-colors"
-            >
-              <s.icon className="w-5 h-5 text-blue-400 mb-1" />
-              <span className="text-2xl font-black text-white">{s.value}</span>
-              <span className="text-xs text-zinc-500">{s.label}</span>
-            </div>
-          ))}
-        </motion.div> */}
+
       </div>
     </section>
   );
@@ -451,8 +391,7 @@ function FeaturedHobby({
       ref={(el) => {
         (ref as React.MutableRefObject<HTMLElement | null>).current = el;
         if (sectionRef)
-          (sectionRef as React.MutableRefObject<HTMLElement | null>).current =
-            el;
+          (sectionRef as React.MutableRefObject<HTMLElement | null>).current = el;
       }}
       className="py-20 bg-zinc-950"
     >
@@ -490,11 +429,34 @@ function FeaturedHobby({
           >
             <div className="lg:col-span-3 relative h-72 lg:h-auto min-h-[320px]">
               <ImageCarousel images={hobby.images} title={hobby.title} />
-              <div className="absolute top-4 left-4 z-20">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-600/20 text-blue-400 border border-blue-600/30">
-                  {hobby.tag}
-                </span>
-              </div>
+
+              <div className="absolute inset-0 z-10 bg-gradient-to-br from-black/65 via-black/15 to-transparent pointer-events-none" />
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={hobby.tag}
+                  initial={{ opacity: 0, scale: 0.75, y: -6 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.8, y: -4 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.15,
+                    ease: [0.34, 1.56, 0.64, 1],
+                  }}
+                  className="absolute top-4 left-4 z-20"
+                >
+                  <span
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
+                               text-xs font-bold tracking-wide uppercase text-white
+                               bg-zinc-900/80 backdrop-blur-md
+                               border border-white/20
+                               shadow-[0_2px_12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]"
+                  >
+                    
+                    {hobby.tag}
+                  </span>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             <div className="lg:col-span-2 bg-zinc-900 p-8 flex flex-col justify-between">
@@ -555,15 +517,34 @@ function HobbyCard({
       <div className="relative h-52 flex-shrink-0">
         <ImageCarousel images={hobby.images} title={hobby.title} />
 
-        <div className="absolute top-3 left-3 z-20">
+        <div className="absolute inset-0 z-10 bg-gradient-to-br from-black/65 via-black/15 to-transparent pointer-events-none" />
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.75, y: -6 }}
+          animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
+          transition={{
+            duration: 0.4,
+            delay: 0.15 + index * 0.08,
+            ease: [0.34, 1.56, 0.64, 1],
+          }}
+          className="absolute top-3 left-3 z-20"
+        >
           <span
-            className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold
-                           bg-blue-600/20 text-blue-400 border border-blue-600/30"
+            className="inline-flex items-center gap-1.5 px-1 py-1 rounded-full
+                       text-xs tracking-wide uppercase text-white
+                       bg-zinc-900/80 backdrop-blur-md
+                       border border-white/20
+                       shadow-[0_2px_12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]
+                       group-hover:bg-blue-600/90 group-hover:border-blue-400/50
+                       group-hover:shadow-[0_2px_16px_rgba(59,130,246,0.5)]
+                       transition-all duration-300"
           >
+
             {hobby.tag}
           </span>
-        </div>
+        </motion.div>
 
+        {/* Spotlight CTA overlay */}
         <div
           className="absolute inset-0 z-10 flex items-center justify-center
                         bg-zinc-950/0 group-hover:bg-zinc-950/40 transition-colors duration-300"

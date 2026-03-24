@@ -321,10 +321,10 @@ function Hero() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl md:text-7xl font-black text-white leading-none mb-6 tracking-tight"
+            className="text-6xl md:text-6xl font-black text-white leading-none mb-6 tracking-tight"
           >
-            Talk Shows &<br />
-            <span className="text-blue-400">Engagements</span>
+            Keynotes, Conferences &<br />
+            <span className="text-blue-400">Thought Leadership</span>
           </motion.h1>
 
           <motion.p
@@ -393,10 +393,36 @@ function FeaturedTalk({
           >
             <div className="lg:col-span-3 relative h-72 lg:h-auto min-h-[360px]">
               <ImageCarousel images={talk.images} title={talk.purpose} />
-              <div className="absolute top-4 left-4 z-20">
-                <CategoryBadge label={talk.category} />
-              </div>
+
+              <div className="absolute inset-0 z-10 bg-gradient-to-br from-black/65 via-black/15 to-transparent pointer-events-none" />
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={talk.category}
+                  initial={{ opacity: 0, scale: 0.75, y: -6 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.8, y: -4 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.15,
+                    ease: [0.34, 1.56, 0.64, 1], 
+                  }}
+                  className="absolute top-4 left-4 z-20"
+                >
+                  <span
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
+                               text-xs font-bold tracking-wide uppercase text-white
+                               bg-zinc-900/80 backdrop-blur-md
+                               border border-white/20
+                               shadow-[0_2px_12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]"
+                  >
+                    
+                    {talk.category}
+                  </span>
+                </motion.div>
+              </AnimatePresence>
             </div>
+
 
             <div className="lg:col-span-2 bg-zinc-900 p-8 flex flex-col justify-between gap-6">
               <div>
@@ -491,9 +517,32 @@ function TalkCard({
     >
       <div className="relative h-52 flex-shrink-0">
         <ImageCarousel images={talk.images} title={talk.purpose} />
-        <div className="absolute top-3 left-3 z-20">
-          <CategoryBadge label={talk.category} />
-        </div>
+
+        {/* Dark gradient anchor — ensures top-left is always readable */}
+        <div className="absolute inset-0 z-10 bg-gradient-to-br from-black/60 via-black/10 to-transparent pointer-events-none" />
+
+        {/* Category badge — on top of gradient, always readable */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.75, y: -6 }}
+          animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
+          transition={{ duration: 0.4, delay: 0.15 + index * 0.08, ease: [0.34, 1.56, 0.64, 1] }}
+          className="absolute top-3 left-3 z-20"
+        >
+          <span
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
+                       text-xs font-bold tracking-wide uppercase
+                       text-white
+                       bg-zinc-900/80 backdrop-blur-md
+                       border border-white/20
+                       shadow-[0_2px_12px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.05)]
+                       group-hover:bg-blue-600/90 group-hover:border-blue-400/50
+                       group-hover:shadow-[0_2px_16px_rgba(59,130,246,0.5)]
+                       transition-all duration-300"
+          >
+            {talk.category}
+          </span>
+        </motion.div>
+
 
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950/0 group-hover:bg-zinc-950/40 transition-colors duration-300">
           <div
