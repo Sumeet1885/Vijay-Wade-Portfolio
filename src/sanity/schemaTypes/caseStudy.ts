@@ -23,7 +23,7 @@ export const caseStudySchema = {
       name: "heroImage",
       title: "Hero Image",
       type: "image",
-      description: "Upload a 16:9 image (min 800x450)",
+      description: "Image must have a 16:9 aspect ratio (e.g. 800x450, 1600x900)",
       options: {
         hotspot: true,
       },
@@ -31,22 +31,25 @@ export const caseStudySchema = {
         Rule.custom(async (value, context) => {
           if (!value?.asset?._ref) return true;
 
-          const client = context.getClient({ apiVersion: '2023-01-01' });
+          const client = context.getClient({ apiVersion: "2023-01-01" });
 
           const asset = await client.fetch(
             `*[_id == $id][0]{metadata{dimensions}}`,
-            { id: value.asset._ref }
+            { id: value.asset._ref },
           );
 
           const { width, height } = asset.metadata.dimensions;
 
-          if (width < 800 || height < 450) {
-            return "Image must be at least 800x450";
+          const ratio = width / height;
+
+          if (Math.abs(ratio - 16 / 9) > 0.01) {
+            return "Image must have a 16:9 aspect ratio (e.g. 800x450, 1600x900)";
           }
 
           return true;
-        })
-    }, ,
+        }),
+    },
+    ,
     {
       name: "galleryImages",
       title: "Gallery images",
