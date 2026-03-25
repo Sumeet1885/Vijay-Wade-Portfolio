@@ -18,12 +18,11 @@ import {
   Briefcase,
   Clock,
 } from "lucide-react";
-import { SEO } from "../../seo/SEO.tsx";
+import { SEO } from "../../seo/SEO";
 import { PortableTextContent } from "../../components/PortableTextContent";
 import { useCaseStudy } from "../../hooks/useCaseStudy";
 import { urlFor } from "../../lib/sanityClient";
-import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
-import type { PortableTextBlock } from "../../types/blog";
+import type { PortableTextBlock, SanityImageSource } from "../../types/blog";
 
 type Stats = Record<string, string | number>;
 
@@ -108,9 +107,8 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
                   e.stopPropagation();
                   setActive(i);
                 }}
-                className={`h-1.5 rounded-full transition-all duration-200 ${
-                  i === active ? "bg-blue-400 w-4" : "bg-zinc-600 w-1.5"
-                }`}
+                className={`h-1.5 rounded-full transition-all duration-200 ${i === active ? "bg-blue-400 w-4" : "bg-zinc-600 w-1.5"
+                  }`}
               />
             ))}
           </div>
@@ -165,6 +163,7 @@ export function CaseStudyDetailPage() {
     error: string | null;
   };
 
+
   if (loading) return <LoadingSkeleton />;
 
   if (error)
@@ -212,16 +211,15 @@ export function CaseStudyDetailPage() {
 
   const date = caseStudy.publishedAt
     ? new Date(caseStudy.publishedAt).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
     : null;
 
   const heroImageUrl = caseStudy.heroImage
-    ? (urlFor(caseStudy.heroImage) as any)?.width(1200).height(640).url()
+    ? `${urlFor(caseStudy.heroImage).width(1200).height(640).url()}&v=${caseStudy.publishedAt}`
     : null;
-
   return (
     <div className="min-h-screen bg-zinc-900 pt-24 pb-20">
       <SEO
@@ -334,7 +332,12 @@ export function CaseStudyDetailPage() {
                 src={heroImageUrl}
                 alt={caseStudy.title}
                 className="w-full h-auto object-cover"
-                style={{ maxHeight: "560px" }}
+
+                style={{
+                  maxHeight: "560px",
+                  aspectRatio: "16 / 9"
+
+                }}
               />
             </motion.div>
           )}
@@ -355,6 +358,7 @@ export function CaseStudyDetailPage() {
               </div>
             </motion.section>
           )}
+
 
           {caseStudy.stats && STAT_KEYS.length > 0 && (
             <motion.section

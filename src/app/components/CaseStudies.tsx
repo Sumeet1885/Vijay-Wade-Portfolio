@@ -61,17 +61,17 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
 
   const date = item.publishedAt
     ? new Date(item.publishedAt).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "short",
-      })
+      year: "numeric",
+      month: "short",
+    })
     : null;
 
   const parsedSolution = item.solution
     ? item.solution
-        .split(/(?:\. +|\n+|; *)/)
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .slice(0, 5)
+      .split(/(?:\. +|\n+|; *)/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 5)
     : [];
 
   return (
@@ -91,10 +91,11 @@ function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
               <img
                 src={urlFor(item.heroImage)?.url()}
                 alt={item.title}
-                width={900}
-                height={700}
                 className="w-full h-full object-cover"
                 loading="lazy"
+                style={{
+                  aspectRatio: "16 / 9"
+                }}
               />
             ) : (
               <div className="w-full h-full bg-zinc-800" />

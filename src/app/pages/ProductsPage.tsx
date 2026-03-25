@@ -4,6 +4,7 @@ import { SEO } from "../../seo/SEO.tsx";
 import { useAiProducts } from "../../hooks/useAiProducts";
 import { urlFor } from "../../lib/sanityClient";
 import { ArrowRight, Briefcase, Calendar, Sparkles } from "lucide-react";
+import { aspectRatio } from "motion/react";
 
 interface AiProduct {
   _id: string;
@@ -105,13 +106,14 @@ function ProductCard({
     <Reveal delay={delay} className="w-full h-full">
       <article className="group flex flex-col h-full bg-zinc-950 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-zinc-800 hover:border-blue-600/50">
         <Link to={`/ai-products/${item.slug}`} className="flex flex-col flex-1 h-full">
-          <div className="relative h-56 shrink-0 overflow-hidden">
+          <div className="relative h-56 shrink-0 overflow-hidden "
+          style={{aspectRatio: "16 / 9"}}>
             {item.heroImage ? (
               <img
                 src={urlFor(item.heroImage)?.url()}
                 alt={item.title}
-                width={600}
-                height={600}
+                width={500}
+                height={500}
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />

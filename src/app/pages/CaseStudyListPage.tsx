@@ -61,7 +61,7 @@ function useInView(threshold = 0.2) {
 function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
   const { ref, visible } = useInView();
   const stats = item.stats;
-
+  
   const date = item.publishedAt
     ? new Date(item.publishedAt).toLocaleDateString("en-US", {
         year: "numeric",
@@ -278,9 +278,7 @@ export function CaseStudyListPage() {
           {loading
             ? Array.from({ length: 3 }).map((_, i) => <SkeletonCard key={i} />)
             : caseStudies.map((item, i) => (
-                <Link key={item._id} to={`/case-studies/${item.slug}`}>
-                  <CaseStudyCard key={item._id} item={item} index={i} />
-                </Link>
+                <CaseStudyCard key={item._id} item={item} index={i} />
               ))}
         </div>
 
