@@ -24,7 +24,32 @@ export const aiProductSchema = {
       name: "heroImage",
       title: "Hero image",
       type: "image",
-      options: { hotspot: true },
+      description:
+        "Image must have a 3:2 aspect ratio (e.g. 1200x800, 1500x1000)",
+      options: {
+        hotspot: true,
+      },
+      validation: (Rule) =>
+        Rule.custom(async (value, context) => {
+          if (!value?.asset?._ref) return true;
+
+          const client = context.getClient({ apiVersion: "2023-01-01" });
+
+          const asset = await client.fetch(
+            `*[_id == $id][0]{metadata{dimensions}}`,
+            { id: value.asset._ref },
+          );
+
+          const { width, height } = asset.metadata.dimensions;
+
+          const ratio = width / height;
+
+          if (Math.abs(ratio - 3 / 2) > 0.01) {
+            return "Image must have a 3:2 aspect ratio (e.g. 1200x800, 1500x1000)";
+          }
+
+          return true;
+        }),
     },
     {
       name: "galleryImages",
