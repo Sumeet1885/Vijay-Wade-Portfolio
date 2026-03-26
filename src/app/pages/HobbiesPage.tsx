@@ -334,13 +334,43 @@ function Hero() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <button
-                        onClick={handleBack}
-            className="inline-flex items-center gap-2 text-zinc-400 hover:text-blue-400 transition-colors text-sm"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Portfolio
-          </button>
+          <motion.button
+  onClick={handleBack}
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.96 }}
+  className="group relative inline-flex items-center gap-2.5 px-6 py-2.5
+             overflow-hidden rounded-xl text-sm font-medium cursor-pointer
+             border border-blue-500/30 text-blue-400
+             hover:text-blue-100 hover:border-blue-400
+             transition-colors duration-250"
+  style={{
+    boxShadow: "0 0 0 0 transparent",
+  }}
+  whileHover={{
+    scale: 1.05,
+    boxShadow: "0 0 18px 3px rgba(55,138,221,0.35), 0 0 6px 1px rgba(24,95,165,0.4), inset 0 0 12px 0px rgba(55,138,221,0.12)",
+  }}
+  whileTap={{
+    scale: 0.96,
+    boxShadow: "0 0 28px 6px rgba(55,138,221,0.5), inset 0 0 16px 2px rgba(55,138,221,0.2)",
+  }}
+  transition={{ type: "spring", stiffness: 400, damping: 20 }}
+>
+  {/* inner blue wash on hover */}
+  <span className="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-blue-400/15 
+                   opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+  {/* arrow slides left on hover */}
+  <motion.span
+    className="relative z-10 flex items-center"
+    whileHover={{ x: -3 }}
+    transition={{ type: "spring", stiffness: 400, damping: 18 }}
+  >
+    <ArrowLeft className="w-4 h-4" />
+  </motion.span>
+
+  <span className="relative z-10">Back to Portfolio</span>
+</motion.button>
         </motion.div>
 
         <div className="max-w-3xl">

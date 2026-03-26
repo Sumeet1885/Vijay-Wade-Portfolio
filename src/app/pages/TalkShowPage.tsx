@@ -16,7 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router";
-import {Images} from "../../assets/image"
+import { Images } from "../../assets/image";
 
 type TalkCategory = "All" | "Keynote" | "Panel" | "Workshop" | "Podcast";
 
@@ -56,10 +56,7 @@ const TALKS: Talk[] = [
     year: 2024,
     summary:
       "Delivered the opening keynote to 2,400+ global agile practitioners exploring how generative AI is reshaping product ownership, sprint planning, and the very definition of 'done' in modern software delivery.",
-    images: [
-      Images.TalkShow.Talk1.A,
-      Images.TalkShow.Talk1.B,
-    ],
+    images: [Images.TalkShow.Talk1.A, Images.TalkShow.Talk1.B],
     tags: ["AI", "Agile", "Product Ownership"],
     attendees: "2,400+",
     featured: true,
@@ -78,7 +75,6 @@ const TALKS: Talk[] = [
       Images.TalkShow.Talk2.A,
       Images.TalkShow.Talk2.B,
       Images.TalkShow.Talk2.C,
-
     ],
     tags: ["Scrum", "Enterprise", "Scaling"],
     attendees: "1,800+",
@@ -93,9 +89,7 @@ const TALKS: Talk[] = [
     year: 2023,
     summary:
       "Led a hands-on full-day workshop guiding 120 senior project managers through a proprietary transformation roadmapping framework — producing live artefacts organisations could implement immediately.",
-    images: [
-      Images.TalkShow.Talk3.A,
-    ],
+    images: [Images.TalkShow.Talk3.A],
     tags: ["PMI", "Transformation", "Workshop"],
     attendees: "120",
   },
@@ -280,9 +274,9 @@ function ImageCarousel({ images, title }: { images: string[]; title: string }) {
 function Hero() {
   const navigate = useNavigate();
   const handleBack = () => {
-      sessionStorage.setItem("scrollTarget", 'explore');
-      navigate("/")
-  }
+    sessionStorage.setItem("scrollTarget", "explore");
+    navigate("/");
+  };
 
   return (
     <section className="relative pt-28 pb-20 bg-zinc-950 overflow-hidden">
@@ -305,13 +299,45 @@ function Hero() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <button
+          <motion.button
             onClick={handleBack}
-            className="inline-flex items-center gap-2 text-zinc-400 hover:text-blue-400 transition-colors text-sm"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.96 }}
+            className="group relative inline-flex items-center gap-2.5 px-6 py-2.5
+             overflow-hidden rounded-xl text-sm font-medium cursor-pointer
+             border border-blue-500/30 text-blue-400
+             hover:text-blue-100 hover:border-blue-400
+             transition-colors duration-250"
+            style={{
+              boxShadow: "0 0 0 0 transparent",
+            }}
+            whileHover={{
+              scale: 1.05,
+              boxShadow:
+                "0 0 18px 3px rgba(55,138,221,0.35), 0 0 6px 1px rgba(24,95,165,0.4), inset 0 0 12px 0px rgba(55,138,221,0.12)",
+            }}
+            whileTap={{
+              scale: 0.96,
+              boxShadow:
+                "0 0 28px 6px rgba(55,138,221,0.5), inset 0 0 16px 2px rgba(55,138,221,0.2)",
+            }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
           >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Portfolio
-          </button>
+            <span
+              className="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-blue-400/15 
+                   opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            />
+
+            <motion.span
+              className="relative z-10 flex items-center"
+              whileHover={{ x: -3 }}
+              transition={{ type: "spring", stiffness: 400, damping: 18 }}
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </motion.span>
+
+            <span className="relative z-10">Back to Portfolio</span>
+          </motion.button>
         </motion.div>
 
         <div className="max-w-3xl">
@@ -411,7 +437,7 @@ function FeaturedTalk({
                   transition={{
                     duration: 0.4,
                     delay: 0.15,
-                    ease: [0.34, 1.56, 0.64, 1], 
+                    ease: [0.34, 1.56, 0.64, 1],
                   }}
                   className="absolute top-4 left-4 z-20"
                 >
@@ -422,13 +448,11 @@ function FeaturedTalk({
                                border border-white/20
                                shadow-[0_2px_12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]"
                   >
-                    
                     {talk.category}
                   </span>
                 </motion.div>
               </AnimatePresence>
             </div>
-
 
             <div className="lg:col-span-2 bg-zinc-900 p-8 flex flex-col justify-between gap-6">
               <div>
@@ -531,7 +555,11 @@ function TalkCard({
         <motion.div
           initial={{ opacity: 0, scale: 0.75, y: -6 }}
           animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
-          transition={{ duration: 0.4, delay: 0.15 + index * 0.08, ease: [0.34, 1.56, 0.64, 1] }}
+          transition={{
+            duration: 0.4,
+            delay: 0.15 + index * 0.08,
+            ease: [0.34, 1.56, 0.64, 1],
+          }}
           className="absolute top-3 left-3 z-20"
         >
           <span
@@ -548,7 +576,6 @@ function TalkCard({
             {talk.category}
           </span>
         </motion.div>
-
 
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950/0 group-hover:bg-zinc-950/40 transition-colors duration-300">
           <div
@@ -717,7 +744,7 @@ function AwardCard({
         style={{ aspectRatio: "9 / 14" }}
       >
         <img
-        loading="lazy"
+          loading="lazy"
           src={award.image}
           alt={award.title}
           className="absolute inset-0 w-full h-full object-cover object-center
