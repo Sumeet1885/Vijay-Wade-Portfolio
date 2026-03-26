@@ -18,7 +18,7 @@ import {
   BarChart2,
 } from "lucide-react";
 import React from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {Images} from "../../assets/image"
 
 
@@ -308,6 +308,11 @@ function ImageCarousel({ images, title }: { images: string[]; title: string }) {
 
 
 function Hero() {
+    const navigate = useNavigate();
+  const handleBack = () => {
+      sessionStorage.setItem("scrollTarget", 'explore');
+      navigate("/")
+  }
   return (
     <section className="relative pt-28 pb-20 bg-zinc-950 overflow-hidden">
       <div
@@ -329,13 +334,13 @@ function Hero() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <Link
-            to="/"
+          <button
+                        onClick={handleBack}
             className="inline-flex items-center gap-2 text-zinc-400 hover:text-blue-400 transition-colors text-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Portfolio
-          </Link>
+          </button>
         </motion.div>
 
         <div className="max-w-3xl">
