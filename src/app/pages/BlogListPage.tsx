@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { useBlogs } from "../../hooks/useBlogs";
 import { urlFor } from "../../lib/sanityClient";
 import { SEO } from "../../seo/SEO";
+import {BlogCard} from "../components/ui/BlogCard"
 
 interface Blog {
   _id: string;
@@ -16,7 +17,7 @@ interface Blog {
   readTime?: string;
   isExternal?: boolean;
   externalUrl?: string;
-  mainImage?: unknown;
+  mainImage?: object;
 }
 
 const fmtDate = (iso?: string) =>
@@ -45,83 +46,80 @@ function InfiniteSentinel({ onVisible }: { onVisible: () => void }) {
   return <div ref={ref} />;
 }
 
-interface BlogCardProps {
-  blog: Blog;
-  isExternal?: boolean;
-}
 
-function BlogCard({ blog, isExternal }: BlogCardProps) {
-  const date = fmtDate(blog.publishedAt);
 
-  return (
-    <>
-      <div className="relative aspect-video overflow-hidden shrink-0">
-        {blog.mainImage ? (
-          <img
-            src={urlFor(blog.mainImage)?.url()}
-            alt={blog.title}
-            width={800}
-            height={500}
-            loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-full bg-zinc-900" />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"></div>
+// function BlogCard({ blog, isExternal }: BlogCardProps) {
+//   const date = fmtDate(blog.publishedAt);
 
-        {blog.blogSubject && (
-          <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
-            <span className="px-2.5 py-1 sm:px-3 sm:py-1 bg-blue-600 text-white text-xs sm:text-sm font-semibold rounded-full">
-              {blog.blogSubject}
-            </span>
-          </div>
-        )}
+//   return (
+//     <>
+//       <div className="relative aspect-video overflow-hidden shrink-0">
+//         {blog.mainImage ? (
+//           <img
+//             src={urlFor(blog.mainImage)?.url()}
+//             alt={blog.title}
+//             width={800}
+//             height={500}
+//             loading="lazy"
+//             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+//           />
+//         ) : (
+//           <div className="w-full h-full bg-zinc-900" />
+//         )}
+//         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"></div>
 
-        {isExternal && (
-          <div className="absolute top-3 right-3 sm:top-4 sm:right-4">
-            <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 bg-zinc-900/80 backdrop-blur text-white text-xs sm:text-sm font-semibold rounded-full">
-              <ExternalLink className="w-3 h-3" />
-              External
-            </div>
-          </div>
-        )}
-      </div>
+//         {blog.blogSubject && (
+//           <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+//             <span className="px-2.5 py-1 sm:px-3 sm:py-1 bg-blue-600 text-white text-xs sm:text-sm font-semibold rounded-full">
+//               {blog.blogSubject}
+//             </span>
+//           </div>
+//         )}
 
-      <div className="p-4 sm:p-5 lg:p-6 flex flex-col flex-1">
-        <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-zinc-400 mb-2 sm:mb-3">
-          {date && (
-            <div className="flex items-center gap-1">
-              <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
-              <span>{date}</span>
-            </div>
-          )}
-          {blog.readTime && (
-            <div className="flex items-center gap-1">
-              <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
-              <span>{blog.readTime}</span>
-            </div>
-          )}
-        </div>
+//         {isExternal && (
+//           <div className="absolute top-3 right-3 sm:top-4 sm:right-4">
+//             <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 bg-zinc-900/80 backdrop-blur text-white text-xs sm:text-sm font-semibold rounded-full">
+//               <ExternalLink className="w-3 h-3" />
+//               External
+//             </div>
+//           </div>
+//         )}
+//       </div>
 
-        <h3 className="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-blue-400 transition-colors line-clamp-2">
-          {blog.title}
-        </h3>
+//       <div className="p-4 sm:p-5 lg:p-6 flex flex-col flex-1">
+//         <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-zinc-400 mb-2 sm:mb-3">
+//           {date && (
+//             <div className="flex items-center gap-1">
+//               <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
+//               <span>{date}</span>
+//             </div>
+//           )}
+//           {blog.readTime && (
+//             <div className="flex items-center gap-1">
+//               <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
+//               <span>{blog.readTime}</span>
+//             </div>
+//           )}
+//         </div>
 
-        {blog.excerpt && (
-          <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
-            {blog.excerpt}
-          </p>
-        )}
+//         <h3 className="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-blue-400 transition-colors line-clamp-2">
+//           {blog.title}
+//         </h3>
 
-        <div className="flex items-center text-blue-400 text-xs sm:text-sm font-semibold group-hover:gap-2 transition-all mt-auto pt-4">
-          {isExternal ? "Read on External Site" : "Read Full Article"}
-          <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </div>
-    </>
-  );
-}
+//         {blog.excerpt && (
+//           <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
+//             {blog.excerpt}
+//           </p>
+//         )}
+
+//         <div className="flex items-center text-blue-400 text-xs sm:text-sm font-semibold group-hover:gap-2 transition-all mt-auto pt-4">
+//           {isExternal ? "Read on External Site" : "Read Full Article"}
+//           <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+//         </div>
+//       </div>
+//     </>
+//   );
+// }
 
 function SkeletonCard() {
   return (
@@ -228,11 +226,11 @@ export function BlogListPage() {
                     rel="noopener noreferrer"
                     className="flex flex-col flex-1 h-full"
                   >
-                    <BlogCard blog={blog} isExternal />
+                    <BlogCard item={blog} index={index} />
                   </a>
                 ) : (
                   <Link to={`/blog/${blog.slug}`} className="flex flex-col flex-1 h-full">
-                    <BlogCard blog={blog} />
+                    <BlogCard item={blog} index={index} />
                   </Link>
                 )}
               </motion.article>

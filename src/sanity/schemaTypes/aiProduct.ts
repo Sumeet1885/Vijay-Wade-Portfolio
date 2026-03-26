@@ -25,7 +25,7 @@ export const aiProductSchema = {
       title: "Hero image",
       type: "image",
       description:
-        "Image must have a 3:2 aspect ratio (e.g. 1200x800, 1500x1000)",
+        "Image must be exactly 1600x900 pixels",
       options: {
         hotspot: true,
       },
@@ -42,10 +42,8 @@ export const aiProductSchema = {
 
           const { width, height } = asset.metadata.dimensions;
 
-          const ratio = width / height;
-
-          if (Math.abs(ratio - 3 / 2) > 0.01) {
-            return "Image must have a 3:2 aspect ratio (e.g. 1200x800, 1500x1000)";
+          if (width !== 1600 || height !== 900) {
+            return "Image must be exactly 1600x900 pixels";
           }
 
           return true;

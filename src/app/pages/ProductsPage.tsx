@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Link } from "react-router";
-import { SEO } from "../../seo/SEO.tsx";
+
+import { SEO } from "../../seo/SEO";
 import { useAiProducts } from "../../hooks/useAiProducts";
-import { urlFor } from "../../lib/sanityClient";
-import { ArrowRight, Briefcase, Calendar, Sparkles } from "lucide-react";
-import { aspectRatio } from "motion/react";
+import { Sparkles } from "lucide-react";
+import {ProductCard} from "../components/ui/ProductCard.js"
 
 interface AiProduct {
   _id: string;
@@ -17,200 +16,11 @@ interface AiProduct {
   shortSummary?: string;
   technologiesUsed?: string[];
   status?: string;
-  heroImage?: unknown;
+  heroImage?: object;
 }
 
-const fmtDate = (iso?: string) =>
-  iso
-    ? new Date(iso).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    })
-    : null;
 
-function Reveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setOn(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.06 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        transitionDelay: `${delay}ms`,
-        opacity: on ? 1 : 0,
-        transform: on ? "translateY(0)" : "translateY(50px)",
-        transition: "opacity 0.6s ease, transform 0.6s ease",
-      }}
-    >
-      {children}
-    </div>
-  );
-}
 
-function StatusPill({ status }: { status?: string }) {
-  if (!status) return null;
-  const color =
-    status === "Live"
-      ? "bg-emerald-400"
-      : status === "Beta"
-        ? "bg-amber-400"
-        : "bg-cyan-400";
-  return (
-    <span className="inline-flex items-center gap-1.5">
-      <span
-        className={`w-1.5 h-1.5 rounded-full ${color} ${status === "Live" ? "animate-pulse" : ""}`}
-      />
-      <span className="text-[10px] tracking-[0.3em] uppercase text-zinc-500 font-semibold">
-        {status}
-      </span>
-    </span>
-  );
-}
-
-function ProductCard({
-  item,
-  index,
-  delay,
-}: {
-  item: AiProduct;
-  index: number;
-  delay: number;
-}) {
-  const date = fmtDate(item.publishedAt);
-
-  return (
-    <Reveal delay={delay} className="w-full h-full">
-      <article className="group flex flex-col h-full bg-zinc-950 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-zinc-800 hover:border-blue-600/50">
-        <Link to={`/ai-products/${item.slug}`} className="flex flex-col flex-1 h-full">
-          <div className="relative h-56 shrink-0 overflow-hidden "
-          style={{aspectRatio: "16 / 9"}}>
-            {item.heroImage ? (
-              <img
-                src={urlFor(item.heroImage)?.url()}
-                alt={item.title}
-                width={500}
-                height={500}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-            ) : (
-              <div className="w-full h-full bg-zinc-900 flex items-center justify-center">
-                <div
-                  className="absolute inset-0 opacity-[0.05]"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(rgba(34,211,238,1) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,1) 1px,transparent 1px)",
-                    backgroundSize: "32px 32px",
-                  }}
-                />
-              </div>
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent" />
-
-            <div className="absolute top-4 left-4">
-              <div className="flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-sm font-bold rounded-full">
-                <Sparkles className="w-4 h-4" />
-                AI POWERED
-              </div>
-            </div>
-
-            {item.productType && (
-              <div className="absolute top-4 right-4">
-                <span className="px-3 py-1 bg-zinc-900/80 backdrop-blur text-zinc-200 text-sm font-semibold rounded-full">
-                  {item.productType}
-                </span>
-              </div>
-            )}
-          </div>
-
-          <div className="p-6 flex flex-col flex-1">
-            <div className="flex items-center gap-4 text-sm text-zinc-400 mb-3">
-              {item.productName && (
-                <div className="flex items-center gap-1">
-                  <Briefcase className="w-4 h-4" />
-                  <span>{item.productName}</span>
-                </div>
-              )}
-              {date && (
-                <div className="flex items-center gap-1">
-                  <Calendar className="w-4 h-4" />
-                  <span>{date}</span>
-                </div>
-              )}
-            </div>
-
-            <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors line-clamp-2">
-              {item.title}
-            </h3>
-
-            {item.productPurpose && (
-              <p className="text-base text-cyan-400 mb-3 font-semibold line-clamp-2">
-                {item.productPurpose}
-              </p>
-            )}
-
-            {item.shortSummary && (
-              <p className="text-zinc-300 leading-relaxed mb-4 line-clamp-3">
-                {item.shortSummary}
-              </p>
-            )}
-
-            <div className="mt-auto pt-4 border-t border-zinc-800/50">
-              <StatusPill status={item.status} />
-
-              {item.technologiesUsed && item.technologiesUsed.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-4 mt-4">
-                  {item.technologiesUsed.slice(0, 4).map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-1 bg-blue-600/10 border border-blue-600/30 text-blue-400 text-xs rounded"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {item.technologiesUsed.length > 4 && (
-                    <span className="px-2 py-1 text-zinc-400 text-xs">
-                      +{item.technologiesUsed.length - 4} more
-                    </span>
-                  )}
-                </div>
-              )}
-
-              <div className="flex items-center text-blue-400 font-semibold group-hover:gap-2 transition-all mt-2">
-                View Full Case Study
-                <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </div>
-          </div>
-        </Link>
-      </article>
-    </Reveal>
-  );
-}
 
 function SkeletonCard() {
   return (
@@ -325,12 +135,7 @@ export default function ProductsPage() {
         {allProducts.length > 0 && (
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {allProducts.map((item, i) => (
-              <ProductCard
-                key={item._id}
-                item={item}
-                index={i}
-                delay={(i % 2) * 75}
-              />
+              <ProductCard key={item._id} item={item} index={i} />
             ))}
           </div>
         )}

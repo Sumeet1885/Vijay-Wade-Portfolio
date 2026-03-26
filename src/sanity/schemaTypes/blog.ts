@@ -25,7 +25,7 @@ export const blogSchema = {
       title: "Main image",
       type: "image",
       description:
-        "Image must have a 3:2 aspect ratio (e.g. 1200x800, 1500x1000)",
+        "Image must be exactly 1200x800 pixels",
       options: {
         hotspot: true,
       },
@@ -42,10 +42,8 @@ export const blogSchema = {
 
           const { width, height } = asset.metadata.dimensions;
 
-          const ratio = width / height;
-
-          if (Math.abs(ratio - 3 / 2) > 0.01) {
-            return "Image must have a 3:2 aspect ratio (e.g. 1200x800, 1500x1000)";
+          if (width !== 1200 || height !== 800) {
+            return "Image must be exactly 1200x800 pixels";
           }
 
           return true;

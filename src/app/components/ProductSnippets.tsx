@@ -2,7 +2,9 @@ import { Link } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { usePopularAiProducts } from "../../hooks/useAiProducts";
 import { urlFor } from "../../lib/sanityClient";
-import { ArrowRight, Briefcase, Calendar, Sparkles } from "lucide-react";
+import { ArrowRight,Sparkles } from "lucide-react";
+
+import {ProductCard} from "../components/ui/ProductCard"
 
 function useInView(threshold = 0.2) {
   const ref = useRef<HTMLDivElement>(null);
@@ -23,123 +25,6 @@ function useInView(threshold = 0.2) {
     return () => obs.disconnect();
   }, [threshold]);
   return { ref, visible };
-}
-
-type AiProduct = {
-  _id: string;
-  title: string;
-  slug: string;
-  publishedAt?: string;
-  productType?: string;
-  productPurpose?: string;
-  productName?: string;
-  shortSummary?: string;
-  technologiesUsed?: string[];
-  heroImage?: object;
-};
-
-function ProductCard({ item, index }: { item: AiProduct; index: number }) {
-  const { ref, visible } = useInView();
-
-  const date = item.publishedAt
-    ? new Date(item.publishedAt).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "short",
-      })
-    : null;
-
-  return (
-    <article
-      ref={ref}
-      className="group bg-zinc-950 rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-zinc-800 hover:border-blue-600/50"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(50px)",
-        transition: `opacity 0.6s ${index * 0.1}s ease, transform 0.6s ${index * 0.1}s ease`,
-      }}
-    >
-      <Link to={`/ai-products/${item.slug}`} className="block">
-        <div className="relative h-48 overflow-hidden">
-          {item.heroImage ? (
-            <img
-              src={urlFor(item.heroImage)?.url()}
-              alt={item.title}
-              width={800}
-              height={500}
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              loading="lazy"
-            />
-          ) : (
-            <div className="w-full h-full bg-zinc-800" />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/70 to-transparent" />
-
-          <div className="absolute top-4 left-4">
-            <div className="flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-xs font-bold rounded-full">
-              <Sparkles className="w-3 h-3" />
-              AI POWERED
-            </div>
-          </div>
-
-          {item.productType && (
-            <div className="absolute top-4 right-4">
-              <span className="px-3 py-1 bg-zinc-900/80 backdrop-blur text-zinc-200 text-xs font-semibold rounded-full">
-                {item.productType}
-              </span>
-            </div>
-          )}
-        </div>
-
-        <div className="p-6">
-          <div className="flex items-center gap-4 text-sm text-zinc-400 mb-3">
-            {item.productName && (
-              <div className="flex items-center gap-1">
-                <Briefcase className="w-4 h-4" />
-                <span>{item.productName}</span>
-              </div>
-            )}
-            {date && (
-              <div className="flex items-center gap-1">
-                <Calendar className="w-4 h-4" />
-                <span>{date}</span>
-              </div>
-            )}
-          </div>
-
-          <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
-            {item.title}
-          </h3>
-
-          {item.productPurpose && (
-            <p className="text-sm text-cyan-400 mb-3 font-semibold">
-              {item.productPurpose}
-            </p>
-          )}
-
-          {item.shortSummary && (
-            <p className="text-zinc-300 leading-relaxed mb-4 line-clamp-3">
-              {item.shortSummary}
-            </p>
-          )}
-
-          {item.technologiesUsed && item.technologiesUsed.length > 0 && (
-            <div className="grid grid-cols-2 gap-2 mb-4 p-3 bg-zinc-900/50 rounded-lg">
-              {item.technologiesUsed.slice(0, 2).map((tech, idx) => (
-                <div key={idx} className="text-center">
-                  <div className="text-sm font-bold text-blue-400">{tech}</div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <div className="flex items-center text-blue-400 font-semibold group-hover:gap-2 transition-all">
-            View Details
-            <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-          </div>
-        </div>
-      </Link>
-    </article>
-  );
 }
 
 function SkeletonCard() {
