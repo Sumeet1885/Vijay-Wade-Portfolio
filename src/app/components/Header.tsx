@@ -19,12 +19,6 @@ export function Header() {
   ];
 
   const scrollToSectionOnPage = (sectionId: string) => {
-    // Special handling for contact — always scroll on current page
-    if (sectionId === "contact") {
-      scrollToContactOnPage();
-      return;
-    }
-
     const el = document.getElementById(sectionId);
     if (el) {
       const top = el.getBoundingClientRect().top + window.scrollY - 30;
@@ -33,7 +27,6 @@ export function Header() {
   };
 
   const scrollToContactOnPage = () => {
-    // Scroll to the very bottom to trigger lazy sections, then settle on contact
     window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
 
     let lastHeight = document.body.scrollHeight;
@@ -67,27 +60,32 @@ export function Header() {
     setTimeout(waitForStable, 100);
   };
 
-  const handleNavClick = (sectionId: string) => {
-    setMobileMenuOpen(false);
-
+  const handleNavClick = (sectionId: string, isMobile = false) => {
     const isOnHome = location.pathname === "/";
 
+    // Close mobile menu first
+    setMobileMenuOpen(false);
+
+    // On mobile, wait for the menu close animation (~300ms) to finish
+    // before scrolling — prevents layout shift from interrupting the scroll
+    const delay = isMobile ? 350 : 0;
+
     if (isOnHome) {
-      // Already on home — scroll directly to the right place
-      if (sectionId === "home") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (sectionId === "contact") {
-        scrollToContactOnPage();
-      } else {
-        scrollToSectionOnPage(sectionId);
-      }
+      setTimeout(() => {
+        if (sectionId === "home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (sectionId === "contact") {
+          scrollToContactOnPage();
+        } else {
+          scrollToSectionOnPage(sectionId);
+        }
+      }, delay);
     } else {
-      // On any other route — navigate to home, then scroll to section
-      // For "home" nav item, just navigate to "/" with no target (scrolls to top)
+      // On a different route — store target, navigate home, Home.tsx scrolls on mount
       if (sectionId !== "home") {
         sessionStorage.setItem("scrollTarget", sectionId);
       }
-      navigate("/");
+      setTimeout(() => navigate("/"), delay);
     }
   };
 
@@ -115,7 +113,7 @@ export function Header() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <button
-                  onClick={() => handleNavClick(item.href)}
+                  onClick={() => handleNavClick(item.href, false)}
                   className="text-zinc-300 hover:text-white transition-colors cursor-pointer bg-transparent border-none p-0"
                 >
                   {item.label}
@@ -140,13 +138,14 @@ export function Header() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
               className="md:hidden overflow-hidden"
             >
               <div className="py-4 space-y-4">
                 {navItems.map((item) => (
                   <button
                     key={item.href}
-                    onClick={() => handleNavClick(item.href)}
+                    onClick={() => handleNavClick(item.href, true)}
                     className="block w-full text-left text-zinc-300 hover:text-white transition-colors cursor-pointer"
                   >
                     {item.label}
