@@ -1,26 +1,95 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Link, useLocation } from "react-router";
-import { useScrollToSection } from "../hooks/useScrollToSection";
+import { Link, useNavigate, useLocation } from "react-router";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const { scrollToSection, scrollToTop } = useScrollToSection();
   const navItems = [
-    { label: "Home", href: "#home", path: "/" },
-    { label: "About", href: "#about", path: "/" },
-    { label: "Services", href: "#services", path: "/" },
-    { label: "Case Studies", href: "#case-studies", path: "/" },
-    {
-      label: "AI Products",
-      href: "#ai-products",
-      path: "/",
-    },
-    { label: "Blogs", href: "#blog-snippets", path: "/" },
-    { label: "Contact", href: "#contact", path: "/" },
+    { label: "Home", href: "home" },
+    { label: "About", href: "about" },
+    { label: "Services", href: "services" },
+    { label: "Case Studies", href: "case-studies" },
+    { label: "AI Products", href: "ai-products" },
+    { label: "Blogs", href: "blog-snippets" },
+    { label: "Contact", href: "contact" },
   ];
+
+  const scrollToSectionOnPage = (sectionId: string) => {
+    // Special handling for contact — always scroll on current page
+    if (sectionId === "contact") {
+      scrollToContactOnPage();
+      return;
+    }
+
+    const el = document.getElementById(sectionId);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 30;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
+  const scrollToContactOnPage = () => {
+    // Scroll to the very bottom to trigger lazy sections, then settle on contact
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+
+    let lastHeight = document.body.scrollHeight;
+    let stableCount = 0;
+
+    const waitForStable = () => {
+      const currentHeight = document.body.scrollHeight;
+      window.scrollTo({ top: currentHeight, behavior: "instant" });
+
+      if (currentHeight === lastHeight) {
+        stableCount++;
+      } else {
+        stableCount = 0;
+        lastHeight = currentHeight;
+      }
+
+      if (stableCount >= 3) {
+        const el = document.getElementById("contact");
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 30;
+          window.scrollTo({ top: 0, behavior: "instant" });
+          requestAnimationFrame(() => {
+            window.scrollTo({ top, behavior: "smooth" });
+          });
+        }
+      } else {
+        setTimeout(waitForStable, 150);
+      }
+    };
+
+    setTimeout(waitForStable, 100);
+  };
+
+  const handleNavClick = (sectionId: string) => {
+    setMobileMenuOpen(false);
+
+    const isOnHome = location.pathname === "/";
+
+    if (isOnHome) {
+      // Already on home — scroll directly to the right place
+      if (sectionId === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (sectionId === "contact") {
+        scrollToContactOnPage();
+      } else {
+        scrollToSectionOnPage(sectionId);
+      }
+    } else {
+      // On any other route — navigate to home, then scroll to section
+      // For "home" nav item, just navigate to "/" with no target (scrolls to top)
+      if (sectionId !== "home") {
+        sessionStorage.setItem("scrollTarget", sectionId);
+      }
+      navigate("/");
+    }
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-zinc-900/80 backdrop-blur-lg border-b border-zinc-800">
@@ -36,6 +105,7 @@ export function Header() {
             </Link>
           </motion.div>
 
+          {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item, index) => (
               <motion.div
@@ -44,25 +114,17 @@ export function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                {item.isRoute ? (
-                  <Link
-                    to={item.href}
-                    className="text-zinc-300 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <button
-                    onClick={() => scrollToSection(item.href, item.path)}
-                    className="text-zinc-300 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </button>
-                )}
+                <button
+                  onClick={() => handleNavClick(item.href)}
+                  className="text-zinc-300 hover:text-white transition-colors cursor-pointer bg-transparent border-none p-0"
+                >
+                  {item.label}
+                </button>
               </motion.div>
             ))}
           </div>
 
+          {/* Mobile Menu Toggle */}
           <button
             className="md:hidden text-white"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -71,6 +133,7 @@ export function Header() {
           </button>
         </div>
 
+        {/* Mobile Nav */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -81,24 +144,13 @@ export function Header() {
             >
               <div className="py-4 space-y-4">
                 {navItems.map((item) => (
-                  <div key={item.href}>
-                    {item.isRoute ? (
-                      <Link
-                        to={item.href}
-                        onClick={() => scrollToTop(item.href)} // ✅ Scroll to top on route change
-                        className="text-zinc-300 hover:text-white transition-colors"
-                      >
-                        {item.label}
-                      </Link>
-                    ) : (
-                      <button
-                        onClick={() => scrollToSection(item.href, item.path)}
-                        className="text-zinc-300 hover:text-white transition-colors"
-                      >
-                        {item.label}
-                      </button>
-                    )}
-                  </div>
+                  <button
+                    key={item.href}
+                    onClick={() => handleNavClick(item.href)}
+                    className="block w-full text-left text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
                 ))}
               </div>
             </motion.div>

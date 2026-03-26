@@ -5,26 +5,17 @@ export const useScrollToSection = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const scrollToSection = (href: string, path?: string) => {
-    if (path && location.pathname !== path) {
-      navigate(path, { state: { scrollTo: href } });
-    } else {
-      const section = document.querySelector(href);
-      section?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+
 
   const scrollToTop = (path: string) => {
     if (location.pathname !== path) {
-
       navigate(path, { state: { scrollTo: "top" } });
     } else {
-
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
-  return { scrollToSection, scrollToTop };
+  return { scrollToTop };
 };
 
 export const useHandleScrollOnLoad = () => {
@@ -37,10 +28,8 @@ export const useHandleScrollOnLoad = () => {
 
       setTimeout(() => {
         if (sectionId === "top") {
-
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
-
           const section = document.querySelector(sectionId);
           section?.scrollIntoView({ behavior: "smooth" });
         }

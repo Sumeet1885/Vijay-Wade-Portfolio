@@ -274,7 +274,7 @@ export function Footer() {
           background:
             "linear-gradient(160deg,#080b12 0%,#0d1117 50%,#080b12 100%)",
           contain: "layout paint",
-          isolation: "isolate", // Added this
+          isolation: "isolate", 
         }}
       >
         <div

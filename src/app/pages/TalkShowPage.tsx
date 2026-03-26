@@ -300,7 +300,7 @@ function Hero() {
           className="mb-12"
         >
           <Link
-            to="/"
+            to="/#explore"
             className="inline-flex items-center gap-2 text-zinc-400 hover:text-blue-400 transition-colors text-sm"
           >
             <ArrowLeft className="w-4 h-4" />

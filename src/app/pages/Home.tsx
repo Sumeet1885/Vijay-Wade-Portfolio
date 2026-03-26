@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, useRef } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useHandleScrollOnLoad } from "../hooks/useScrollToSection";
 import { SEO } from "../../seo/SEO";
 import { personSchema, websiteSchema } from "../../seo/schema/schemas";
@@ -35,33 +35,6 @@ const RecommendationsSection = lazy(() =>
   })),
 );
 
-function LazySection({ children, minHeight = "50vh" }: { children: React.ReactNode, minHeight?: string }) {
-  const [visited, setVisited] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setVisited(true);
-          obs.disconnect();
-        }
-      },
-      { rootMargin: "200px" }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  return (
-    <div ref={ref} style={{ minHeight }}>
-      {visited ? children : null}
-    </div>
-  );
-}
-
 const MetaData = {
   title: "Vijay Wade | Agile Coach & Founder — India",
   description:
@@ -77,35 +50,80 @@ export default function Home() {
   useHandleScrollOnLoad();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    const scrollTarget = sessionStorage.getItem("scrollTarget");
+
+    if (!scrollTarget) {
+      // Normal home load — go to top
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    // Consume the target immediately so it doesn't fire again on re-mount
+    sessionStorage.removeItem("scrollTarget");
+
+    if (scrollTarget === "contact") {
+      // Contact needs all lazy sections loaded first
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+
+      let lastHeight = document.body.scrollHeight;
+      let stableCount = 0;
+
+      const waitForStable = () => {
+        const currentHeight = document.body.scrollHeight;
+        window.scrollTo({ top: currentHeight, behavior: "instant" });
+
+        if (currentHeight === lastHeight) {
+          stableCount++;
+        } else {
+          stableCount = 0;
+          lastHeight = currentHeight;
+        }
+
+        if (stableCount >= 3) {
+          const el = document.getElementById("contact");
+          if (el) {
+            const top = el.getBoundingClientRect().top + window.scrollY - 30;
+            window.scrollTo({ top: 0, behavior: "instant" });
+            requestAnimationFrame(() => {
+              window.scrollTo({ top, behavior: "smooth" });
+            });
+          }
+        } else {
+          setTimeout(waitForStable, 150);
+        }
+      };
+
+      setTimeout(waitForStable, 100);
+      return;
+    }
+
+    // For all other sections: retry until the lazy element appears in the DOM
+    const tryScroll = (attemptsLeft: number) => {
+      const el = document.getElementById(scrollTarget);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 30;
+        window.scrollTo({ top, behavior: "smooth" });
+      } else if (attemptsLeft > 0) {
+        setTimeout(() => tryScroll(attemptsLeft - 1), 200);
+      }
+    };
+
+    // Delay to let lazy components begin rendering
+    setTimeout(() => tryScroll(15), 300);
+  }, []); // runs once on mount — that's exactly what we need
 
   return (
     <>
       <SEO {...MetaData} schema={[personSchema, websiteSchema]} />
 
       <Hero />
-      <Suspense fallback={<div style={{ height: "400px" }} />}>
-        <About />
-        <LazySection minHeight="80vh">
-          <Services />
-        </LazySection>
-        <LazySection>
-          <CaseStudies />
-        </LazySection>
-        <LazySection>
-          <ProductSnippets />
-        </LazySection>
-        <LazySection>
-          <BlogSnippets />
-        </LazySection>
-        <LazySection>
-          <ExploreSection />
-        </LazySection>
-        <LazySection>
-          <RecommendationsSection />
-        </LazySection>
-      </Suspense>
+      <About />
+      <Services />
+      <CaseStudies />
+      <ProductSnippets />
+      <BlogSnippets />
+      <ExploreSection />
+      <RecommendationsSection />
     </>
   );
 }
