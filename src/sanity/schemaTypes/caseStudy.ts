@@ -23,7 +23,8 @@ export const caseStudySchema = {
       name: "heroImage",
       title: "Hero Image",
       type: "image",
-      description: "Image must have a 16:9 aspect ratio (e.g. 800x450, 1600x900)",
+      description:
+        "Image must be exactly 800x450 pixels",
       options: {
         hotspot: true,
       },
@@ -40,10 +41,8 @@ export const caseStudySchema = {
 
           const { width, height } = asset.metadata.dimensions;
 
-          const ratio = width / height;
-
-          if (Math.abs(ratio - 16 / 9) > 0.01) {
-            return "Image must have a 16:9 aspect ratio (e.g. 800x450, 1600x900)";
+          if (width !== 800 || height !== 450) {
+            return "Image must be exactly 800x450 pixels";
           }
 
           return true;

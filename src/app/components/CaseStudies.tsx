@@ -1,15 +1,11 @@
 import { Link } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { usePopularCaseStudies } from "../../hooks/useCaseStudies";
-import { urlFor } from "../../lib/sanityClient";
 import {
-  TrendingUp,
-  Users,
-  Clock,
-  CheckCircle,
-  Building2,
   ArrowRight,
 } from "lucide-react";
+
+import {CaseStudyCard} from "./ui/CaseStudyCard"
 
 function useInView(threshold = 0.2) {
   const ref = useRef<HTMLDivElement>(null);
@@ -32,165 +28,11 @@ function useInView(threshold = 0.2) {
   return { ref, visible };
 }
 
-type StatItem = { label: string; value: string };
 
-type CaseStudy = {
-  _id: string;
-  title: string;
-  slug: string;
-  publishedAt?: string;
-  projectType?: string;
-  clientName?: string;
-  shortSummary?: string;
-  challenges?: string[];
-  solution?: string;
-  heroImage?: object;
-  stats?: StatItem[];
-};
 
-const STAT_KEYS: { key: string; label: string }[] = [
-  { key: "impact", label: "Impact" },
-  { key: "role", label: "Role" },
-  { key: "teamMembers", label: "Team Member" },
-  { key: "workTime", label: "Work Hour" },
-];
 
-function CaseStudyCard({ item, index }: { item: CaseStudy; index: number }) {
-  const { ref, visible } = useInView();
-  const stats = item.stats;
 
-  const date = item.publishedAt
-    ? new Date(item.publishedAt).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-    })
-    : null;
 
-  const parsedSolution = item.solution
-    ? item.solution
-      .split(/(?:\. +|\n+|; *)/)
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .slice(0, 5)
-    : [];
-
-  return (
-    <div
-      ref={ref}
-      className="bg-zinc-950 rounded-2xl overflow-hidden shadow-2xl"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(50px)",
-        transition: `opacity 0.8s ${index * 0.2}s ease, transform 0.8s ${index * 0.2}s ease`,
-      }}
-    >
-      <div className="grid lg:grid-cols-2 gap-0">
-        <div className="relative aspect-video lg:aspect-auto lg:h-auto">
-          <div className="absolute inset-0">
-            {item.heroImage ? (
-              <img
-                src={urlFor(item.heroImage)?.url()}
-                alt={item.title}
-                className="w-full h-full object-cover"
-                loading="lazy"
-                style={{
-                  aspectRatio: "16 / 9"
-                }}
-              />
-            ) : (
-              <div className="w-full h-full bg-zinc-800" />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/90 to-zinc-950/50" />
-          </div>
-          <div className="absolute inset-0 p-8 flex flex-col justify-end">
-            {item.projectType && (
-              <div className="inline-flex items-center gap-2 text-blue-400 mb-2">
-                <Building2 className="w-5 h-5" />
-                <span className="text-sm font-semibold">
-                  {item.projectType}
-                </span>
-              </div>
-            )}
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              {item.title}
-            </h3>
-          </div>
-        </div>
-
-        <div className="p-8">
-          <div className="flex flex-wrap gap-6 mb-6 pb-6 border-b border-zinc-800">
-            {item.clientName && (
-              <div className="flex items-center gap-2 text-zinc-300">
-                <Users className="w-4 h-4 text-blue-400" />
-                <span className="text-sm">{item.clientName}</span>
-              </div>
-            )}
-            {date && (
-              <div className="flex items-center gap-2 text-zinc-300">
-                <Clock className="w-4 h-4 text-blue-400" />
-                <span className="text-sm">{date}</span>
-              </div>
-            )}
-          </div>
-
-          {item.shortSummary && (
-            <div className="mb-6">
-              <h4 className="text-lg font-semibold text-blue-400 mb-2">
-                Challenge
-              </h4>
-              <p className="text-zinc-300 leading-relaxed line-clamp-4">
-                {item.shortSummary}
-              </p>
-            </div>
-          )}
-
-          {parsedSolution.length > 0 && (
-            <div className="mb-6">
-              <h4 className="text-lg font-semibold text-cyan-400 mb-2">
-                Solution
-              </h4>
-              <p className="text-zinc-300 leading-relaxed line-clamp-4">
-                {parsedSolution.map((s) => s.replace(/\.+$/, "")).join(". ")}.
-              </p>
-            </div>
-          )}
-
-          <div className="grid grid-cols-2 gap-4 mb-6 p-6 bg-zinc-900 rounded-xl">
-            {stats &&
-              STAT_KEYS.map(({ key, label }, idx) => (
-                <div key={idx} className="text-center">
-                  <div className="text-3xl font-bold text-blue-400 mb-1">
-                    {stats[key]}
-                  </div>
-                  <div className="text-sm text-zinc-400">{label}</div>
-                </div>
-              ))}
-          </div>
-
-          {item.challenges && item.challenges.length > 0 && (
-            <div>
-              <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-green-400" />
-                Key Outcomes
-              </h4>
-              <ul className="space-y-2">
-                {item.challenges.map((point, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-3 text-zinc-300"
-                  >
-                    <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function SkeletonCard() {
   return (
