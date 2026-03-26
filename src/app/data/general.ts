@@ -61,7 +61,7 @@ export const BRAND_NAME = {
       "https://www.facebook.com/vijay.wade.3?mibextid=wwXIfr&rdid=g5kwlghpTdHiMZ5m&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1bYE2vQA66%2F%3Fmibextid%3DwwXIfr#",
     twitter: "https://x.com/WadeVijay",
     gmail: "vijay.wade@gmail.com",
-    number: "8888888888",
+    number: "9405045060",
     status: "Open to consulting engagements & strategic advisory roles",
   },
 };

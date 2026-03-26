@@ -6,8 +6,8 @@ import { schemaTypes } from './schemaTypes';
 export default defineConfig({
   name: 'default',
   title: 'Portfolio Content Studio',
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID || '6alh2clz',
-  dataset: process.env.SANITY_STUDIO_DATASET || 'production',
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID,
+  dataset: process.env.SANITY_STUDIO_DATASET,
   plugins: [structureTool(), visionTool()],
   schema: {
     types: schemaTypes,

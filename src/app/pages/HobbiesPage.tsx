@@ -123,7 +123,7 @@ export const HOBBY_CARDS: HobbyType[] = [
     images: [
       "https://images.unsplash.com/photo-1551632811-561732d1e306?w=1200&q=85",
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85",
-      "https://images.unsplash.com/photo-1606117331085-5760e3097277?w=1200&q=85",
+      "https://images.pexels.com/photos/35867657/pexels-photo-35867657.jpeg",
     ],
     featured: true,
   },
@@ -482,7 +482,7 @@ function FeaturedHobby({
                 >
                   <span
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
-                               text-xs font-bold tracking-wide uppercase text-white
+                               text-xs font-bold tracking-wide  text-white
                                bg-zinc-900/80 backdrop-blur-md
                                border border-white/20
                                shadow-[0_2px_12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]"
@@ -566,7 +566,7 @@ function HobbyCard({
         >
           <span
             className="inline-flex items-center gap-1.5 px-1 py-1 rounded-full
-                       text-xs tracking-wide uppercase text-white
+                       text-xs tracking-wide  text-white
                        bg-zinc-900/80 backdrop-blur-md
                        border border-white/20
                        shadow-[0_2px_12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]

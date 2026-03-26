@@ -71,11 +71,7 @@ const TALKS: Talk[] = [
     year: 2023,
     summary:
       "Panellist alongside four global CTOs discussing real-world challenges and breakthroughs in scaling Scrum beyond 500-person organisations, sharing case studies from three continents.",
-    images: [
-      Images.TalkShow.Talk2.A,
-      Images.TalkShow.Talk2.B,
-      Images.TalkShow.Talk2.C,
-    ],
+    images: [Images.TalkShow.Talk2.A, Images.TalkShow.Talk2.C],
     tags: ["Scrum", "Enterprise", "Scaling"],
     attendees: "1,800+",
   },
@@ -110,40 +106,6 @@ const TALKS: Talk[] = [
     tags: ["Leadership", "Remote", "Podcast"],
     attendees: "85K listeners",
   },
-  {
-    id: 5,
-    organization: "ICAgile Conference",
-    location: "London, UK",
-    purpose: "Keynote: From Agile Adoption to Agile Mastery",
-    category: "Keynote",
-    date: "September 2022",
-    year: 2022,
-    summary:
-      "Challenged 1,000+ practitioners to move beyond surface-level agile adoption and toward genuine organisational agility — presenting a five-stage maturity model developed across 12 years of consulting.",
-    images: [
-      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=900&q=85",
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=85",
-    ],
-    tags: ["ICAgile", "Maturity", "Culture"],
-    attendees: "1,000+",
-  },
-  {
-    id: 6,
-    organization: "Lean Agile Scotland",
-    location: "Edinburgh, Scotland",
-    purpose: "Panel: Product Thinking Beyond the Backlog",
-    category: "Panel",
-    date: "August 2022",
-    year: 2022,
-    summary:
-      "Joined an expert panel exploring how modern product teams can move beyond backlog management to embrace outcome-driven thinking and continuous discovery practices.",
-    images: [
-      "https://images.unsplash.com/photo-1559223607-a43c990c692c?w=900&q=85",
-      "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=85",
-    ],
-    tags: ["Product", "Lean", "Discovery"],
-    attendees: "600+",
-  },
 ];
 
 const AWARDS: Award[] = [
@@ -155,8 +117,7 @@ const AWARDS: Award[] = [
       "Recognised as one of the top 10 most influential voices in global agile practice — voted by a community of 50,000+ practitioners worldwide.",
     icon: Trophy,
     tier: "gold",
-    image:
-      "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&q=80",
+    image: "https://images.pexels.com/photos/6532365/pexels-photo-6532365.jpeg",
   },
   {
     title: "Excellence in Leadership Education",
@@ -215,14 +176,6 @@ function SectionHeading({
     >
       {children}
     </h2>
-  );
-}
-
-function CategoryBadge({ label }: { label: string }) {
-  return (
-    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-600/20 text-blue-400 border border-blue-600/30">
-      {label}
-    </span>
   );
 }
 
@@ -301,8 +254,6 @@ function Hero() {
         >
           <motion.button
             onClick={handleBack}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.96 }}
             className="group relative inline-flex items-center gap-2.5 px-6 py-2.5
              overflow-hidden rounded-xl text-sm font-medium cursor-pointer
              border border-blue-500/30 text-blue-400
@@ -443,10 +394,14 @@ function FeaturedTalk({
                 >
                   <span
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
-                               text-xs font-bold tracking-wide uppercase text-white
-                               bg-zinc-900/80 backdrop-blur-md
-                               border border-white/20
-                               shadow-[0_2px_12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]"
+                       text-xs font-bold tracking-wide
+                       text-white
+                       bg-zinc-900/80 backdrop-blur-md
+                       border border-white/20
+                       shadow-[0_2px_12px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.05)]
+                       group-hover:bg-blue-600/90 group-hover:border-blue-400/50
+                       group-hover:shadow-[0_2px_16px_rgba(59,130,246,0.5)]
+                       transition-all duration-300"
                   >
                     {talk.category}
                   </span>
@@ -564,7 +519,7 @@ function TalkCard({
         >
           <span
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
-                       text-xs font-bold tracking-wide uppercase
+                       text-xs font-bold tracking-wide 
                        text-white
                        bg-zinc-900/80 backdrop-blur-md
                        border border-white/20
@@ -830,14 +785,19 @@ function InviteCTA() {
             real-world case studies, and high-energy delivery that leaves
             audiences equipped to act.
           </p>
-          <Link
-            to="/#contact"
+          <button
+            onClick={() => {
+              window.scrollBy({
+                top: 950,
+                behavior: "smooth",
+              });
+            }}
             className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-500
                        text-white font-semibold rounded-full transition-colors duration-200"
           >
             Get in Touch
             <ArrowRight className="w-4 h-4" />
-          </Link>
+          </button>
           <div className="w-12 h-px bg-blue-600 mx-auto mt-10" />
         </motion.div>
       </div>
