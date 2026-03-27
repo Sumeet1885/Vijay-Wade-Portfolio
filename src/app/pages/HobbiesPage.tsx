@@ -134,27 +134,23 @@ export const HOBBY_CARDS: HobbyType[] = [
       { label: "Monuments Covered", value: "10+" },
       { label: "Primary Style", value: "Heritage & Architecture" },
     ],
-    images: [
-      "https://images.pexels.com/photos/4441983/pexels-photo-4441983.jpeg",
-      "https://images.pexels.com/photos/34234571/pexels-photo-34234571.jpeg",
-      "https://images.pexels.com/photos/32972324/pexels-photo-32972324.jpeg",
-    ],
+    images: [Images.Hobbies.Photography.A, Images.Hobbies.Photography.B],
   },
   {
     id: 3,
     icon: Timer,
     tag: "City Marathon",
-    title: "Pune Marathon Running",
+    title: "Mumbai Marathon Running",
     subtitle: "Road Running",
-    stat: "Wakad Marathon",
+    stat: "Nerul Marathon",
     description:
-      "Participating in marathon events across Pune is both a physical and mental challenge. Running through the city’s streets alongside thousands of runners creates an incredible atmosphere of energy, endurance, and determination.",
+      "Participating in marathon events across Mumbai is both a physical and mental challenge. Running through the city’s streets alongside thousands of runners creates an incredible atmosphere of energy, endurance, and determination.",
     detail:
-      "Events like the Pune International Marathon and local city runs push runners to test their limits while celebrating community fitness. Training on Pune’s roads and parks builds discipline, stamina, and the motivation to keep improving every race.",
+      "Events like the Mumbai International Marathon and local city runs push runners to test their limits while celebrating community fitness. Training on Mumbai’s roads and parks builds discipline, stamina, and the motivation to keep improving every race.",
     stats: [
       { label: "Event", value: "wakad Marathon" },
       { label: "Race Distance", value: "42.2 km" },
-      { label: "Training Routes", value: "Pune City Roads" },
+      { label: "Training Routes", value: "Mumbai City Roads" },
     ],
     images: [
       Images.Hobbies.Marathon.A,
@@ -165,18 +161,18 @@ export const HOBBY_CARDS: HobbyType[] = [
   {
     id: 4,
     icon: BookOpen,
-    tag: "Intellectual Growth",
-    title: "Reading",
-    subtitle: "Strategy & Philosophy",
+    tag: "Continuous Learning",
+    title: "Reading & Thought Leadership",
+    subtitle: "AI, Strategy & Leadership",
     stat: "200+ Books",
     description:
-      "From Stoic philosophy to systems thinking — books fuel the frameworks I apply to leadership and innovation.",
+      "Reading fuels my curiosity and shapes the way I think about technology, leadership, and innovation. From artificial intelligence to business strategy, books help me stay ahead in an ever-evolving digital world.",
     detail:
-      "Reading expands perspective and builds intellectual depth. Philosophy, leadership, and systems thinking books have shaped many of the strategic frameworks I apply in professional environments.",
+      "As a founder and product leader, continuous learning is essential. I regularly explore books on AI, entrepreneurship, management, and philosophy to refine my thinking and build better systems, products, and organisations.",
     stats: [
       { label: "Books Read", value: "200+" },
-      { label: "Favorite Genre", value: "Philosophy" },
-      { label: "Current Focus", value: "Systems Thinking" },
+      { label: "Favorite Topics", value: "AI & Leadership" },
+      { label: "Current Focus", value: "Innovation & Strategy" },
     ],
     images: [
       "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=900&q=85",
@@ -200,23 +196,21 @@ const INTERESTS = [
 ];
 
 const READING_LIST = [
-  { title: "Thinking, Fast and Slow", author: "Daniel Kahneman" },
-  { title: "Antifragile", author: "James Clear" },
-  { title: "Zero to One", author: "Blake Masters" },
-  { title: "Rich Dad Poor Dad", author: " Robert Kiyosaki" },
-  { title: "The Lean Startup", author: "Eric Ries" },
-];
-
-const SPINE_COLOURS = [
-  { bg: "bg-blue-950", border: "border-blue-800/60", num: "text-blue-400" },
-  { bg: "bg-zinc-800", border: "border-zinc-600/60", num: "text-zinc-300" },
-  { bg: "bg-slate-900", border: "border-slate-700/60", num: "text-slate-400" },
   {
-    bg: "bg-indigo-950",
-    border: "border-indigo-800/60",
-    num: "text-indigo-400",
+    title: "On My Terms: From the Grassroots to the Corridors of Power",
+    author: "Sharad Pawar",
   },
-  { bg: "bg-zinc-900", border: "border-zinc-700/60", num: "text-blue-300" },
+  { title: "Tribal Leadership", author: "Dave Logan" },
+  { title: "The Power of Your Subconscious Mind", author: "Joseph Murphy" },
+  { title: "Maverick", author: "Ricardo Semler" },
+  { title: "The Biology of Belief", author: "Bruce H. Lipton" },
+  { title: "The Psychology of Money ", author: " Morgan Housel" },
+  {
+    title: "Scrum: The Art of Doing Twice the Work in Half the Time",
+    author: "Jeff Sutherland",
+  },
+  { title: "CHANGE", author: "John P. Kotter" },
+  { title: "The Lean Machine", author: "Dantar P. Oosterwal" },
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {

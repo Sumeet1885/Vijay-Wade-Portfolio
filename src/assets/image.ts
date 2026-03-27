@@ -7,6 +7,8 @@ import Talk6 from "../../images/C1.webp"
 import M1 from "../../images/Marathon1.webp"
 import M2 from "../../images/Marathon2.webp"
 import M3 from "../../images/Marathon3.webp"
+import P1 from "./images/Tiger.webp"
+import P2 from "./images/flowers.webp"
 
 
 
@@ -30,6 +32,10 @@ export const Images = {
             A:M1,
             B:M2,
             C:M3,
+        },
+        Photography : {
+            A:P1,
+            B:P2,
         }
     }
 }

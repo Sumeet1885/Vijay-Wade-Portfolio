@@ -48,8 +48,8 @@ interface Award {
 const TALKS: Talk[] = [
   {
     id: 1,
-    organization: "World Agile Summit — Dubai",
-    location: "Dubai, UAE",
+    organization: "World Agile — India",
+    location: "Hyderabad, IN",
     purpose: "Keynote: The Future of Agile in the Age of AI",
     category: "Keynote",
     date: "March 2024",
@@ -58,14 +58,14 @@ const TALKS: Talk[] = [
       "Delivered the opening keynote to 2,400+ global agile practitioners exploring how generative AI is reshaping product ownership, sprint planning, and the very definition of 'done' in modern software delivery.",
     images: [Images.TalkShow.Talk1.A, Images.TalkShow.Talk1.B],
     tags: ["AI", "Agile", "Product Ownership"],
-    attendees: "2,400+",
+    attendees: "200+",
     featured: true,
   },
   {
     id: 2,
     organization: "Scrum Alliance Global Gathering",
-    location: "Austin, TX, USA",
-    purpose: "Panel: Scaling Scrum Across Fortune 500 Enterprises",
+    location: "Pune, IN",
+    purpose: "Panel: Scaling Scrum Across Fortune 50 Enterprises",
     category: "Panel",
     date: "October 2023",
     year: 2023,
@@ -73,68 +73,58 @@ const TALKS: Talk[] = [
       "Panellist alongside four global CTOs discussing real-world challenges and breakthroughs in scaling Scrum beyond 500-person organisations, sharing case studies from three continents.",
     images: [Images.TalkShow.Talk2.A, Images.TalkShow.Talk2.C],
     tags: ["Scrum", "Enterprise", "Scaling"],
-    attendees: "1,800+",
+    attendees: "200+",
   },
   {
     id: 3,
-    organization: "PMI EMEA Congress",
-    location: "Amsterdam, Netherlands",
+    organization: "PMI Pune Chapter",
+    location: "Pune, IN",
     purpose: "Workshop: Agile Transformation Roadmapping",
     category: "Workshop",
     date: "June 2023",
     year: 2023,
     summary:
-      "Led a hands-on full-day workshop guiding 120 senior project managers through a proprietary transformation roadmapping framework — producing live artefacts organisations could implement immediately.",
+      "Conducted a hands-on workshop for project managers and technology leaders on Agile transformation strategies. The session focused on building practical roadmaps for organisations adopting Agile practices and scaling product delivery teams.",
     images: [Images.TalkShow.Talk3.A],
-    tags: ["PMI", "Transformation", "Workshop"],
-    attendees: "120",
+    tags: ["PMI", "Agile","Transformation", "Workshop"],
+    attendees: "300+",
   },
 ];
 
 const AWARDS: Award[] = [
   {
-    title: "Global Agile Influencer of the Year",
-    organization: "World Agile Summit",
-    year: "2024",
-    description:
-      "Recognised as one of the top 10 most influential voices in global agile practice — voted by a community of 50,000+ practitioners worldwide.",
-    icon: Trophy,
-    tier: "gold",
-    image: "https://images.pexels.com/photos/6532365/pexels-photo-6532365.jpeg",
-  },
-  {
-    title: "Excellence in Leadership Education",
-    organization: "Scrum Alliance",
+    title: "Top Panel Contribution",
+    organization: "Scrum Alliance Global Gathering",
     year: "2023",
     description:
-      "Awarded for outstanding contribution to practitioner education, curriculum design, and advancing the global agile teaching community.",
+      "Acknowledged for valuable insights during the panel discussion 'Scaling Scrum Across Enterprises', sharing real-world experiences on implementing agile practices at organisational scale.",
     icon: Medal,
     tier: "gold",
     image:
-      "https://images.unsplash.com/photo-1650240852447-46505dba4726?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1650240852447-46505dba4726?q=80&w=387&auto=format&fit=crop",
   },
   {
-    title: "Outstanding Keynote Speaker",
-    organization: "PMI EMEA Congress",
+    title: "Outstanding Workshop Facilitation",
+    organization: "PMI Pune Chapter",
     year: "2023",
     description:
-      "Selected by delegates as the highest-rated speaker at the 2023 EMEA Congress, with a 4.9/5 satisfaction score across 800+ respondents.",
+      "Recognised for leading the highly rated workshop 'Agile Transformation Roadmapping', helping project managers design practical transformation strategies for their organisations.",
     icon: Star,
     tier: "silver",
     image:
       "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&q=80",
   },
   {
-    title: "Thought Leader Recognition",
-    organization: "ICAgile",
-    year: "2022",
+    title: "Community Knowledge Impact",
+    organization: "Agile & Product Leadership Community",
+    year: "2023",
     description:
-      "Formally recognised by ICAgile's board for advancing agile maturity research and contributing a measurable framework adopted by enterprise teams globally.",
+      "Appreciated for contributing thought-provoking sessions and discussions on Agile transformation, product leadership, and AI-driven innovation across multiple industry events.",
     icon: BadgeCheck,
     tier: "recognition",
     image:
       "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
-  },
+  }
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
