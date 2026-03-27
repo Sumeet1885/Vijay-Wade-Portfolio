@@ -12,10 +12,10 @@ import {
   Trophy,
   Medal,
   BadgeCheck,
-  ArrowRight,
   Sparkles,
+  ArrowDown,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router";
+import {  useNavigate } from "react-router";
 import { Images } from "../../assets/image";
 
 type TalkCategory = "All" | "Keynote" | "Panel" | "Workshop" | "Podcast";
@@ -88,23 +88,6 @@ const TALKS: Talk[] = [
     images: [Images.TalkShow.Talk3.A],
     tags: ["PMI", "Transformation", "Workshop"],
     attendees: "120",
-  },
-  {
-    id: 4,
-    organization: "The Agile Leaders Podcast",
-    location: "Remote / Global",
-    purpose: "Episode: Human-Centred Leadership in Distributed Teams",
-    category: "Podcast",
-    date: "February 2024",
-    year: 2024,
-    summary:
-      "Featured guest on one of the top-ranked agile podcasts globally, discussing empathy-led leadership, asynchronous collaboration, and how remote-first thinking shapes better products.",
-    images: [
-      "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900&q=85",
-      "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=900&q=85",
-    ],
-    tags: ["Leadership", "Remote", "Podcast"],
-    attendees: "85K listeners",
   },
 ];
 
@@ -796,7 +779,7 @@ function InviteCTA() {
                        text-white font-semibold rounded-full transition-colors duration-200"
           >
             Get in Touch
-            <ArrowRight className="w-4 h-4" />
+            <ArrowDown className="w-4 h-4" />
           </button>
           <div className="w-12 h-px bg-blue-600 mx-auto mt-10" />
         </motion.div>

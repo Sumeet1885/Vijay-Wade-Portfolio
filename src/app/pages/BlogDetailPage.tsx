@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
@@ -7,17 +7,18 @@ import {
   Calendar,
   Clock,
   Share2,
-  Tag,
-  BookOpen,
-  Layers,
+  ChevronRight,
+  Twitter,
+  Linkedin,
+  Check,
+  Link2,
 } from "lucide-react";
-import { SEO } from "../../seo/SEO.tsx";
+import { SEO } from "../../seo/SEO";
 import { PortableTextContent } from "../../components/PortableTextContent";
 import { useBlog } from "../../hooks/useBlog";
 import { urlFor } from "../../lib/sanityClient";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import type { PortableTextBlock } from "../../types/blog";
-
 
 type BlogDetail = {
   _id: string;
@@ -27,8 +28,8 @@ type BlogDetail = {
   mainImage?: SanityImageSource;
   publishedAt: string;
   body?: PortableTextBlock[];
-  category?: string[];
-  tags?: string[];
+  category: string[];
+  tags: string[];
   galleryImages?: SanityImageSource[];
   subject?: string;
   isPopular?: boolean;
@@ -36,6 +37,8 @@ type BlogDetail = {
   seoDescription?: string;
   seoImage?: SanityImageSource;
 };
+
+// ─── Gallery ────────────────────────────────────────────────────────────────
 
 function Gallery({ images }: { images: SanityImageSource[] }) {
   const [active, setActive] = useState<number | null>(null);
@@ -96,6 +99,166 @@ function Gallery({ images }: { images: SanityImageSource[] }) {
   );
 }
 
+// ─── Sidebar ────────────────────────────────────────────────────────────────
+
+/**
+ * Sidebar is:
+ * - Hidden on mobile/tablet (hidden lg:flex)
+ * - Sticky within the article column using position:sticky + a fixed height
+ *   set dynamically to (viewport - top offset) so it never overflows the
+ *   viewport.  overflow-y:auto lets it scroll independently when its content
+ *   is taller than the viewport slice.
+ */
+function Sidebar({
+  tags,
+  category,
+}: {
+  tags: string[];
+  category: string | string[];
+}) {
+  const [copied, setCopied] = useState(false);
+
+  const copyLink = () => {
+    navigator.clipboard.writeText(window.location.href).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
+
+  const enc =
+    typeof window !== "undefined"
+      ? encodeURIComponent(window.location.href)
+      : "";
+  const tweetUrl = `https://twitter.com/intent/tweet?url=${enc}`;
+  const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${enc}`;
+
+  // Normalise so we always work with a string
+  const primaryCategory = Array.isArray(category) ? category[0] : category;
+
+  // ── Card shell – matches bg-zinc-900 main container with a subtle lift ──
+  const cardClass = [
+    "rounded-2xl border border-zinc-700/60",
+    "bg-zinc-800/60 backdrop-blur-sm",
+    "shadow-[0_2px_16px_rgba(0,0,0,0.35)]",
+    "p-5",
+  ].join(" ");
+
+  return (
+    <aside
+      aria-label="Article sidebar"
+      className={[
+        // Hidden below lg
+        "hidden lg:flex flex-col gap-5",
+        // Fixed width – never shrinks
+        "w-[272px] shrink-0",
+        // Sticky scroll behaviour
+        "sticky top-10",
+        // Height = viewport minus the top offset so it never overflows
+        "max-h-[calc(100vh-5rem)]",
+        // Internal scroll when content is taller than available space
+        "overflow-y-auto",
+        // Hide the scrollbar visually (still scrollable)
+        "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+      ].join(" ")}
+    >
+      {/* Category */}
+      {primaryCategory && (
+        <div className={cardClass}>
+          <p className="text-[10px] font-bold uppercase tracking-widest mb-3 text-zinc-500">
+            Category
+          </p>
+          <span className="inline-flex items-center text-xs font-semibold tracking-widest uppercase px-3.5 py-1.5 rounded-full text-white bg-blue-600">
+            {primaryCategory}
+          </span>
+        </div>
+      )}
+
+      {/* Tags */}
+      {Array.isArray(tags) && tags.length > 0 && (
+        <div className={cardClass}>
+          <p className="text-[10px] font-bold uppercase tracking-widest mb-3 text-zinc-500">
+            Tags
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="inline-flex items-center text-xs font-medium px-2.5 py-1 rounded-full border border-blue-500/25 bg-blue-500/10 text-blue-300 cursor-default transition-transform duration-150 hover:-translate-y-0.5"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Share */}
+      <div className={cardClass}>
+        <p className="text-[10px] font-bold uppercase tracking-widest mb-4 text-zinc-500">
+          Share Article
+        </p>
+        <div className="flex flex-col gap-2.5">
+          <a
+            href={tweetUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on Twitter"
+            className={[
+              "flex items-center gap-2.5 text-sm font-medium",
+              "px-4 py-2.5 rounded-xl",
+              "border border-zinc-700 bg-zinc-900/50 text-zinc-400 no-underline",
+              "transition-all duration-150",
+              "hover:border-sky-500/60 hover:text-sky-400 hover:bg-sky-500/10",
+            ].join(" ")}
+          >
+            <Twitter size={15} />
+            <span className="flex-1">Twitter / X</span>
+            <ChevronRight size={13} className="opacity-40" />
+          </a>
+
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on LinkedIn"
+            className={[
+              "flex items-center gap-2.5 text-sm font-medium",
+              "px-4 py-2.5 rounded-xl",
+              "border border-zinc-700 bg-zinc-900/50 text-zinc-400 no-underline",
+              "transition-all duration-150",
+              "hover:border-blue-500/60 hover:text-blue-400 hover:bg-blue-500/10",
+            ].join(" ")}
+          >
+            <Linkedin size={15} />
+            <span className="flex-1">LinkedIn</span>
+            <ChevronRight size={13} className="opacity-40" />
+          </a>
+
+          <button
+            onClick={copyLink}
+            aria-label="Copy article link"
+            className={[
+              "flex items-center gap-2.5 text-sm font-medium w-full",
+              "px-4 py-2.5 rounded-xl border",
+              "transition-all duration-150",
+              copied
+                ? "bg-blue-500/10 border-blue-500/60 text-blue-400"
+                : "bg-zinc-900/50 border-zinc-700 text-zinc-400 hover:border-blue-500/60 hover:text-blue-400 hover:bg-blue-500/10",
+            ].join(" ")}
+          >
+            {copied ? <Check size={15} /> : <Link2 size={15} />}
+            <span className="flex-1">{copied ? "Copied!" : "Copy Link"}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Bottom padding so last card doesn't sit flush against the scroll edge */}
+      <div className="h-2 shrink-0" />
+    </aside>
+  );
+}
+
+// ─── Loading Skeleton ────────────────────────────────────────────────────────
+
 function LoadingSkeleton() {
   return (
     <div className="min-h-screen bg-zinc-900 pt-24 pb-20 animate-pulse">
@@ -128,6 +291,8 @@ function LoadingSkeleton() {
     </div>
   );
 }
+
+// ─── Main Page ───────────────────────────────────────────────────────────────
 
 export function BlogDetailPage() {
   const { slug } = useParams();
@@ -207,6 +372,7 @@ export function BlogDetailPage() {
     blog.subject || (blog.category && blog.category[0]) || null;
 
   return (
+    // ── Root: bg-zinc-900 matches the app's main dark canvas ──
     <div className="min-h-screen bg-zinc-900 pt-24 pb-20">
       <SEO
         title={seoTitle}
@@ -226,6 +392,7 @@ export function BlogDetailPage() {
       />
 
       <div className="container mx-auto px-4 lg:px-8">
+        {/* Back link */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -241,6 +408,7 @@ export function BlogDetailPage() {
           </Link>
         </motion.div>
 
+        {/* Hero image */}
         {heroImageUrl && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -257,7 +425,15 @@ export function BlogDetailPage() {
           </motion.div>
         )}
 
-        <div className="flex flex-col lg:flex-row gap-12">
+        {/*
+          ── Two-column layout ──────────────────────────────────────────────
+          • article  → flex-1, scrolls normally with the page
+          • Sidebar  → sticky, self-contained scroll, hidden on mobile
+          • items-start prevents the sidebar from stretching to article height
+        */}
+        <div className="flex flex-col lg:flex-row items-start gap-12">
+
+          {/* ── Main article column ──────────────────────────────────────── */}
           <article className="flex-1 min-w-0">
             <motion.header
               initial={{ opacity: 0, y: 30 }}
@@ -265,6 +441,7 @@ export function BlogDetailPage() {
               transition={{ duration: 0.6 }}
               className="mb-8"
             >
+              {/* Category badges */}
               <div className="mb-4 flex flex-wrap gap-2">
                 {primaryCategory && (
                   <span className="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-full">
@@ -313,6 +490,7 @@ export function BlogDetailPage() {
               )}
             </motion.header>
 
+            {/* Body */}
             {blog.body && blog.body.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -326,6 +504,7 @@ export function BlogDetailPage() {
               </motion.div>
             )}
 
+            {/* Gallery */}
             {blog.galleryImages && blog.galleryImages.length > 0 && (
               <motion.section
                 initial={{ opacity: 0, y: 30 }}
@@ -338,6 +517,7 @@ export function BlogDetailPage() {
               </motion.section>
             )}
 
+            {/* Author footer */}
             <motion.footer
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -364,7 +544,7 @@ export function BlogDetailPage() {
                       navigator.clipboard.writeText(window.location.href);
                     }
                   }}
-                  className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold"
+                  className="lg:hidden flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold"
                 >
                   <Share2 className="w-4 h-4" />
                   Share Article
@@ -383,8 +563,8 @@ export function BlogDetailPage() {
                 Enjoyed This Article?
               </h3>
               <p className="text-zinc-300 mb-6">
-                Explore more insights on product ownership, agile
-                transformation, and AI integration
+                Explore more insights on product ownership, agile transformation,
+                and AI integration
               </p>
               <Link
                 to="/blogs"
@@ -396,106 +576,11 @@ export function BlogDetailPage() {
             </motion.div>
           </article>
 
-          <aside className="w-full lg:w-72 xl:w-80 flex-shrink-0">
-            <div
-              className=" lg:h-[calc(100vh-8rem)] lg:overflow-y-auto lg:top-28 space-y-6 pb-6"
-              style={{ scrollbarWidth: "none" }}
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="bg-zinc-950 border border-zinc-800 rounded-xl p-6"
-              >
-                <p className="text-zinc-500 text-sm font-semibold uppercase tracking-widest mb-4">
-                  Article Info
-                </p>
-                <div className="space-y-3">
-                  {date && (
-                    <div className="flex items-center gap-2 text-zinc-400">
-                      <Calendar className="w-4 h-4" />
-                      <span>{date}</span>
-                    </div>
-                  )}
-                  <div className="flex items-center gap-2 text-zinc-400">
-                    <Clock className="w-4 h-4" />
-                    <span>{readTime}</span>
-                  </div>
-                </div>
-              </motion.div>
-
-              {blog.subject && (
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.35 }}
-                  className="bg-zinc-950 border border-zinc-800 rounded-xl p-6"
-                >
-                  <div className="flex items-center gap-2 mb-3">
-                    <BookOpen className="w-4 h-4 text-blue-400" />
-                    <p className="text-zinc-500 text-sm font-semibold uppercase tracking-widest">
-                      Subject
-                    </p>
-                  </div>
-                  <p className="text-blue-400 font-semibold text-sm leading-relaxed">
-                    {blog.subject}
-                  </p>
-                </motion.div>
-              )}
-
-              {blog.category && blog.category.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                  className="bg-zinc-950 border border-zinc-800 rounded-xl p-6"
-                >
-                  <div className="flex items-center gap-2 mb-3">
-                    <Layers className="w-4 h-4 text-blue-400" />
-                    <p className="text-zinc-500 text-sm font-semibold uppercase tracking-widest">
-                      Categories
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {blog.category.map((cat, idx) => (
-                      <span
-                        key={idx}
-                        className="px-4 py-2 bg-zinc-800 text-zinc-200 font-semibold rounded-lg text-sm"
-                      >
-                        {cat}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-
-              {blog.tags && blog.tags.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.45 }}
-                  className="bg-zinc-950 border border-zinc-800 rounded-xl p-6"
-                >
-                  <div className="flex items-center gap-2 mb-3">
-                    <Tag className="w-4 h-4 text-blue-400" />
-                    <p className="text-zinc-500 text-sm font-semibold uppercase tracking-widest">
-                      Tags
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {blog.tags.map((tag, idx) => (
-                      <span
-                        key={idx}
-                        className="px-4 py-2 bg-blue-600/10 border border-blue-600/30 text-blue-400 font-semibold rounded-lg text-sm"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </div>
-          </aside>
+          {/* ── Sticky sidebar (desktop only) ───────────────────────────── */}
+          <Sidebar
+            tags={blog.tags ?? []}
+            category={blog.category ?? []}
+          />
         </div>
       </div>
     </div>

@@ -57,18 +57,88 @@ export function CaseStudyCard({ item, index }: { item: CaseStudy; index: number 
       })
     : null;
 
-  const parsedSolution = item.solution
-    ? item.solution
-        .split(/(?:\. +|\n+|; *)/)
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .slice(0, 5)
-    : [];
+  // ── Shared text panel used by both mobile & desktop ──────────────────────
+  const TextPanel = ({ compact = false }: { compact?: boolean }) => (
+    <div className={`flex flex-col justify-between h-full ${compact ? "p-5" : "p-8"}`}>
+
+      {/* TOP: Badge + Title + Blue subtitle */}
+      <div className="space-y-3">
+
+        {/* Badge — top right */}
+        {item.projectType && (
+          <div className="flex justify-end">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-blue-400/20">
+              <Building2 className="w-3 h-3 text-blue-400" />
+              <span className="text-[11px] font-semibold text-blue-400 tracking-widest uppercase">
+                {item.projectType}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Title */}
+        <h3
+          className={`font-bold text-white leading-tight line-clamp-2 ${
+            compact ? "text-2xl" : "text-2xl lg:text-3xl"
+          }`}
+        >
+          {item.title}
+        </h3>
+
+        {/* Blue accent line under title */}
+        <div className="w-10 h-[2px] bg-blue-500 rounded-full" />
+
+        {/* Blue subtitle / shortSummary purpose line */}
+        {item.shortSummary && (
+          <p
+            className={`text-blue-400 font-medium leading-snug line-clamp-2 ${
+              compact ? "text-xs" : "text-sm"
+            }`}
+          >
+            {item.shortSummary}
+          </p>
+        )}
+      </div>
+
+      {/* DIVIDER */}
+      <div className="my-4 border-t border-zinc-800" />
+
+      {/* BOTTOM: Client + Date */}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        {item.clientName && (
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest">
+              Client
+            </span>
+            <span
+              className={`text-zinc-300 font-medium truncate ${
+                compact ? "text-xs" : "text-sm"
+              }`}
+            >
+              {item.clientName}
+            </span>
+          </div>
+        )}
+        {date && (
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <span className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest">
+              Date
+            </span>
+            <span
+              className={`text-zinc-300 font-medium ${compact ? "text-xs" : "text-sm"}`}
+            >
+              {date}
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 
   return (
     <div
       ref={ref}
-      className="bg-zinc-950 rounded-2xl overflow-hidden shadow-2xl"
+      className="bg-zinc-950 rounded-2xl overflow-hidden shadow-2xl my-10"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0)" : "translateY(50px)",
@@ -76,200 +146,46 @@ export function CaseStudyCard({ item, index }: { item: CaseStudy; index: number 
       }}
     >
       {/* ══════════════════════════════════════════
-          MOBILE LAYOUT  (< lg)
+          MOBILE  (< lg) — image top, text below
       ══════════════════════════════════════════ */}
-
-      {/* Image — full bleed, 16:9, badge only */}
-      <div className="lg:hidden w-full" style={{ aspectRatio: "16/9" }}>
-        {item.heroImage ? (
-          <div className="relative w-full h-full">
+      <div className="lg:hidden">
+        <div className="w-full" style={{ aspectRatio: "800/450" }}>
+          {item.heroImage ? (
             <img
               src={urlFor(item.heroImage)?.url()}
               alt={item.title}
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center"
               loading="lazy"
             />
-            {/* Subtle top fade so badge is readable */}
-            <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/50 to-transparent" />
-
-            {/* Badge only — top-left */}
-            {item.projectType && (
-              <div className="absolute top-4 left-4">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/60 backdrop-blur-sm border border-blue-400/30">
-                  <Building2 className="w-3.5 h-3.5 text-blue-400" />
-                  <span className="text-xs font-semibold text-blue-400">
-                    {item.projectType}
-                  </span>
-                </div>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div className="w-full h-full bg-zinc-800 flex items-start p-4">
-            {item.projectType && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 border border-blue-400/30">
-                <Building2 className="w-3.5 h-3.5 text-blue-400" />
-                <span className="text-xs font-semibold text-blue-400">
-                  {item.projectType}
-                </span>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Mobile content panel — title first, then rest */}
-      <div className="lg:hidden p-6">
-        {/* Title */}
-        <h3 className="text-xl font-bold text-white mb-4">{item.title}</h3>
-
-        {/* Meta */}
-        <div className="flex flex-wrap gap-4 mb-5 pb-5 border-b border-zinc-800">
-          {item.clientName && (
-            <div className="flex items-center gap-2 text-zinc-300">
-              <Users className="w-4 h-4 text-blue-400" />
-              <span className="text-sm">{item.clientName}</span>
-            </div>
-          )}
-          {date && (
-            <div className="flex items-center gap-2 text-zinc-300">
-              <Clock className="w-4 h-4 text-blue-400" />
-              <span className="text-sm">{date}</span>
-            </div>
+          ) : (
+            <div className="w-full h-full bg-zinc-800" />
           )}
         </div>
-
-        {item.shortSummary && (
-          <div className="mb-5">
-            <h4 className="text-base font-semibold text-blue-400 mb-2">Challenge</h4>
-            <p className="text-zinc-300 leading-relaxed line-clamp-3 text-sm">
-              {item.shortSummary}
-            </p>
-          </div>
-        )}
-
-        {parsedSolution.length > 0 && (
-          <div className="mb-5">
-            <h4 className="text-base font-semibold text-cyan-400 mb-2">Solution</h4>
-            <p className="text-zinc-300 leading-relaxed line-clamp-3 text-sm">
-              {parsedSolution.map((s) => s.replace(/\.+$/, "")).join(". ")}.
-            </p>
-          </div>
-        )}
-
-        {item.challenges && item.challenges.length > 0 && (
-          <div>
-            <h4 className="text-base font-semibold text-white mb-3 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-green-400" />
-              Key Outcomes
-            </h4>
-            <ul className="space-y-2">
-              {item.challenges.map((point, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-zinc-300">
-                  <CheckCircle className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
-                  <span className="text-sm">{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <TextPanel compact />
       </div>
 
       {/* ══════════════════════════════════════════
-          DESKTOP LAYOUT  (>= lg)
+          DESKTOP  (>= lg) — image left, text right
       ══════════════════════════════════════════ */}
-      <div className="hidden lg:grid lg:grid-cols-2 gap-0 min-h-[420px]">
+      <div className="hidden lg:flex lg:flex-row">
 
-        {/* Left — pure image, badge only, zero text overlay */}
-        <div className="relative w-full h-full min-h-[420px]">
+        {/* LEFT — image */}
+        <div className="w-[55%] flex-shrink-0" style={{ aspectRatio: "800/450" }}>
           {item.heroImage ? (
-            <>
-              <img
-                src={urlFor(item.heroImage)?.url()}
-                alt={item.title}
-                className="absolute inset-0 w-full h-full object-cover object-center"
-                loading="lazy"
-              />
-              {/* Thin right-edge fade to blend into content panel */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-zinc-950/60" />
-              {/* Subtle top fade for badge legibility */}
-              <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/40 to-transparent" />
-            </>
+            <img
+              src={urlFor(item.heroImage)?.url()}
+              alt={item.title}
+              className="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
           ) : (
-            <div className="absolute inset-0 bg-zinc-800" />
-          )}
-
-          {/* Badge — top-left, pill with backdrop so it floats over any image */}
-          {item.projectType && (
-            <div className="absolute top-5 left-5">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/60 backdrop-blur-sm border border-blue-400/30">
-                <Building2 className="w-3.5 h-3.5 text-blue-400" />
-                <span className="text-xs font-semibold text-blue-400 tracking-wide">
-                  {item.projectType}
-                </span>
-              </div>
-            </div>
+            <div className="w-full h-full bg-zinc-800" />
           )}
         </div>
 
-        {/* Right — all text content including title */}
-        <div className="p-8 flex flex-col justify-between">
-          <div>
-            {/* Title lives here now — always readable, never over image */}
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-5 leading-tight">
-              {item.title}
-            </h3>
-
-            <div className="flex flex-wrap gap-6 mb-6 pb-6 border-b border-zinc-800">
-              {item.clientName && (
-                <div className="flex items-center gap-2 text-zinc-300">
-                  <Users className="w-4 h-4 text-blue-400" />
-                  <span className="text-sm">{item.clientName}</span>
-                </div>
-              )}
-              {date && (
-                <div className="flex items-center gap-2 text-zinc-300">
-                  <Clock className="w-4 h-4 text-blue-400" />
-                  <span className="text-sm">{date}</span>
-                </div>
-              )}
-            </div>
-
-            {item.shortSummary && (
-              <div className="mb-6">
-                <h4 className="text-lg font-semibold text-blue-400 mb-2">Challenge</h4>
-                <p className="text-zinc-300 leading-relaxed line-clamp-4">
-                  {item.shortSummary}
-                </p>
-              </div>
-            )}
-
-            {parsedSolution.length > 0 && (
-              <div className="mb-6">
-                <h4 className="text-lg font-semibold text-cyan-400 mb-2">Solution</h4>
-                <p className="text-zinc-300 leading-relaxed line-clamp-4">
-                  {parsedSolution.map((s) => s.replace(/\.+$/, "")).join(". ")}.
-                </p>
-              </div>
-            )}
-          </div>
-
-          {item.challenges && item.challenges.length > 0 && (
-            <div>
-              <h4 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-green-400" />
-                Key Outcomes
-              </h4>
-              <ul className="space-y-2">
-                {item.challenges.map((point, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-zinc-300">
-                    <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+        {/* RIGHT — text */}
+        <div className="flex-1">
+          <TextPanel />
         </div>
       </div>
     </div>

@@ -1,4 +1,3 @@
-
 import { motion, useInView, AnimatePresence } from "motion/react";
 import { useRef, useState, useEffect } from "react";
 import {
@@ -19,15 +18,7 @@ import {
 } from "lucide-react";
 import React from "react";
 import { Link, useNavigate } from "react-router";
-import {Images} from "../../assets/image"
-
-
-const LIFE_STATS = [
-  { value: "14+", label: "Mountains Trekked", icon: Mountain },
-  { value: "8,000+", label: "Photos Captured", icon: Camera },
-  { value: "12", label: "Marathons Completed", icon: Timer },
-  { value: "38", label: "Countries Explored", icon: Globe },
-];
+import { Images } from "../../assets/image";
 
 const BOOK_PALETTE = [
   {
@@ -98,7 +89,7 @@ type HobbyType = {
   description: string;
   detail: string;
   stats: { label: string; value: string }[];
-  images: string[]; 
+  images: string[];
   featured?: boolean;
   size?: "wide" | "tall";
 };
@@ -107,63 +98,63 @@ export const HOBBY_CARDS: HobbyType[] = [
   {
     id: 1,
     icon: Mountain,
-    tag: "Primary Passion",
-    title: "Trekking & High-Altitude Adventures",
-    subtitle: "High Altitude",
-    stat: "5,364m",
+    tag: "Weekend Adventure",
+    title: "Sahyadri Treks Around Pune",
+    subtitle: "Western Ghats",
+    stat: "1,400m",
     description:
-      "From the Himalayas to the Alps, trekking is where I find clarity. The discipline required to summit a peak mirrors the resilience needed in organisational transformation — every step deliberate, every challenge a lesson.",
+      "Exploring the Sahyadri mountains around Pune is my favourite way to disconnect and recharge. From historic forts to misty monsoon trails, each trek offers a mix of nature, history, and challenge that keeps the adventure alive.",
     detail:
-      "Having traversed trails across Nepal, Patagonia, and the Scottish Highlands, I've learned that the best views come after the hardest climbs — a philosophy I bring into every boardroom.",
+      "Trekking across forts like Rajgad, Torna, Sinhagad, and Lohagad has shown me that the journey matters as much as the destination. Early morning climbs, breathtaking valley views, and the rich Maratha history make every trek unforgettable.",
     stats: [
-      { label: "Highest Altitude", value: "5,364m" },
-      { label: "Longest Trek", value: "21 Days" },
-      { label: "Next Goal", value: "Everest BC" },
+      { label: "Highest Fort Climbed", value: "Rajgad – 1,376m" },
+      { label: "Longest Trek", value: "Rajgad to Torna Trail" },
+      { label: "Next Goal", value: "Harishchandragad" },
     ],
     images: [
-      "https://images.unsplash.com/photo-1551632811-561732d1e306?w=1200&q=85",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85",
-      "https://images.pexels.com/photos/35867657/pexels-photo-35867657.jpeg",
+      "https://images.pexels.com/photos/5118522/pexels-photo-5118522.jpeg",
+      "https://images.pexels.com/photos/35919548/pexels-photo-35919548.jpeg",
+      "https://images.pexels.com/photos/1631665/pexels-photo-1631665.jpeg",
     ],
     featured: true,
   },
   {
     id: 2,
     icon: Camera,
-    tag: "Creative Expression",
-    title: "Photography",
-    subtitle: "Street & Landscape",
-    stat: "8K+ Shots",
+    tag: "City Heritage",
+    title: "Pune Monuments & Heritage Photography",
+    subtitle: "Forts & Historic Landmarks",
+    stat: "2K+ Shots",
     description:
-      "Capturing the world through a lens — from golden-hour mountain silhouettes to candid street portraits across five continents.",
+      "Exploring Pune through its historic monuments and architectural landmarks. From ancient forts to cultural icons, capturing the essence of the city's heritage through photography.",
     detail:
-      "Photography allows me to slow down and observe the subtle beauty of everyday moments. Through landscapes and street scenes, I document the intersection of culture, light, and human emotion.",
+      "Walking through places like Shaniwar Wada, Aga Khan Palace, and Sinhagad Fort gives a glimpse into Pune's rich Maratha history. Through my lens, I try to capture the timeless architecture, intricate details, and stories preserved in these historic sites.",
     stats: [
-      { label: "Photos Captured", value: "8K+" },
-      { label: "Countries Shot In", value: "15+" },
-      { label: "Primary Style", value: "Street & Landscape" },
+      { label: "Photos Captured", value: "2K+" },
+      { label: "Monuments Covered", value: "10+" },
+      { label: "Primary Style", value: "Heritage & Architecture" },
     ],
     images: [
-      "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=900&q=85",
-      "https://images.unsplash.com/photo-1495707902641-75cac588d2e9?w=900&q=85",
-      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900&q=85",
+      "https://images.pexels.com/photos/4441983/pexels-photo-4441983.jpeg",
+      "https://images.pexels.com/photos/34234571/pexels-photo-34234571.jpeg",
+      "https://images.pexels.com/photos/32972324/pexels-photo-32972324.jpeg",
     ],
   },
   {
     id: 3,
     icon: Timer,
-    tag: "Endurance Sport",
-    title: "Marathon Running",
-    subtitle: "Road & Trail",
-    stat: "12 Races",
+    tag: "City Marathon",
+    title: "Pune Marathon Running",
+    subtitle: "Road Running",
+    stat: "Wakad Marathon",
     description:
-      "Running is meditation in motion. Each race is a study in pacing, endurance, and the art of knowing when to push.",
+      "Participating in marathon events across Pune is both a physical and mental challenge. Running through the city’s streets alongside thousands of runners creates an incredible atmosphere of energy, endurance, and determination.",
     detail:
-      "Long-distance running builds mental resilience and discipline. Every marathon teaches patience, preparation, and the importance of incremental progress.",
+      "Events like the Pune International Marathon and local city runs push runners to test their limits while celebrating community fitness. Training on Pune’s roads and parks builds discipline, stamina, and the motivation to keep improving every race.",
     stats: [
-      { label: "Races Completed", value: "12" },
-      { label: "Longest Distance", value: "42.2 km" },
-      { label: "Training Weekly", value: "60 km" },
+      { label: "Event", value: "wakad Marathon" },
+      { label: "Race Distance", value: "42.2 km" },
+      { label: "Training Routes", value: "Pune City Roads" },
     ],
     images: [
       Images.Hobbies.Marathon.A,
@@ -192,7 +183,7 @@ export const HOBBY_CARDS: HobbyType[] = [
       "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=900&q=85",
       "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900&q=85",
     ],
-  }
+  },
 ];
 
 const INTERESTS = [
@@ -228,8 +219,6 @@ const SPINE_COLOURS = [
   { bg: "bg-zinc-900", border: "border-zinc-700/60", num: "text-blue-300" },
 ];
 
-
-
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest text-blue-400 uppercase mb-3">
@@ -254,8 +243,6 @@ function SectionHeading({
     </h2>
   );
 }
-
-
 
 function ImageCarousel({ images, title }: { images: string[]; title: string }) {
   const [current, setCurrent] = useState(0);
@@ -306,13 +293,12 @@ function ImageCarousel({ images, title }: { images: string[]; title: string }) {
   );
 }
 
-
 function Hero() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
   const handleBack = () => {
-      sessionStorage.setItem("scrollTarget", 'explore');
-      navigate("/")
-  }
+    sessionStorage.setItem("scrollTarget", "explore");
+    navigate("/");
+  };
   return (
     <section className="relative pt-28 pb-20 bg-zinc-950 overflow-hidden">
       <div
@@ -335,42 +321,44 @@ function Hero() {
           className="mb-12"
         >
           <motion.button
-  onClick={handleBack}
-  whileHover={{ scale: 1.05 }}
-  whileTap={{ scale: 0.96 }}
-  className="group relative inline-flex items-center gap-2.5 px-6 py-2.5
+            onClick={handleBack}
+            className="group relative inline-flex items-center gap-2.5 px-6 py-2.5
              overflow-hidden rounded-xl text-sm font-medium cursor-pointer
              border border-blue-500/30 text-blue-400
              hover:text-blue-100 hover:border-blue-400
              transition-colors duration-250"
-  style={{
-    boxShadow: "0 0 0 0 transparent",
-  }}
-  whileHover={{
-    scale: 1.05,
-    boxShadow: "0 0 18px 3px rgba(55,138,221,0.35), 0 0 6px 1px rgba(24,95,165,0.4), inset 0 0 12px 0px rgba(55,138,221,0.12)",
-  }}
-  whileTap={{
-    scale: 0.96,
-    boxShadow: "0 0 28px 6px rgba(55,138,221,0.5), inset 0 0 16px 2px rgba(55,138,221,0.2)",
-  }}
-  transition={{ type: "spring", stiffness: 400, damping: 20 }}
->
-  {/* inner blue wash on hover */}
-  <span className="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-blue-400/15 
-                   opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            style={{
+              boxShadow: "0 0 0 0 transparent",
+            }}
+            whileHover={{
+              scale: 1.05,
+              boxShadow:
+                "0 0 18px 3px rgba(55,138,221,0.35), 0 0 6px 1px rgba(24,95,165,0.4), inset 0 0 12px 0px rgba(55,138,221,0.12)",
+            }}
+            whileTap={{
+              scale: 0.96,
+              boxShadow:
+                "0 0 28px 6px rgba(55,138,221,0.5), inset 0 0 16px 2px rgba(55,138,221,0.2)",
+            }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+          >
+            {/* inner blue wash on hover */}
+            <span
+              className="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-blue-400/15 
+                   opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            />
 
-  {/* arrow slides left on hover */}
-  <motion.span
-    className="relative z-10 flex items-center"
-    whileHover={{ x: -3 }}
-    transition={{ type: "spring", stiffness: 400, damping: 18 }}
-  >
-    <ArrowLeft className="w-4 h-4" />
-  </motion.span>
+            {/* arrow slides left on hover */}
+            <motion.span
+              className="relative z-10 flex items-center"
+              whileHover={{ x: -3 }}
+              transition={{ type: "spring", stiffness: 400, damping: 18 }}
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </motion.span>
 
-  <span className="relative z-10">Back to Portfolio</span>
-</motion.button>
+            <span className="relative z-10">Back to Portfolio</span>
+          </motion.button>
         </motion.div>
 
         <div className="max-w-3xl">
@@ -402,14 +390,10 @@ function Hero() {
             curiosity, sharpens my thinking, and keeps me grounded.
           </motion.p>
         </div>
-
-
       </div>
     </section>
   );
 }
-
-
 
 function FeaturedHobby({
   hobby,
@@ -426,7 +410,8 @@ function FeaturedHobby({
       ref={(el) => {
         (ref as React.MutableRefObject<HTMLElement | null>).current = el;
         if (sectionRef)
-          (sectionRef as React.MutableRefObject<HTMLElement | null>).current = el;
+          (sectionRef as React.MutableRefObject<HTMLElement | null>).current =
+            el;
       }}
       className="py-20 bg-zinc-950"
     >
@@ -440,13 +425,6 @@ function FeaturedHobby({
           <SectionLabel>Featured Hobby</SectionLabel>
           <div className="flex items-center gap-3">
             <SectionHeading>{hobby.title}</SectionHeading>
-            <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full
-                             bg-blue-600/15 border border-blue-600/30 text-blue-400 text-xs font-medium"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-              Live Preview
-            </span>
           </div>
           <p className="mt-2 text-zinc-500 text-sm">
             Click any card below to spotlight it here.
@@ -487,7 +465,6 @@ function FeaturedHobby({
                                border border-white/20
                                shadow-[0_2px_12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]"
                   >
-                    
                     {hobby.tag}
                   </span>
                 </motion.div>
@@ -510,7 +487,7 @@ function FeaturedHobby({
                     key={s.label}
                     className="bg-zinc-950 px-3 py-4 text-center"
                   >
-                    <div className="text-lg font-bold text-blue-400">
+                    <div className="text-sm font-bold text-blue-400">
                       {s.value}
                     </div>
                     <div className="text-xs text-zinc-500 mt-0.5">
@@ -526,7 +503,6 @@ function FeaturedHobby({
     </section>
   );
 }
-
 
 function HobbyCard({
   hobby,
@@ -574,7 +550,6 @@ function HobbyCard({
                        group-hover:shadow-[0_2px_16px_rgba(59,130,246,0.5)]
                        transition-all duration-300"
           >
-
             {hobby.tag}
           </span>
         </motion.div>
@@ -641,8 +616,6 @@ function HobbyCard({
   );
 }
 
-
-
 function HobbyGrid({
   selectedId,
   onSelect,
@@ -703,8 +676,6 @@ function HobbyGrid({
   );
 }
 
-
-
 function Interests() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
@@ -748,8 +719,6 @@ function Interests() {
     </section>
   );
 }
-
-
 
 function ReadingList() {
   const ref = useRef(null);
@@ -844,7 +813,6 @@ function ReadingList() {
   );
 }
 
-
 function Philosophy() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.4 });
@@ -875,8 +843,6 @@ function Philosophy() {
     </section>
   );
 }
-
-
 
 export default function HobbiesPage() {
   const defaultHobby = HOBBY_CARDS.find((h) => h.featured) ?? HOBBY_CARDS[0];

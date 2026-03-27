@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
-  ArrowRight,
+
   CheckCircle,
   Lightbulb,
   Target,
@@ -17,6 +17,7 @@ import {
   Building2,
   Briefcase,
   Clock,
+  ArrowDown,
 } from "lucide-react";
 import { SEO } from "../../seo/SEO";
 import { PortableTextContent } from "../../components/PortableTextContent";
@@ -517,13 +518,18 @@ export function CaseStudyDetailPage() {
               organisation
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link
-                to="/#contact"
+              <button
+                onClick={() => {
+              window.scrollBy({
+                top: 900,
+                behavior: "smooth",
+              });
+            }}
                 className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold text-lg"
               >
                 Get In Touch
-                <ArrowRight className="w-5 h-5" />
-              </Link>
+                <ArrowDown className="w-5 h-5" />
+              </button>
               {caseStudy.projectUrl && (
                 <a
                   href={caseStudy.projectUrl}

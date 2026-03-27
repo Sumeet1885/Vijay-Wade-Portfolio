@@ -41,14 +41,14 @@ type AiProduct = {
 
 export function ProductCard({ item, index }: { item: AiProduct; index: number }) {
   const { ref, visible } = useInView();
- 
+
   const date = item.publishedAt
     ? new Date(item.publishedAt).toLocaleDateString("en-US", {
         year: "numeric",
         month: "short",
       })
     : null;
- 
+
   return (
     <article
       ref={ref}
@@ -60,95 +60,71 @@ export function ProductCard({ item, index }: { item: AiProduct; index: number })
       }}
     >
       <Link to={`/ai-products/${item.slug}`} className="block">
- 
-        {/* ── TOP: Badges + Meta + Title + Blue subtitle ── */}
-        <div className="px-5 pt-5 pb-4 space-y-3">
- 
-          {/* Badge row */}
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-xs font-bold rounded-full">
-              <Sparkles className="w-3 h-3" />
-              AI POWERED
-            </div>
-            {item.productType && (
-              <span className="px-3 py-1 bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs font-semibold rounded-full">
-                {item.productType}
-              </span>
-            )}
-          </div>
- 
-          {/* Meta row */}
-          {(item.productName || date) && (
-            <div className="flex items-center gap-4 text-sm text-zinc-400">
-              {item.productName && (
-                <div className="flex items-center gap-1">
-                  <Briefcase className="w-3.5 h-3.5 shrink-0" />
-                  <span>{item.productName}</span>
-                </div>
-              )}
-              {date && (
-                <div className="flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 shrink-0" />
-                  <span>{date}</span>
-                </div>
-              )}
-            </div>
-          )}
- 
-          {/* Title */}
-          <h3 className="text-xl font-bold text-white leading-snug group-hover:text-blue-400 transition-colors">
-            {item.title}
-          </h3>
- 
-          {/* Blue subtitle */}
-          {item.productPurpose && (
-            <p className="text-sm text-cyan-400 font-semibold leading-snug">
-              {item.productPurpose}
-            </p>
-          )}
-        </div>
- 
-        {/* ── MIDDLE: Image — flush left/right, 16:9, no gaps ── */}
-        <div className="w-full aspect-video bg-zinc-800 overflow-hidden">
+
+        {/* ── IMAGE ─────────────────────────────────────────────────────
+            Fixed 1600×900 px → 16:9 ratio.
+            height is locked — no text, no overlays, no gradients.
+            object-cover fills edge-to-edge, no stretch, no letterbox.
+        ──────────────────────────────────────────────────────────────── */}
+        <div
+          className="w-full shrink-0 overflow-hidden"
+          style={{ aspectRatio: "1600/900" }}
+        >
           {item.heroImage ? (
             <img
               src={urlFor(item.heroImage)?.url()}
               alt={item.title}
-              width={1600}
-              height={900}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               loading="lazy"
             />
           ) : (
             <div className="w-full h-full bg-zinc-800" />
           )}
         </div>
- 
-        {/* ── BOTTOM: Summary + Tech chips + CTA ── */}
-        <div className="px-5 pt-4 pb-5 space-y-4">
- 
-          {item.shortSummary && (
-            <p className="text-zinc-300 text-sm leading-relaxed line-clamp-3">
-              {item.shortSummary}
-            </p>
-          )}
- 
-          {item.technologiesUsed && item.technologiesUsed.length > 0 && (
-            <div className="grid grid-cols-2 gap-2 p-3 bg-zinc-900/50 rounded-lg">
-              {item.technologiesUsed.slice(0, 2).map((tech, idx) => (
-                <div key={idx} className="text-center">
-                  <div className="text-sm font-bold text-blue-400">{tech}</div>
+
+        {/* ── TEXT PANEL ─────────────────────────────────────────────── */}
+        <div className="px-5 pt-4 pb-5 space-y-2">
+
+          {/* Badges */}
+          <div className="flex items-center gap-2 flex-wrap">
+            {item.productType && (
+              <span className="text-xs font-semibold text-zinc-400 uppercase tracking-widest">
+                {item.productType}
+              </span>
+            )}
+          </div>
+
+          {/* Product Name + Date */}
+          {(item.productName || date) && (
+            <div className="flex items-center gap-4 text-xs text-zinc-400">
+              {item.productName && (
+                <div className="flex items-center gap-1 min-w-0">
+                  <Briefcase className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{item.productName}</span>
                 </div>
-              ))}
+              )}
+              {date && (
+                <div className="flex items-center gap-1 flex-shrink-0">
+                  <Calendar className="w-3.5 h-3.5 shrink-0" />
+                  <span>{date}</span>
+                </div>
+              )}
             </div>
           )}
- 
-          <div className="flex items-center text-blue-400 font-semibold group-hover:gap-2 transition-all">
-            View Details
-            <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-          </div>
+
+          {/* Title — max 2 lines → "..." */}
+          <h3 className="text-lg font-bold text-white leading-snug line-clamp-2 group-hover:text-blue-400 transition-colors">
+            {item.title}
+          </h3>
+
+          {/* Blue subtitle — max 2 lines → "..." */}
+          {item.productPurpose && (
+            <p className="text-sm text-cyan-400 font-semibold leading-snug line-clamp-2">
+              {item.productPurpose}
+            </p>
+          )}
+
         </div>
- 
       </Link>
     </article>
   );

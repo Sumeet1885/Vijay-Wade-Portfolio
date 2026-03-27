@@ -27,7 +27,7 @@ const CONTACT = {
   twitter: "https://twitter.com/vijaywade",
   linkedin: "https://linkedin.com/in/vijaywade",
   location: "Global · Remote-First",
-  status: "Open to consulting engagements & strategic advisory roles",
+  status: "Open to strategic advisory, consulting engagements, and leadership collaborations.",
 };
 
 const SOCIAL_LINKS: SocialLink[] = [
@@ -73,20 +73,12 @@ function Reveal({ children, delay = 0, className = "" }) {
     <div
       ref={ref}
       className={className}
-      style={{
-        display: "grid",
-        gridTemplateRows: "1fr", // Forces the container to stay the same size
-        overflow: "hidden",
-      }}
     >
       <div
         style={{
           opacity: visible ? 1 : 0,
-          // FIX: Keep the transform subtle or use scale/opacity only
-          // to prevent the height from being miscalculated during load.
-          transform: visible ? "translateY(0px)" : "translateY(10px)",
-          transition: `opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${delay}s, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${delay}s`,
-          willChange: "opacity, transform",
+          transition: `opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${delay}s`,
+          willChange: "opacity",
         }}
       >
         {children}
@@ -336,7 +328,6 @@ export function Footer() {
               opacity: 1,
               transition: "opacity 1s ease 0.1s",
               willChange: "opacity",
-              minHeight: "280px",
             }}
           >
             <div
@@ -462,7 +453,7 @@ export function Footer() {
                     </div>
                     <div>
                       <h3 className="text-white font-bold text-base sm:text-lg mb-0.5">
-                        Based In
+                        Based In India 
                       </h3>
                       <p className="text-zinc-300 text-sm font-medium">
                         {CONTACT.location}

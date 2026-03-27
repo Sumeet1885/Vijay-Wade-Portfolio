@@ -68,7 +68,7 @@ export function ProductSnippets() {
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600/20 border border-blue-600/30 rounded-full mb-6">
             <Sparkles className="w-5 h-5 text-blue-400" />
             <span className="text-blue-400 font-semibold">
-              AI Products Portfolio
+              AI Innovation
             </span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">

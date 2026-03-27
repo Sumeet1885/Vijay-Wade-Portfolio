@@ -127,11 +127,10 @@ export function CaseStudies() {
           >
             <div className="inline-flex flex-col items-center gap-4 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 border border-blue-600/30 rounded-2xl p-8">
               <h3 className="text-2xl md:text-3xl font-bold text-white">
-                Ready to Write Your Success Story?
+                 Want to See More Success Stories?
               </h3>
               <p className="text-zinc-300 text-lg max-w-2xl">
-                Let's discuss how these proven methodologies can transform your
-                organization
+                Explore how we’ve helped organizations achieve real results through proven strategies and innovative solutions.
               </p>
               <Link
                 to="/case-studies"

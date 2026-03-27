@@ -171,7 +171,7 @@ export function ExploreSection() {
           </h2>
           <div className="w-24 h-1 bg-blue-600 mx-auto mb-6" />
           <p className="text-zinc-400 text-lg max-w-xl mx-auto">
-            Beyond the résumé — discover the person and the speaker.
+            Beyond the resume — discover the person and the speaker.
           </p>
         </motion.div>
 
