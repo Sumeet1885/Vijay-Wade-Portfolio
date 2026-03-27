@@ -8,7 +8,7 @@ import M1 from "../../images/Marathon1.webp"
 import M2 from "../../images/Marathon2.webp"
 import M3 from "../../images/Marathon3.webp"
 import P1 from "./images/Tiger.webp"
-import P2 from "./images/flowers.webp"
+import P2 from "./images/colours.webp"
 
 
 

@@ -1,4 +1,5 @@
 import { motion, useInView, AnimatePresence } from "motion/react";
+import { useAnimationControls } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import {
   Mountain,
@@ -14,70 +15,11 @@ import {
   TrendingUp,
   Wind,
   Sparkles,
-  BarChart2,
+  BarChart2
 } from "lucide-react";
 import React from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { Images } from "../../assets/image";
-
-const BOOK_PALETTE = [
-  {
-    bg: "bg-violet-950/60",
-    border: "border-violet-700/40",
-    num: "text-violet-400",
-    genre: "bg-violet-600/20 text-violet-300 border-violet-500/30",
-    accent: "bg-violet-500",
-  },
-  {
-    bg: "bg-amber-950/60",
-    border: "border-amber-700/40",
-    num: "text-amber-400",
-    genre: "bg-amber-600/20 text-amber-300 border-amber-500/30",
-    accent: "bg-amber-500",
-  },
-  {
-    bg: "bg-emerald-950/60",
-    border: "border-emerald-700/40",
-    num: "text-emerald-400",
-    genre: "bg-emerald-600/20 text-emerald-300 border-emerald-500/30",
-    accent: "bg-emerald-500",
-  },
-  {
-    bg: "bg-rose-950/60",
-    border: "border-rose-700/40",
-    num: "text-rose-400",
-    genre: "bg-rose-600/20 text-rose-300 border-rose-500/30",
-    accent: "bg-rose-500",
-  },
-  {
-    bg: "bg-sky-950/60",
-    border: "border-sky-700/40",
-    num: "text-sky-400",
-    genre: "bg-sky-600/20 text-sky-300 border-sky-500/30",
-    accent: "bg-sky-500",
-  },
-  {
-    bg: "bg-orange-950/60",
-    border: "border-orange-700/40",
-    num: "text-orange-400",
-    genre: "bg-orange-600/20 text-orange-300 border-orange-500/30",
-    accent: "bg-orange-500",
-  },
-  {
-    bg: "bg-teal-950/60",
-    border: "border-teal-700/40",
-    num: "text-teal-400",
-    genre: "bg-teal-600/20 text-teal-300 border-teal-500/30",
-    accent: "bg-teal-500",
-  },
-  {
-    bg: "bg-pink-950/60",
-    border: "border-pink-700/40",
-    num: "text-pink-400",
-    genre: "bg-pink-600/20 text-pink-300 border-pink-500/30",
-    accent: "bg-pink-500",
-  },
-];
 
 type HobbyType = {
   id: number;
@@ -93,6 +35,18 @@ type HobbyType = {
   featured?: boolean;
   size?: "wide" | "tall";
 };
+
+interface Book {
+  title: string;
+  author: string;
+  image: string;
+}
+
+interface ScrollingColumnProps {
+  items: Book[];
+  duration: number;
+  reverse?: boolean;
+}
 
 export const HOBBY_CARDS: HobbyType[] = [
   {
@@ -199,18 +153,80 @@ const READING_LIST = [
   {
     title: "On My Terms: From the Grassroots to the Corridors of Power",
     author: "Sharad Pawar",
+    image: "https://covers.openlibrary.org/b/isbn/9789385755392-L.jpg",
   },
-  { title: "Tribal Leadership", author: "Dave Logan" },
-  { title: "The Power of Your Subconscious Mind", author: "Joseph Murphy" },
-  { title: "Maverick", author: "Ricardo Semler" },
-  { title: "The Biology of Belief", author: "Bruce H. Lipton" },
-  { title: "The Psychology of Money ", author: " Morgan Housel" },
+  {
+    title: "Tribal Leadership",
+    author: "Dave Logan",
+    image: "https://covers.openlibrary.org/b/isbn/9780061251320-L.jpg",
+  },
+  {
+    title: "The Power of Your Subconscious Mind",
+    author: "Joseph Murphy",
+    image: "https://covers.openlibrary.org/b/isbn/9789353338459-L.jpg",
+  },
+  {
+    title: "Maverick",
+    author: "Ricardo Semler",
+    image: "https://covers.openlibrary.org/b/isbn/9780446670555-L.jpg",
+  },
+  {
+    title: "The Biology of Belief",
+    author: "Bruce H. Lipton",
+    image: "https://covers.openlibrary.org/b/isbn/9781401923112-L.jpg",
+  },
+  {
+    title: "The Psychology of Money",
+    author: "Morgan Housel",
+    image: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+  },
   {
     title: "Scrum: The Art of Doing Twice the Work in Half the Time",
     author: "Jeff Sutherland",
+    image: "https://covers.openlibrary.org/b/isbn/9780385346450-L.jpg",
   },
-  { title: "CHANGE", author: "John P. Kotter" },
-  { title: "The Lean Machine", author: "Dantar P. Oosterwal" },
+  {
+    title: "CHANGE",
+    author: "John P. Kotter",
+    image: "https://covers.openlibrary.org/b/isbn/9781422186435-L.jpg",
+  },
+  {
+    title: "The Lean Machine",
+    author: "Dantar P. Oosterwal",
+    image: "https://covers.openlibrary.org/b/isbn/9780814434321-L.jpg",
+  },
+  {
+    title: "The Lean Machine",
+    author: "Dantar P. Oosterwal",
+    image: "https://m.media-amazon.com/images/I/81T-wCZqvYL._SY425_.jpg",
+  },
+  {
+    title: "CHANGE",
+    author: "John P. Kotter",
+    image:
+      "https://www.porchlightbooks.com/cdn/shop/files/9781119815846.jpg?v=1729553896&width=720",
+  },
+  {
+    title: "The Google Story",
+    author: "David A. Vise",
+    image: "https://covers.openlibrary.org/b/isbn/9780553804577-L.jpg",
+  },
+  {
+    title: "The Z Factor",
+    author: "Subhash Chandra, Pranjal Sharma",
+    image: "https://covers.openlibrary.org/b/isbn/9789351951209-L.jpg",
+  },
+  {
+    title: "What Happened",
+    author: "Hillary Rodham Clinton",
+    image: "https://covers.openlibrary.org/b/isbn/9781501175565-L.jpg",
+  },
+  {
+    title:
+      "Accelerate: The Science of Lean Software and DevOps - Building and Scaling High Performing Technology Organizations",
+    author: "Nicole Forsgren, Jez Humble, Gene Kim",
+    image: "https://covers.openlibrary.org/b/isbn/9781942788331-L.jpg",
+  },
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -336,13 +352,11 @@ function Hero() {
             }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
           >
-            {/* inner blue wash on hover */}
             <span
               className="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-blue-400/15 
                    opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             />
 
-            {/* arrow slides left on hover */}
             <motion.span
               className="relative z-10 flex items-center"
               whileHover={{ x: -3 }}
@@ -432,9 +446,9 @@ function FeaturedHobby({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="grid lg:grid-cols-5 gap-0 rounded-2xl overflow-hidden border border-zinc-800"
+            className="flex flex-col lg:grid lg:grid-cols-5 gap-0 rounded-2xl overflow-hidden border border-zinc-800"
           >
-            <div className="lg:col-span-3 relative h-72 lg:h-auto min-h-[320px]">
+            <div className="lg:col-span-3 relative h-64 sm:h-80 lg:h-auto min-h-[260px] lg:min-h-[320px]">
               <ImageCarousel images={hobby.images} title={hobby.title} />
 
               <div className="absolute inset-0 z-10 bg-gradient-to-br from-black/65 via-black/15 to-transparent pointer-events-none" />
@@ -454,7 +468,7 @@ function FeaturedHobby({
                 >
                   <span
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
-                               text-xs font-bold tracking-wide  text-white
+                               text-xs font-bold tracking-wide text-white
                                bg-zinc-900/80 backdrop-blur-md
                                border border-white/20
                                shadow-[0_2px_12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]"
@@ -465,29 +479,25 @@ function FeaturedHobby({
               </AnimatePresence>
             </div>
 
-            <div className="lg:col-span-2 bg-zinc-900 p-8 flex flex-col justify-between">
-              <div className="space-y-5">
-                <p className="text-zinc-300 leading-relaxed text-sm">
+            <div className="lg:col-span-2 bg-zinc-900 p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-4 min-w-0">
+                <p className="text-zinc-300 leading-relaxed text-sm break-words">
                   {hobby.description}
                 </p>
-                <p className="text-zinc-500 leading-relaxed text-sm">
+                <p className="text-zinc-500 leading-relaxed text-sm break-words">
                   {hobby.detail}
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-px mt-8 border border-zinc-800 rounded-xl overflow-hidden">
+              <div className="flex flex-wrap gap-1.5">
                 {hobby.stats.map((s) => (
-                  <div
+                  <span
                     key={s.label}
-                    className="bg-zinc-950 px-3 py-4 text-center"
+                    className="px-2 py-0.5 text-xs rounded bg-zinc-800 text-zinc-500 border border-zinc-700"
                   >
-                    <div className="text-sm font-bold text-blue-400">
-                      {s.value}
-                    </div>
-                    <div className="text-xs text-zinc-500 mt-0.5">
-                      {s.label}
-                    </div>
-                  </div>
+                    {s.label}:{" "}
+                    <span className="text-zinc-300 font-medium">{s.value}</span>
+                  </span>
                 ))}
               </div>
             </div>
@@ -548,7 +558,6 @@ function HobbyCard({
           </span>
         </motion.div>
 
-        {/* Spotlight CTA overlay */}
         <div
           className="absolute inset-0 z-10 flex items-center justify-center
                         bg-zinc-950/0 group-hover:bg-zinc-950/40 transition-colors duration-300"
@@ -714,19 +723,117 @@ function Interests() {
   );
 }
 
+function ScrollingColumn  ({
+  items,
+  duration,
+  reverse = false,
+}: ScrollingColumnProps)  {
+  const controls = useAnimationControls();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const duplicatedItems = [...items, ...items, ...items];
+
+  useEffect(() => {
+    const startAnimation = () => {
+      if (!containerRef.current) return;
+
+      const totalHeight = containerRef.current.scrollHeight;
+
+      const oneSetHeight = totalHeight / 3;
+
+      controls.start({
+        y: reverse
+          ? [-oneSetHeight * 2, 0] 
+          : [0, -oneSetHeight], 
+        transition: {
+          duration,
+          ease: "linear",
+          repeat: Infinity,
+          repeatType: "loop",
+        },
+      });
+    };
+
+
+    const timeout = setTimeout(startAnimation, 50);
+    return () => clearTimeout(timeout);
+  }, []);
+
+  const handleMouseEnter = () => controls.stop();
+
+  const handleMouseLeave = () => {
+    if (!containerRef.current) return;
+    const totalHeight = containerRef.current.scrollHeight;
+    const oneSetHeight = totalHeight / 3;
+
+    controls.start({
+      y: reverse ? [-oneSetHeight * 2, 0] : [0, -oneSetHeight],
+      transition: {
+        duration,
+        ease: "linear",
+        repeat: Infinity,
+        repeatType: "loop",
+      },
+    });
+  };
+
+  return (
+    <div
+      className="relative h-[550px] overflow-hidden"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      <motion.div
+        ref={containerRef}
+        className="flex flex-col gap-4"
+        initial={{ y: 0 }}
+        animate={controls}
+        style={{ pointerEvents: "auto" }}
+      >
+        {duplicatedItems.map((book, idx) => (
+          <div
+            key={`${book.title}-${idx}`}
+            className="group relative aspect-[2/3] w-full overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 transition-all duration-500 hover:border-blue-500/50 shadow-lg"
+          >
+            <img
+              src={book.image}
+              alt={book.title}
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+              <h4 className="text-white text-xs font-bold leading-tight line-clamp-2">
+                {book.title}
+              </h4>
+              <p className="text-zinc-400 text-[10px] mt-1 truncate">
+                {book.author}
+              </p>
+            </div>
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+};
+
 function ReadingList() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
+  const col1 = READING_LIST.slice(0, 3);
+  const col2 = READING_LIST.slice(3, 6);
+  const col3 = READING_LIST.slice(6, 9);
+  const col4 = READING_LIST.slice(9, 12);
+
   return (
-    <section ref={ref} className="py-20 bg-zinc-950">
+    <section ref={ref} className="py-20 bg-zinc-950 overflow-hidden">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7 }}
-            className="flex flex-col gap-8"
+            className="lg:col-span-5 flex flex-col gap-8"
           >
             <div>
               <SectionLabel>Currently Reading</SectionLabel>
@@ -758,48 +865,23 @@ function ReadingList() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="flex flex-col gap-3"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="lg:col-span-7 relative"
           >
-            {READING_LIST.map((book, i) => {
-              const pal = BOOK_PALETTE[i % BOOK_PALETTE.length];
-              return (
-                <motion.div
-                  key={book.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.25 + i * 0.08 }}
-                  className={`group relative flex items-center gap-5 px-5 py-4 rounded-2xl
-                           border ${pal.bg} ${pal.border}
-                           hover:brightness-110
-                           transition-all duration-300 cursor-default overflow-hidden`}
-                >
-                  <div
-                    className={`absolute left-0 top-0 bottom-0 w-1 ${pal.accent} opacity-60 group-hover:opacity-100 transition-opacity duration-300`}
-                  />
+            <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-zinc-950 via-zinc-950/40 to-transparent z-20 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent z-20 pointer-events-none" />
 
-                  <span
-                    className={`text-sm font-black w-6 shrink-0 tabular-nums ${pal.num}`}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
 
-                  <div className="flex-1 min-w-0">
-                    <h4
-                      className="text-base font-bold text-white leading-snug
-                                 group-hover:text-white transition-colors duration-300"
-                    >
-                      {book.title}
-                    </h4>
-                    <p className="text-sm text-zinc-400 mt-0.5">
-                      {book.author}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-h-[550px] overflow-hidden">
+              <div className="contents overflow-hidden">
+                <ScrollingColumn items={col1} duration={28} />
+                <ScrollingColumn items={col2} duration={34} reverse={true} />
+                <ScrollingColumn items={col3} duration={24} />
+                <ScrollingColumn items={col4} duration={30} reverse={true} />
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

@@ -9,7 +9,6 @@ import {
   Calendar,
   Star,
   MapPin,
-  Trophy,
   Medal,
   BadgeCheck,
   Sparkles,
@@ -476,10 +475,8 @@ function TalkCard({
       <div className="relative h-52 flex-shrink-0">
         <ImageCarousel images={talk.images} title={talk.purpose} />
 
-        {/* Dark gradient anchor — ensures top-left is always readable */}
         <div className="absolute inset-0 z-10 bg-gradient-to-br from-black/60 via-black/10 to-transparent pointer-events-none" />
 
-        {/* Category badge — on top of gradient, always readable */}
         <motion.div
           initial={{ opacity: 0, scale: 0.75, y: -6 }}
           animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
